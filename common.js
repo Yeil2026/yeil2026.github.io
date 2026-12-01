@@ -3,3 +3,5 @@ const $=id=>document.getElementById(id);const E=(tag,t='',cls='')=>{let e=docume
 
 const MENU=DEFAULT_MENU.map(([key,name,cats])=>{const m=DATA.menu?.[key]||{};return [key,m.name||name,Array.isArray(m.categories)&&m.categories.length?m.categories.map((c,i)=>c.name||cats[i]||'새 카테고리'):cats]});
 function layoutFor(key,i){const v=DATA.menu?.[key]?.categories?.[i]?.layout;return ['gallery','list','blog'].includes(v)?v:(key==='gallery'||key==='events'&&i===2?'gallery':key==='notice'||key==='committee'||key==='events'?'list':'blog')}
+
+function categoryRole(key,i){let x=DATA.menu?.[key]?.categories?.[i];return x&&Object.prototype.hasOwnProperty.call(x,'role')?x.role:i}function roleIndex(key,role){let m=MENU.find(x=>x[0]===key);let i=m?m[2].findIndex((_,i)=>categoryRole(key,i)===role):-1;return i<0?0:i}function rolePath(key,role){return '#'+key+'/'+roleIndex(key,role)}
