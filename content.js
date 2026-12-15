@@ -44,6 +44,23 @@ window.YEIL = {
       "youtube": "",
       "video": "",
       "link": ""
+    },
+    {
+      "id": "2026-12-11-pink2-ornament",
+      "section": "gallery",
+      "category": 0,
+      "date": "2026-12-11",
+      "title": "핑크2반만의 크리스마스 오너먼트 만들기",
+      "body": "예일유치원 트리에 걸릴 핑크2반 친구들의 크리스마스 오너먼트가 완성되었습니다.\n아이들이 빨강·초록 색종이를 정성껏 접고 각자의 소원을 적어 멋진 오너먼트를 만들었어요.\n반짝이는 트리에 아이들의 손길이 담긴 오너먼트가 걸리니 더욱 따뜻한 연말 분위기가 느껴집니다.",
+      "images": [
+        "assets/weekly/2026-12-11-pink2-ornament/photo-01.png",
+        "assets/weekly/2026-12-11-pink2-ornament/photo-07.png",
+        "assets/weekly/2026-12-11-pink2-ornament/photo-18.png"
+      ],
+      "attachments": [],
+      "youtube": "",
+      "video": "",
+      "link": ""
     }
   ]
 };
