@@ -23,3 +23,35 @@ body{background:#f7f8f3;color:#243d30}header{position:sticky;top:0;z-index:5;box
 #page-settings .field-grid{grid-template-columns:1fr}#logoSlot{max-width:240px}#heroSlot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#heroSlot .photo-slot{aspect-ratio:16/10}#heroSlot .hero-edit-item{margin:0}#heroSlot .row{justify-content:center}
 @media(max-width:650px){.official .hero-frame{height:clamp(220px,57vw,350px)}.official .hero-caption{padding:20px 16px}.official .hero-controls{bottom:10px}.official .hero-controls button{min-width:28px;height:28px}.official .hero-dots button{min-width:14px;width:14px}.official .hero-dots button:after{inset:4px}#heroSlot{gap:10px}#heroSlot .photo-slot{min-height:100px}#heroSlot .row button{padding:5px 8px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.official .hero-frame .hero-slide{transition:none}}
+
+/* ── 미리보기 추가: 사진 캡션·라벨·확대 보기 (공개 반영 시 함께 검토) ── */
+.official .article figure.shot{margin:22px 0 30px;display:flex;flex-direction:column;gap:0}
+.official .article figure.shot img{max-width:100%;max-height:640px;object-fit:contain;border-radius:12px;cursor:zoom-in;
+  transition:box-shadow .15s ease,transform .15s ease;background:#eef2e9;margin:0 auto}
+.official .article figure.shot img:hover{box-shadow:0 10px 28px #253c2d26}
+.official .article figure.shot img:focus-visible{outline:3px solid #345b44;outline-offset:3px}
+.official .shotlabel{display:inline-block;align-self:flex-start;margin:10px 0 0;font-size:12px;letter-spacing:.02em;
+  padding:4px 10px;border-radius:999px;background:#eaf0e4;color:#3d5a43;border:1px solid #d3e0cc}
+.official .shotlabel.program{background:#eef3fb;color:#2f4a6b;border-color:#d3e0f2}
+.official .shotlabel.card{background:#fdf3e6;color:#6a4a1e;border-color:#f1dfc4}
+.official .shotcap{display:flex;flex-direction:column;gap:2px;margin:6px 0 0;font-size:15px;line-height:1.6;color:#3f5a48}
+.official .shotcap-main{font-weight:650}
+.official .shotcap-sub{color:#5f7568;font-size:14px}
+.official .shotcredit{font-size:12px;color:#7d8f83;word-break:break-all;margin-top:4px}
+.official .photo-note{font-size:13px;color:#5f7568;background:#f2f6ed;border:1px solid #dfe8d8;border-radius:10px;padding:12px 14px;margin:18px 0}
+body.lb-open{overflow:hidden}
+.lightbox{position:fixed;inset:0;z-index:90;background:#0f1a14e8;display:flex;align-items:center;justify-content:center;padding:3vh 4vw}
+.lightbox[hidden]{display:none}
+.lb-figure{margin:0;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb-figure img{max-width:min(1200px,92vw);max-height:80vh;object-fit:contain;border-radius:10px;background:#101a14;box-shadow:0 20px 60px #000a}
+.lb-figure figcaption{color:#e7efe7;font-size:15px;line-height:1.6;text-align:center;max-width:min(1000px,90vw)}
+.lb-close{position:absolute;top:14px;right:18px;background:#ffffff1f;color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:26px;line-height:1;cursor:pointer}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:#ffffff1f;color:#fff;border:0;border-radius:50%;width:52px;height:52px;font-size:28px;cursor:pointer}
+.lb-prev{left:18px}.lb-next{right:18px}
+.lb-close:hover,.lb-nav:hover{background:#ffffff38}
+@media(max-width:650px){.lb-nav{width:42px;height:42px;font-size:22px}.lb-prev{left:6px}.lb-next{right:6px}.lb-figure figcaption{font-size:13px}}
+
+/* 프로그램 로고·교구 이미지는 잘리지 않게 (미리보기 사본) */
+.official .entry-media img[src*="program_"]{object-fit:contain;background:#fff;padding:14px}
+.official .article figure.shot img[src*="program_"]{background:#fff;padding:18px;max-height:420px}
+.official .shotlabel.ai{background:#fdf1e3;color:#7a4a1c;border-color:#f0dcc3}
