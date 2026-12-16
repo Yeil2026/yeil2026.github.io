@@ -33,10 +33,9 @@ window.YEIL = {
      "role": 1
     },
     {
-     "name": "유치원 연혁",
+     "name": "반 이야기",
      "layout": "blog",
-     "role": 2,
-     "pending": true
+     "role": 2
     },
     {
      "name": "시설 소개",
@@ -49,9 +48,10 @@ window.YEIL = {
    "name": "교육과정",
    "categories": [
     {
-     "name": "반 이름",
+     "name": "교육과정 안내",
      "layout": "blog",
-     "role": 0
+     "role": 0,
+     "pending": true
     },
     {
      "name": "예일 특색교육",
@@ -136,8 +136,7 @@ window.YEIL = {
     {
      "name": "유치원 홍보영상",
      "layout": "blog",
-     "role": 0,
-     "pending": true
+     "role": 0
     },
     {
      "name": "네이버 블로그",
@@ -1974,6 +1973,8 @@ window.YEIL = {
   },
   {
    "id": "2026-11-19-free-choice-play",
+   "overview": true,
+   "catLabel": "교육과정 안내",
    "section": "education",
    "category": 0,
    "date": "2026-11-19",
@@ -2393,6 +2394,8 @@ window.YEIL = {
   },
   {
    "id": "2026-11-05-play-story-1",
+   "overview": true,
+   "catLabel": "교육과정 안내",
    "section": "education",
    "category": 0,
    "date": "2026-11-05",
@@ -2562,5 +2565,165 @@ window.YEIL = {
    "closing": "2027학년도에는 숲의 경험을 교실 속 놀이로 이어갑니다\n\n예일유치원은 2027학년도 특색교육으로 숲 활동과 도예토 놀이를 연결해 가고자 합니다.\n\n숲에서 만난 나뭇잎의 모양, 나뭇가지의 굽은 선, 계절에 따라 달라지는 자연의 모습을 교실에서도 다시 만나 보는 것입니다.\n나뭇잎을 흙에 눌러 흔적을 남겨 보거나, 나뭇가지를 세워 새로운 모양을 구성하고, 숲에서 떠올린 생각을 도예토로 표현할 수도 있습니다. 아이들의 관심에 따라 놀이가 이어지도록 준비하겠습니다.\n\n이번 체험은 그 교육의 방향을 부모님과 아이들이 함께 만나 본 시간이었습니다.\n\n스스로 생각하기, 그리고 함께 행복하기.\n\n예일유치원은 아이가 자기 생각으로 시도하는 순간을 기다리고, 함께하는 즐거움을 느낄 수 있도록 곁에서 돕겠습니다.\n\n2027학년도 입학설명회에 함께해 주신 가족 여러분께 감사드립니다. 앞으로도 이곳에서 예일 아이들의 놀이와 배움 이야기를 차근차근 전해 드리겠습니다.",
    "short": "2027학년도 입학설명회에서 가족이 함께 도예토 흙놀이를 해 보았습니다."
   }
- ]
+  ,
+  {
+   "id": "media-2026-art-festival",
+   "section": "media",
+   "category": 0,
+   "date": "2026-12-06",
+   "title": "2026 예일 예술제",
+   "short": "예일 예술제 무대의 순간을 담은 영상입니다.",
+   "body": "예일유치원 인스타그램(@yeyil_22150084)에 2026년 12월 6일 올린 릴스입니다.\n\n2026 예일 예술제 날 아이들이 무대에서 준비한 시간을 담았습니다. 영상은 인스타그램에서 재생됩니다.",
+   "gallery": [{"src": "assets/weekly/2026-12-05-2026-art-festival/photo-02.jpg", "caption": "2026 예일 예술제", "kind": "real"}],
+   "images": ["assets/weekly/2026-12-05-2026-art-festival/photo-02.jpg"],
+   "instagram": "https://www.instagram.com/reel/DgmyU5up3l_/",
+   "attachments": [],
+   "youtube": "",
+   "video": "",
+   "link": ""
+  },
+  {
+   "id": "media-memory-box",
+   "section": "media",
+   "category": 0,
+   "date": "2026-12-05",
+   "title": "MEMORY BOX — 예일예술제 추억 브이로그",
+   "short": "예술제의 추억을 브이로그 형식으로 담은 영상입니다.",
+   "body": "예일유치원 인스타그램(@yeyil_22150084)에 2026년 12월 5일 올린 릴스입니다.\n\n‘MEMORY BOX · 예일예술제 추억 브이로그’라는 문구로 시작하는 예술제 기록 영상입니다.",
+   "gallery": [{"src": "assets/weekly/2026-12-05-2026-art-festival/photo-01.jpg", "caption": "예일 예술제", "kind": "real"}],
+   "images": ["assets/weekly/2026-12-05-2026-art-festival/photo-01.jpg"],
+   "instagram": "https://www.instagram.com/reel/DgkhL6up__g/",
+   "attachments": [],
+   "youtube": "",
+   "video": "",
+   "link": ""
+  },
+  {
+   "id": "media-art-festival-practice",
+   "section": "media",
+   "category": 0,
+   "date": "2026-11-20",
+   "title": "우리는 예술제 연습중 — 북 연주 연습",
+   "short": "예술제를 준비하며 북 연주를 연습하는 모습을 담았습니다.",
+   "body": "예일유치원 인스타그램(@yeyil_22150084)에 2026년 11월 20일 올린 릴스입니다.\n\n‘우리는 예술제 연습중’, ‘예일유치원 귀요미들’이라는 문구와 함께 예술제를 앞두고 북 연주를 연습하는 아이들의 모습이 담겨 있습니다.",
+   "gallery": [{"src": "photos/festival.jpg", "caption": "예일 예술제 무대", "kind": "real"}],
+   "images": ["photos/festival.jpg"],
+   "instagram": "https://www.instagram.com/reel/Df95EVmTV2M/",
+   "attachments": [],
+   "youtube": "",
+   "video": "",
+   "link": ""
+  },
+  {
+   "id": "media-childrens-park-hike",
+   "section": "media",
+   "category": 0,
+   "date": "2026-11-13",
+   "title": "부모님과 어린이대공원 등반대회",
+   "short": "부모님과 함께 어린이대공원에서 열린 등반대회 영상입니다.",
+   "body": "예일유치원 인스타그램(@yeyil_22150084)에 2026년 11월 13일 올린 릴스입니다.\n\n‘부모님과 어린이대공원 등반대회’ 영상으로, 가을 어린이대공원에서 가족이 함께 걸은 하루를 담았습니다.",
+   "gallery": [{"src": "assets/weekly/2026-11-14-childrens-park-field-trip/photo-02.jpg", "caption": "어린이대공원 가을 나들이", "kind": "real"}],
+   "images": ["assets/weekly/2026-11-14-childrens-park-field-trip/photo-02.jpg"],
+   "instagram": "https://www.instagram.com/reel/DfrZ9zUB0bT/",
+   "attachments": [],
+   "youtube": "",
+   "video": "",
+   "link": ""
+  },
+  {
+   "id": "media-healing-concert-1",
+   "section": "media",
+   "category": 0,
+   "date": "2026-11-12",
+   "title": "학부모 힐링 음악회 — 반짝반짝 우리의 예일유치원",
+   "short": "부모님을 위한 힐링 음악회 영상입니다.",
+   "body": "예일유치원 인스타그램(@yeyil_22150084)에 2026년 11월 12일 올린 릴스입니다.\n\n학부모 힐링 음악회(부모님만을 위한 그림책 콘서트) 영상입니다.",
+   "gallery": [{"src": "assets/weekly/2026-11-13-healing-concert-2027-briefing/photo-03.jpg", "caption": "학부모 힐링 음악회", "kind": "real"}],
+   "images": ["assets/weekly/2026-11-13-healing-concert-2027-briefing/photo-03.jpg"],
+   "instagram": "https://www.instagram.com/reel/Dfo-JwvhKUI/",
+   "attachments": [],
+   "youtube": "",
+   "video": "",
+   "link": ""
+  },
+  {
+   "id": "media-healing-concert-2",
+   "section": "media",
+   "category": 0,
+   "date": "2026-11-12",
+   "title": "학부모 힐링 음악회 — 부모님께 드리는 작은 행복",
+   "short": "‘오늘은 우리 부모님들께 작은 행복을 선물하고 싶었습니다’로 시작하는 영상입니다.",
+   "body": "예일유치원 인스타그램(@yeyil_22150084)에 2026년 11월 12일 올린 릴스입니다.\n\n‘오늘은 우리 부모님들께 작은 행복을 선물하고 싶었습니다’라는 문구로 시작하는 학부모 힐링 음악회 영상입니다.",
+   "gallery": [{"src": "assets/weekly/2026-11-13-healing-concert-2027-briefing/photo-02.jpg", "caption": "학부모 힐링 음악회", "kind": "real"}],
+   "images": ["assets/weekly/2026-11-13-healing-concert-2027-briefing/photo-02.jpg"],
+   "instagram": "https://www.instagram.com/reel/Dfo9sX4BbVF/",
+   "attachments": [],
+   "youtube": "",
+   "video": "",
+   "link": ""
+  },
+  {
+   "id": "media-play-together",
+   "section": "media",
+   "category": 0,
+   "date": "2026-11-03",
+   "title": "동대문구 예일유치원 친구들, 함께 놀아요",
+   "short": "‘동대문구 예일유치원 친구들 함께 놀아요’ 문구가 담긴 영상입니다.",
+   "body": "예일유치원 인스타그램(@yeyil_22150084)에 2026년 11월 3일 올린 릴스입니다.\n\n‘동대문구 예일유치원 친구들 함께 놀아요’라는 문구가 담긴 소개 영상입니다.",
+   "gallery": [{"src": "photos/forest_walk.jpg", "caption": "숲에서 노는 예일 아이들", "kind": "real"}],
+   "images": ["photos/forest_walk.jpg"],
+   "instagram": "https://www.instagram.com/reel/DfSNMqZp3Z6/",
+   "attachments": [],
+   "youtube": "",
+   "video": "",
+   "link": ""
+  },
+  {
+   "id": "media-admission-briefing-1",
+   "section": "media",
+   "category": 0,
+   "date": "2026-10-31",
+   "title": "2027학년도 입학설명회 안내",
+   "short": "2027학년도 입학설명회를 안내하는 영상입니다.",
+   "body": "예일유치원 인스타그램(@yeyil_22150084)에 2026년 10월 31일 올린 릴스입니다.\n\n2027학년도 입학설명회를 안내하는 영상입니다.",
+   "gallery": [{"src": "assets/weekly/2026-11-03-2027-admission-briefing-clay/photo-03.jpg", "caption": "2027학년도 입학설명회 도예토 체험", "kind": "real"}],
+   "images": ["assets/weekly/2026-11-03-2027-admission-briefing-clay/photo-03.jpg"],
+   "instagram": "https://www.instagram.com/reel/DfKMAlUBxRL/",
+   "attachments": [],
+   "youtube": "",
+   "video": "",
+   "link": ""
+  },
+  {
+   "id": "media-admission-briefing-2",
+   "section": "media",
+   "category": 0,
+   "date": "2026-10-31",
+   "title": "2027학년도 입학설명회 — 화폐놀이·도예토·영어 프로그램",
+   "short": "화폐놀이·도예토·놀이체험영어·뮤지컬영어·정글비트유선생파닉스를 소개합니다.",
+   "body": "예일유치원 인스타그램(@yeyil_22150084)에 2026년 10월 31일 올린 릴스입니다.\n\n‘2027학년도 입학설명회 — 화폐놀이도예토·놀이체험영어·뮤지컬영어·정글비트유선생파닉스’라는 문구로 시작하는 프로그램 소개 영상입니다.",
+   "gallery": [{"src": "assets/weekly/2026-11-03-2027-admission-briefing-clay/photo-02.jpg", "caption": "2027학년도 입학설명회 도예토 체험", "kind": "real"}],
+   "images": ["assets/weekly/2026-11-03-2027-admission-briefing-clay/photo-02.jpg"],
+   "instagram": "https://www.instagram.com/reel/DfKLLfGh_4J/",
+   "attachments": [],
+   "youtube": "",
+   "video": "",
+   "link": ""
+  },
+  {
+   "id": "media-teacher-clay-art",
+   "section": "media",
+   "category": 0,
+   "date": "2026-10-31",
+   "title": "선생님들이 만든 도예토 작품",
+   "short": "선생님들이 직접 만든 도예토 작품을 소개하는 게시물입니다.",
+   "body": "예일유치원 인스타그램(@yeyil_22150084)에 2026년 10월 31일 올린 게시물입니다.\n\n선생님들이 직접 만든 도예토 작품(#교사작품)을 소개합니다.",
+   "gallery": [{"src": "assets/weekly/2026-11-03-2027-admission-briefing-clay/photo-01.jpg", "caption": "선생님들의 도예토 작품", "kind": "real"}],
+   "images": ["assets/weekly/2026-11-03-2027-admission-briefing-clay/photo-01.jpg"],
+   "instagram": "https://www.instagram.com/p/DfKYGHVhipA/",
+   "attachments": [],
+   "youtube": "",
+   "video": "",
+   "link": ""
+  } ]
 };
