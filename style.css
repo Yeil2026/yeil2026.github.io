@@ -318,3 +318,6 @@ footer small{font-size:13.5px}
  .official .fieldrow{gap:10px}
  .official .fieldrow input[type=month]{flex:1 1 150px;max-width:none}
 }
+
+/* 대문 사진 위 컨트롤(화살표·점·일시정지)은 화면에 보이지 않게 합니다. 5초 자동 넘김은 그대로 동작합니다. */
+.official .hero-controls{display:none!important}
