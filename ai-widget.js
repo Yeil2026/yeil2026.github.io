@@ -527,7 +527,7 @@
 
   /* 우측 하단 버튼이 상담 버튼·링크·토글·푸터 글자 위에 겹치면 잠시 비켜 줍니다. */
   function setupAvoid() {
-    var SEL = '[data-ai-avoid], .admissioncta, footer .wrap, #phone, .sectionhead a, .tabs a, .morebox summary, .consultation a, .consultation button, .consultation input, .consultation textarea, .detail-back, .hero-cta a';
+    var SEL = '[data-ai-avoid], .admissioncta, footer .wrap, #phone, .sectionhead a, .tabs a, .morebox summary, .morecontent, .photonote-line, .consultation a, .consultation button, .consultation input, .consultation textarea, .detail-back, .hero-cta a';
     var ticking = false;
     function check() {
       ticking = false;
