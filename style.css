@@ -545,11 +545,12 @@ h2.storyhead{margin-top:28px}
 .official .article.mealpage .meal-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin:0 0 20px}
 .official .article.mealpage .meal-layout.solo{grid-template-columns:minmax(0,1fr)}
 .official .article.mealpage .meal-plans,.official .article.mealpage .meal-photos{min-width:0}
-/* 왼쪽: 2026년 12월 식단표 앞장(위)·뒷장(아래)을 간격 없이 한 장처럼 이어 붙임 */
+/* 왼쪽: 2026년 12월 식단표를 원본 한 장 그대로(분할 없음) */
 .official .article.mealpage .meal-plans .shotgrid{grid-template-columns:minmax(0,1fr);gap:0;margin:0}
 .official .article.mealpage .meal-plans .shotgrid figure.shot{border-radius:0;box-shadow:none}
 .official .article.mealpage .meal-plans .shotgrid figure.shot:first-child{border-radius:14px 14px 0 0;border-bottom:0}
 .official .article.mealpage .meal-plans .shotgrid figure.shot:last-child{border-radius:0 0 14px 14px}
+.official .article.mealpage .meal-plans .shotgrid figure.shot:only-child{border-radius:14px;border-bottom:1px solid #e1e9dd}
 .official .article.mealpage .meal-plans .shotgrid figure.shot img{aspect-ratio:auto;min-height:0;object-fit:contain;background:#fff}
 /* 오른쪽: 실제 급식 사진 앞 4장은 2×2 네모 그리드, 다섯 번째부터는 그 아래에 */
 .official .article.mealpage .meal-photos>.meal-sub{margin:0 0 10px}
@@ -566,6 +567,7 @@ h2.storyhead{margin-top:28px}
   .official .article.mealpage .meal-plans .shotgrid figure.shot{padding-bottom:9px;border-radius:0}
   .official .article.mealpage .meal-plans .shotgrid figure.shot:first-child{border-radius:12px 12px 0 0}
   .official .article.mealpage .meal-plans .shotgrid figure.shot:last-child{border-radius:0 0 12px 12px}
+  .official .article.mealpage .meal-plans .shotgrid figure.shot:only-child{border-radius:12px;border-bottom:1px solid #e1e9dd}
   .official .article.mealpage .meal-photos>.meal-sub{margin:0 0 8px}
   .official .article.mealpage .meal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}
   .official .article.mealpage .meal-grid figure.shot{padding-bottom:8px;border-radius:11px}
