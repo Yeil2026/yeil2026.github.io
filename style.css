@@ -379,3 +379,16 @@ h2.storyhead{margin-top:28px}
 .article iframe.igframe{aspect-ratio:4/5;max-width:420px;margin:6px auto 14px;display:block;background:#fff;border:1px solid #e2e8df;border-radius:12px}
 @media(max-width:900px){.edumenugrid{grid-template-columns:repeat(2,minmax(0,1fr))}.videowall{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.edumenugrid{grid-template-columns:1fr}.videowall{grid-template-columns:1fr}.storycard{grid-template-columns:1fr}.sc-media{aspect-ratio:16/10}.sc-body h3{font-size:18px}.classintro{padding:16px}.sc-full{padding:14px}}
+
+/* 교육과정 안내 글 · 반 이야기 펼침: 게시물 상세와 같은 사진 배치 */
+.official .eduessay .shotgrid,.official .sc-fullinner .shotgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:0 0 18px}
+.official .eduessay .shotgrid figure.shot,.official .sc-fullinner .shotgrid figure.shot{margin:0;padding-bottom:12px;gap:0;background:#fff;border:1px solid #e1e9dd;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px #263e3010;display:flex;flex-direction:column}
+.official .eduessay .shotgrid figure.shot img,.official .sc-fullinner .shotgrid figure.shot img{width:100%;height:auto;aspect-ratio:4/3;max-height:none;object-fit:cover;border-radius:0;margin:0;display:block;cursor:zoom-in}
+.official .eduessay .shotgrid .shotlabel,.official .sc-fullinner .shotgrid .shotlabel{align-self:flex-start;margin:10px 12px 0;font-size:11px;line-height:1.5;padding:3px 9px}
+.official .eduessay .shotgrid .shotcap,.official .sc-fullinner .shotgrid .shotcap{margin:7px 12px 0;font-size:14px;gap:1px;line-height:1.55;display:flex;flex-direction:column;color:#3f5a48}
+.official .eduessay .shotgrid .shotcap-main,.official .sc-fullinner .shotgrid .shotcap-main{font-weight:600}
+.official .eduessay .shotgrid .shotcredit,.official .sc-fullinner .shotgrid .shotcredit{margin:5px 12px 0;font-size:11px;color:#7d8f83}
+@media(max-width:650px){
+ .official .eduessay .shotgrid,.official .sc-fullinner .shotgrid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+ .official .eduessay .shotgrid figure.shot img,.official .sc-fullinner .shotgrid figure.shot img{aspect-ratio:1/1}
+}
