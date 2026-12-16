@@ -82,7 +82,7 @@ document.addEventListener('click', e => { if (!e.target.closest('.navgroup')) do
 /* ── 공통 카드(게시판/사진첩/블로그) ── */
 function cards(p, items, mode = 'gallery') {
   let g = E('div', '', 'collection ' + mode);
-  if (!items.length) { p.append(E('p', '등록된 게시물이 없습니다.', 'empty')); return; }
+  if (!items.length) { p.append(E('p', '게시된 글이 없습니다.', 'empty')); return; }
   sorted(items).forEach(x => {
     let c = route('', '#post/' + encodeURIComponent(x.id), 'entry');
     let media = E('div', '', 'entry-media');
@@ -111,7 +111,7 @@ function socials(p) {
 let disposeHero = () => {};
 function heroSlider() {
   const photos = (Array.isArray(s.heroPhotos) && s.heroPhotos.length ? s.heroPhotos : [s.hero]).filter(u => typeof u === 'string' && safe(u, 'image'));
-  if (!photos.length) return E('div', '예일유치원 대표 사진 · 관리자에서 등록', 'heroempty');
+  if (!photos.length) return E('div', '예일유치원', 'heroempty');
   const box = E('div', '', 'hero-slider'), frame = E('div', '', 'hero-frame');
   box.setAttribute('aria-label', '예일유치원 대표 사진 슬라이드'); box.append(frame);
   const images = photos.map((u, i) => {
@@ -421,8 +421,9 @@ const EDU_ESSAY_IDS = ['2026-11-19-free-choice-play', '2026-11-05-play-story-1']
 const STORY_SKIP_IDS = ['gallery-clay', 'edu-class', 'gallery-teacher-clay-art'];   /* 선생님 도예토 작품은 사진첩 > 특색활동에만 */
 const CLASS_WORDS = ['핑크', '블루', '레드', '옐로', '옐로우', '그린', '퍼플', '오렌지', '무지개', '나리', '누리', '다솜', '다온', '새빛', '새별'];
 
-/* 글 제목·소개에 적힌 반 이름만 읽어 옵니다. (2027 반 이름으로 바꾸지 않음) */
+/* 글에 표시된 반(classTag)이 있으면 그것을, 없으면 제목·소개에 적힌 반 이름만 읽어 옵니다. (2027 반 이름으로 바꾸지 않음) */
 function classTag(x) {
+  if (x.classTag) return String(x.classTag);
   const text = cleanTitle(x.title) + ' ' + String(x.short || '');
   for (const w of CLASS_WORDS) {
     const m = text.match(new RegExp(w + '\\s?(\\d)?\\s?반'));
@@ -434,7 +435,7 @@ function classTag(x) {
 /* 교육과정 첫 화면 — 하위 메뉴 바로가기 + 교육 이야기 글 */
 function eduOverview() {
   const box = E('div', '', 'eduoverview');
-  box.append(E('p', '예일유치원의 교육과정을 소개합니다. 예일 특색교육과 오후 특성화활동, 방과후 프로그램을 아래에서 바로 들어가 볼 수 있습니다.', 'sectionlead'));
+  box.append(E('p', '예일유치원의 교육과정을 소개합니다. 숲과 자연, 도예토 흙놀이를 중심으로 한 특색교육과 오후 특성화활동, 방과후 프로그램을 만나 보세요.', 'sectionlead'));
   const cards = [
     ['#education/1', '예일 특색교육', '숲과 자연, 도예토 흙놀이를 중심으로 한 특색교육'],
     ['#education/2', '오후 특성화활동', '오후에 진행하는 특성화활동'],
@@ -505,7 +506,7 @@ function greeting(m, i) {
   main.append(E('h2', m[2][i], 'cat-title'));
   const box = philosophyBox();
   const items = sorted(posts.filter(x => x.section === 'about' && Number(x.category) === i && x.id !== PHILOSOPHY_ID));
-  if (!items.length && !box) { main.append(E('p', '등록된 게시물이 없습니다.', 'empty')); return; }
+  if (!items.length && !box) { main.append(E('p', '게시된 글이 없습니다.', 'empty')); return; }
   const first = items[0];
   if (first) {
     const art = E('article', '', 'article brochure greeting');
@@ -587,7 +588,7 @@ function classStories() {
   const tags = [];
   items.forEach(x => { x.__tag = classTag(x) || '예일 전체'; if (tags.indexOf(x.__tag) < 0) tags.push(x.__tag); });
 
-  main.append(E('p', '반별 놀이와 활동 이야기를 최신순으로 모았습니다. 반 이름을 눌러 골라 볼 수 있고, 카드를 누르면 사진과 본문 전체가 바로 펼쳐집니다.', 'sectionlead'));
+  main.append(E('p', '반별 놀이와 활동 이야기를 최신순으로 모았습니다.', 'sectionlead'));
   const bar = E('div', '', 'storyfilters');
   bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', '반별 필터');
   const list = E('div', '', 'storylist');
@@ -624,7 +625,7 @@ function storyCard(x) {
   body.append(meta, E('h3', cleanTitle(x.title)));
   const text = x.short || firstSentence(x.body || '');
   if (text) body.append(E('p', text));
-  const more = E('span', '눌러서 사진과 이야기 전체 보기', 'sc-open');
+  const more = E('span', '이야기 전체 보기', 'sc-open');
   body.append(more);
   btn.append(media, body);
   const full = E('div', '', 'sc-full'); full.hidden = true;
@@ -633,7 +634,7 @@ function storyCard(x) {
       if (!full.dataset.built) { full.append(fullStory(x)); full.dataset.built = '1'; }
       full.hidden = false; btn.setAttribute('aria-expanded', 'true'); more.textContent = '접기';
     } else {
-      full.hidden = true; btn.setAttribute('aria-expanded', 'false'); more.textContent = '눌러서 사진과 이야기 전체 보기';
+      full.hidden = true; btn.setAttribute('aria-expanded', 'false'); more.textContent = '이야기 전체 보기';
     }
   };
   art.append(btn, full);
@@ -667,7 +668,7 @@ function videoWall() {
   main.append(E('p', '예일유치원의 행사와 아이들의 놀이 시간을 영상으로 담았습니다.', 'sectionlead'));
   const items = posts.filter(x => x.section === 'media' && Number(x.category) === 0 && !x.hidden);
   items.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-  if (!items.length) { main.append(E('p', '등록된 영상이 없습니다.', 'empty')); return; }
+  if (!items.length) { main.append(E('p', '게시된 영상이 없습니다.', 'empty')); return; }
   const grid = E('div', '', 'videowall');
   items.forEach(x => grid.append(videoCard(x)));
   main.append(grid);
@@ -720,7 +721,7 @@ function isDirectCategory(key, i, items) {
 /* 목록은 그대로 두고, 글을 한 번 누르면 사진과 본문 전체가 펼쳐지는 카드 */
 function expandList(items, mode = 'list') {
   const wrap = E('div', '', 'inlinelist ' + mode);
-  if (!items.length) { wrap.append(E('p', '등록된 게시물이 없습니다.', 'empty')); return wrap; }
+  if (!items.length) { wrap.append(E('p', '게시된 글이 없습니다.', 'empty')); return wrap; }
   sorted(items).forEach(x => wrap.append(expandCard(x)));
   return wrap;
 }
@@ -740,7 +741,7 @@ function expandCard(x) {
   body.append(meta, E('h3', cleanTitle(x.title)));
   const text = x.short || firstSentence(x.body || '');
   if (text) body.append(E('p', text));
-  const open = E('span', '눌러서 사진과 본문 전체 보기', 'sc-open');
+  const open = E('span', '본문 전체 보기', 'sc-open');
   body.append(open);
   btn.append(media, body);
   const full = E('div', '', 'sc-full'); full.hidden = true;
@@ -753,7 +754,7 @@ function expandCard(x) {
       }
       full.hidden = false; btn.setAttribute('aria-expanded', 'true'); open.textContent = '접기';
     } else {
-      full.hidden = true; btn.setAttribute('aria-expanded', 'false'); open.textContent = '눌러서 사진과 본문 전체 보기';
+      full.hidden = true; btn.setAttribute('aria-expanded', 'false'); open.textContent = '본문 전체 보기';
     }
   };
   art.append(btn, full);
@@ -865,7 +866,7 @@ function buildFolder(f, host) {
 
 function renderFolderGrid(host) {
   const folders = eventFolders();
-  if (!folders.length) { host.append(E('p', '등록된 행사 폴더가 없습니다.', 'empty')); return; }
+  if (!folders.length) { host.append(E('p', '아직 행사 자료가 없습니다.', 'empty')); return; }
   const grid = E('div', '', 'foldergrid');
   const panel = E('div', '', 'folderpanel'); panel.hidden = true;
   let openKey = null, openBtn = null, openLabel = null;
@@ -899,7 +900,7 @@ function renderFolderGrid(host) {
 }
 
 function eventFolderPage() {
-  main.append(E('p', '행사를 폴더처럼 모았습니다. 카드를 한 번 누르면 그 행사의 사진·영상과 짧은 소개가 바로 펼쳐집니다.', 'sectionlead'));
+  main.append(E('p', '행사별로 그날의 사진과 영상, 짧은 소개를 모았습니다.', 'sectionlead'));
   renderFolderGrid(main);
 }
 
@@ -929,9 +930,9 @@ function mealPage(items) {
   const plans = list.filter(isPlan).sort((a, b) => monthKey(b).localeCompare(monthKey(a)) || byNewest(a, b));
   const guides = list.filter(x => !isPlan(x));
   const newest = plans[0];
-  main.append(E('p', '이번 달 식단표와 아이들이 실제로 먹은 급식 사진을 먼저 보여 드립니다. 지난달 자료는 아래에서 접어서 보실 수 있습니다.', 'sectionlead'));
+  main.append(E('p', '이번 달 식단표와 아이들이 실제로 먹은 급식 사진입니다.', 'sectionlead'));
   if (!newest) {
-    main.append(E('p', '이번 달 식단표는 준비되는 대로 이 페이지에 올리겠습니다.', 'empty'));
+    main.append(E('p', '이번 달 식단표는 아직 없습니다.', 'empty'));
   } else {
     const art = E('article', '', 'article brochure mealpage');
     const shots = postShots(newest);
@@ -980,7 +981,7 @@ function mealPage(items) {
   guides.forEach(x => { if (x.body) main.append(accordion('급식 운영 안내 — ' + cleanTitle(x.title), x.body)); });
   const older = plans.slice(1);
   if (!older.length) {
-    main.append(E('p', '지난달(2026년 11월) 식단 자료는 아직 없습니다. 지난 자료가 생기면 월별로 이곳에 접어서 보관합니다.', 'photonote-line'));
+    main.append(E('p', '2026년 11월 식단 자료는 없습니다.', 'photonote-line'));
   } else {
     main.append(E('h3', '지난달 식단 자료', 'meal-sub'));
     older.forEach(p => {
@@ -1023,13 +1024,13 @@ function board(m, i) {
   if (m[0] === 'about' && i === roleIndex('about', 0)) { greeting(m, i); return; }
   if (m[0] === 'about' && i === roleIndex('about', 2)) { classStories(m); return; }
   main.append(E('h2', m[2][i], 'cat-title'));
-  if (isPending(m[0], i)) { main.append(E('p', '준비 중입니다. 자료가 준비되는 대로 이 페이지에서 안내해 드리겠습니다.', 'empty')); return; }
+  if (isPending(m[0], i)) { main.append(E('p', '준비 중입니다.', 'empty')); return; }
   let items = posts.filter(x => x.section === m[0] && Number(x.category) === i);
   if (m[0] === 'media' && i === 0) { videoWall(); return; }
   if (m[0] === 'education') {
     main.append(E('p', eduIntro(i), 'sectionlead'));
     items.sort((a, b) => eduNum(a) - eduNum(b));
-    if (!items.length) main.append(E('p', '등록된 게시물이 없습니다.', 'empty'));
+    if (!items.length) main.append(E('p', '게시된 글이 없습니다.', 'empty'));
     else { let g = E('div', '', 'photogrid edu'); items.forEach(x => g.append(photoCard(x, { full: true, moreText: '자세히 보기 →' }))); main.append(g); }
     return;
   }
