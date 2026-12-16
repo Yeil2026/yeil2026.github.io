@@ -767,7 +767,7 @@ function directPage(m, i, items) {
   const art = E('article', '', 'article brochure directpage');
   const headTitle = cleanTitle(first.title);
   const catName = String(m[2][i] || '');
-  const shown = catName && headTitle.indexOf(catName + ' ·') === 0 ? headTitle.slice(catName.length + 1).trim() : headTitle;
+  const shown = catName && headTitle.indexOf(catName + ' ·') === 0 ? headTitle.slice(catName.length + 1).replace(/^[\s·]+/, '').trim() : headTitle;
   art.append(E('h3', shown || headTitle, 'direct-title'));
   if (first.date) art.append(E('span', postDateLabel(first), 'direct-date'));
   if (first.short) art.append(paras(first.short, 'lead'));
