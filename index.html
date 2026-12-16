@@ -304,34 +304,89 @@ function consultation() {
 <p class="form-status" role="status" aria-live="polite" style="margin:14px 0 0;font-weight:600"></p>
 <button type="submit">입학 상담 신청 전송</button> <a class="button secondary" href="${PHONE_TEL}">전화 상담 ${PHONE}</a></form>`;
   let form = panel.querySelector('form'), status = panel.querySelector('.form-status'), submitBtn = form.querySelector('button[type="submit"]');
-  function setStatus(text, color) { status.textContent = text; status.style.color = color; }
+  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/yeil-2026@naver.com';
+  const NOTIFY_ENDPOINT = 'https://yeil2026.vercel.app/api/kakao-notify';
+  const EMAIL_TIMEOUT = 20000, NOTIFY_TIMEOUT = 10000;
+  // 접수 상태를 색·아이콘과 함께 눈에 띄게 보여 줍니다.
+  function setStatus(state, title, detail) {
+    const look = {
+      sending: ['#f7f4ef', '#4a5b3f', '#ddd4c4', '⏳'],
+      success: ['#e8f4e4', '#1f5c1f', '#7ab26f', '✅'],
+      failed: ['#fdecea', '#a4160f', '#e0a29c', '❌'],
+    }[state] || ['#f7f4ef', '#333', '#ddd', ''];
+    status.className = 'form-status ' + state;
+    status.style.cssText = 'margin:16px 0 0;border:1.5px solid ' + look[2] + ';background:' + look[0] + ';color:' + look[1] + ';border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;line-height:1.5';
+    status.textContent = '';
+    status.append(E('strong', title));
+    status.firstChild.style.cssText = 'font-size:1.05em;font-weight:700;color:' + look[1];
+    if (detail) status.append(E('span', detail));
+    status.setAttribute('data-state', state);
+  }
+  // 시간 제한이 걸린 요청: 응답이 없으면 끊고 결과를 돌려줍니다(무한 대기 방지).
+  function postWithTimeout(url, options, ms) {
+    const ctl = new AbortController();
+    const timer = setTimeout(function () { ctl.abort(); }, ms);
+    const started = Date.now();
+    return fetch(url, Object.assign({}, options, { signal: ctl.signal }))
+      .then(async function (res) {
+        const text = await res.text();
+        let data = null; try { data = JSON.parse(text); } catch (_) { data = null; }
+        return { ok: res.ok, status: res.status, data: data, snippet: String(text || '').slice(0, 200), ms: Date.now() - started };
+      })
+      .catch(function (err) {
+        const aborted = err && (err.name === 'AbortError' || /abort/i.test(String(err.message || '')));
+        return { ok: false, status: 0, data: null, error: aborted ? 'timeout' : String((err && err.message) || err), ms: Date.now() - started };
+      })
+      .finally(function () { clearTimeout(timer); });
+  }
   form.addEventListener('submit', async function (ev) {
-    ev.preventDefault(); submitBtn.disabled = true; setStatus('전송 중입니다…', '#4a5b3f');
-    // 메일 전송과 동시에 원장님 카카오톡 알림도 보냅니다. 알림이 실패해도 메일 전송은 그대로 진행됩니다.
-    try {
-      const fd = new FormData(form);
-      const notify = {
-        child: String(fd.get('아이 이름') || '').trim(),
-        contact: String(fd.get('보호자 연락처') || '').trim(),
-        question: String(fd.get('문의 내용') || '').trim(),
-        honeypot: String(fd.get('_honey') || '').trim(),
-      };
-      fetch('https://yeil2026.vercel.app/api/kakao-notify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(notify),
-      }).catch(function () { /* 알림 실패는 메일 전송에 영향을 주지 않습니다 */ });
-    } catch (_) { /* 알림 준비 중 오류도 무시합니다 */ }
-    try {
-      const res = await fetch('https://formsubmit.co/ajax/yeil-2026@naver.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) });
-      let data = null; try { data = await res.json(); } catch (_) { data = null; }
-      const ok = res.ok && data && (data.success === true || data.success === 'true');
-      const msg = (data && data.message) || '';
-      if (ok) { form.reset(); setStatus('입학 상담 신청이 정상 전송되었습니다. 확인 후 연락드리겠습니다.', '#2f6b2f'); }
-      else if (/activ|confirm|verif/i.test(msg)) { setStatus('전송 요청이 접수되었습니다. 수신 메일함에서 인증(Activate) 확인 후 정상적으로 접수됩니다.', '#8a6d1f'); }
-      else { setStatus('전송에 실패했습니다. 잠시 후 다시 시도하시거나 전화 상담 02-2215-0084를 이용해 주세요.', '#b3261e'); }
-    } catch (err) { setStatus('전송에 실패했습니다. 잠시 후 다시 시도하시거나 전화 상담 02-2215-0084를 이용해 주세요.', '#b3261e'); }
-    finally { submitBtn.disabled = false; }
+    ev.preventDefault();
+    if (form.dataset.sent === '1') return;
+    submitBtn.disabled = true;
+    setStatus('sending', '전송 중입니다…', '잠시만 기다려 주세요. 결과가 나오면 이 자리에 바로 알려 드립니다.');
+    let fd = null; try { fd = new FormData(form); } catch (_) { fd = null; }
+    const notifyData = {
+      child: String((fd && fd.get('아이 이름')) || '').trim(),
+      contact: String((fd && fd.get('보호자 연락처')) || '').trim(),
+      question: String((fd && fd.get('문의 내용')) || '').trim(),
+      honeypot: String((fd && fd.get('_honey')) || '').trim(),
+    };
+    // 접수(메일)와 카카오톡 알림은 서로 영향을 주지 않도록 따로 보냅니다. 각각 시간 제한이 있습니다.
+    const [emailOut, notifyOut] = await Promise.allSettled([
+      fd ? postWithTimeout(FORM_ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd }, EMAIL_TIMEOUT)
+         : Promise.reject(new Error('form_data_unavailable')),
+      postWithTimeout(NOTIFY_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(notifyData) }, NOTIFY_TIMEOUT),
+    ]);
+    const pack = function (o) { return o.status === 'fulfilled' ? o.value : { ok: false, status: 0, data: null, error: String((o.reason && o.reason.message) || o.reason) }; };
+    const email = pack(emailOut), notify = pack(notifyOut);
+    // 점검용 기록(화면에는 보이지 않습니다)
+    window.__yeilLastSubmit = {
+      at: new Date().toISOString(),
+      email: { ok: email.ok, status: email.status, success: email.data && email.data.success, message: email.data && email.data.message, error: email.error, ms: email.ms },
+      notify: { ok: notify.ok, status: notify.status, body: notify.data, error: notify.error, ms: notify.ms },
+    };
+    const d = email.data || {};
+    const accepted = !!email.ok && d && (d.success === true || d.success === 'true');
+    const now = new Date();
+    const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    if (accepted) {
+      // 접수 성공: 입력값은 지우지 않고 그대로 두고, 다시 보내지지 않도록 잠급니다.
+      form.dataset.sent = '1';
+      submitBtn.textContent = '전송 완료';
+      submitBtn.disabled = true;
+      Array.prototype.forEach.call(form.querySelectorAll('input, textarea'), function (el) {
+        if (el.type === 'checkbox') el.disabled = true; else el.readOnly = true;
+      });
+      setStatus('success', '입학 상담 신청이 접수되었습니다. (' + hhmm + ' 접수)',
+        '확인 후 연락드리겠습니다. 급하신 문의는 전화 상담 ' + PHONE + '으로 연락 주세요.');
+    } else {
+      submitBtn.disabled = false;
+      const why = email.error === 'timeout'
+        ? '전송 시간이 너무 길어져 접수 여부를 확인하지 못했습니다. '
+        : (/activ|confirm|verif/i.test(String(d.message || '')) ? '수신 메일함 인증이 끝나지 않아 접수가 완료되지 않았습니다. ' : '전송이 완료되지 않았습니다. ');
+      setStatus('failed', '접수되지 않았습니다.',
+        why + '입력하신 내용은 그대로 남아 있습니다. 잠시 후 다시 [입학 상담 신청 전송]을 눌러 주시거나, 전화 상담 ' + PHONE + '으로 연락 주세요.');
+    }
   });
   main.append(panel);
 }
