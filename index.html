@@ -932,14 +932,27 @@ function mealPage(items) {
     const cards = shots.filter(g => /식단표/.test(String(g.caption || '')) || g.kind === 'card');
     const meals = shots.filter(g => cards.indexOf(g) < 0);
     art.append(E('h3', monthLabel(monthKey(newest)) + ' 식단표', 'meal-head'));
-    if (cards.length) art.append(shotgrid(cards, shots));
+    /* PC: 왼쪽에 식단표 앞장·뒷장을 세로로 이어서, 오른쪽에 급식 사진 2×2 네모 그리드 (좁은 화면에서는 위아래로) */
+    const layout = E('div', '', 'meal-layout');
+    if (cards.length) {
+      const planCol = E('div', '', 'meal-plans');
+      planCol.append(shotgrid(cards, shots));
+      layout.append(planCol);
+    }
     if (meals.length) {
+      const photoCol = E('div', '', 'meal-photos');
       const dates = meals.map(g => (String(g.caption || '').match(/(\d{1,2})월\s*(\d{1,2})일/) || [''])[0]).filter(Boolean);
       let sub = '실제 급식 사진';
       if (dates.length) sub += ' · ' + dates[0].replace(/\s+/g, ' ') + (dates.length > 1 ? ' ~ ' + dates[dates.length - 1].replace(/\s+/g, ' ') : '');
-      art.append(E('h4', sub, 'meal-sub'));
-      art.append(shotgrid(meals, shots));
-      art.append(E('p', '사진은 예일유치원이 아이들에게 제공한 점심 식판을 그대로 촬영한 것입니다. 사진 아래 날짜는 실제로 제공한 날입니다.', 'photonote-line'));
+      photoCol.append(E('h4', sub, 'meal-sub'));
+      photoCol.append(shotgrid(meals.slice(0, 4), shots, 'meal-grid'));
+      if (meals.length > 4) photoCol.append(shotgrid(meals.slice(4), shots, 'meal-more'));
+      photoCol.append(E('p', '사진은 예일유치원이 아이들에게 제공한 점심 식판을 그대로 촬영한 것입니다. 사진 아래 날짜는 실제로 제공한 날입니다.', 'photonote-line'));
+      layout.append(photoCol);
+    }
+    if (layout.childNodes.length) {
+      if (!cards.length || !meals.length) layout.classList.add('solo');
+      art.append(layout);
     }
     let body = bodyBlock(newest); if (body) art.append(body);
     if (safe(newest.link)) art.append(A('식단표 원문 보기', newest.link));

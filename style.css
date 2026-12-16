@@ -538,3 +538,40 @@ h2.storyhead{margin-top:28px}
 /* 사진이 없는 글은 목록 카드의 사진 자리를 비우지 않습니다. */
 .inlinelist .sc-media.noimg{aspect-ratio:auto;min-height:78px;padding:14px;background:#eef3e8;display:grid;place-items:center}
 @media(max-width:650px){.inlinelist .sc-media.noimg{min-height:66px}}
+
+/* ─────────────────────────────────────────────
+   2026-12-16: 급식 안내 — 식단표 앞·뒷장 세로 연결 + 실제 급식 사진 2×2 네모 그리드
+   ───────────────────────────────────────────── */
+.official .article.mealpage .meal-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin:0 0 20px}
+.official .article.mealpage .meal-layout.solo{grid-template-columns:minmax(0,1fr)}
+.official .article.mealpage .meal-plans,.official .article.mealpage .meal-photos{min-width:0}
+/* 왼쪽: 2026년 12월 식단표 앞장(위)·뒷장(아래)을 간격 없이 한 장처럼 이어 붙임 */
+.official .article.mealpage .meal-plans .shotgrid{grid-template-columns:minmax(0,1fr);gap:0;margin:0}
+.official .article.mealpage .meal-plans .shotgrid figure.shot{border-radius:0;box-shadow:none}
+.official .article.mealpage .meal-plans .shotgrid figure.shot:first-child{border-radius:14px 14px 0 0;border-bottom:0}
+.official .article.mealpage .meal-plans .shotgrid figure.shot:last-child{border-radius:0 0 14px 14px}
+.official .article.mealpage .meal-plans .shotgrid figure.shot img{aspect-ratio:auto;min-height:0;object-fit:contain;background:#fff}
+/* 오른쪽: 실제 급식 사진 앞 4장은 2×2 네모 그리드, 다섯 번째부터는 그 아래에 */
+.official .article.mealpage .meal-photos>.meal-sub{margin:0 0 10px}
+.official .article.mealpage .meal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 12px}
+.official .article.mealpage .meal-grid figure.shot img{aspect-ratio:1/1;min-height:0;object-fit:cover}
+.official .article.mealpage .meal-more{grid-template-columns:minmax(0,1fr);gap:12px;margin:0 0 12px}
+.official .article.mealpage .meal-more figure.shot img{aspect-ratio:4/3;min-height:0;object-fit:cover}
+.official .article.mealpage .meal-photos .photonote-line{margin:10px 2px 0}
+@media(max-width:980px){
+  .official .article.mealpage .meal-layout{grid-template-columns:minmax(0,1fr);gap:18px}
+}
+@media(max-width:650px){
+  .official .article.mealpage .meal-layout{gap:16px;margin-bottom:16px}
+  .official .article.mealpage .meal-plans .shotgrid figure.shot{padding-bottom:9px;border-radius:0}
+  .official .article.mealpage .meal-plans .shotgrid figure.shot:first-child{border-radius:12px 12px 0 0}
+  .official .article.mealpage .meal-plans .shotgrid figure.shot:last-child{border-radius:0 0 12px 12px}
+  .official .article.mealpage .meal-photos>.meal-sub{margin:0 0 8px}
+  .official .article.mealpage .meal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}
+  .official .article.mealpage .meal-grid figure.shot{padding-bottom:8px;border-radius:11px}
+  .official .article.mealpage .meal-grid figure.shot img{aspect-ratio:1/1;min-height:0}
+  .official .article.mealpage .meal-grid .shotcap{margin:5px 8px 0;font-size:12px}
+  .official .article.mealpage .meal-more{grid-template-columns:minmax(0,1fr);margin:0 0 10px}
+  .official .article.mealpage .meal-more figure.shot{padding-bottom:8px;border-radius:11px}
+  .official .article.mealpage .meal-more figure.shot img{aspect-ratio:4/3;min-height:0}
+}

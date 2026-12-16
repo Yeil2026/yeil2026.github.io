@@ -2637,7 +2637,7 @@ window.YEIL = {
    "date": "2026-12-05",
    "title": "2026 예일예술제 — MEMORY BOX 추억 보관함",
    "short": "예술제를 함께한 아이들의 소중한 순간을 담았습니다.",
-   "body": "아이들의 하루를 한 대의 카메라로 기록한 영상입니다.\n\n교실에서의 놀이, 강당에서의 북 연주, 친구들과 어울리는 순간들이 이어집니다.",
+   "body": "",
    "gallery": [
     {
      "src": "assets/weekly/2026-12-16-promo-reels/memory-box.jpg",
