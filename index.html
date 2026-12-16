@@ -418,7 +418,7 @@ function consultation() {
 
 /* ── 교육과정 첫 화면 · 반 이야기 · 홍보영상 ── */
 const EDU_ESSAY_IDS = ['2026-11-19-free-choice-play', '2026-11-05-play-story-1'];
-const STORY_SKIP_IDS = ['gallery-clay', 'edu-class'];
+const STORY_SKIP_IDS = ['gallery-clay', 'edu-class', 'gallery-teacher-clay-art'];   /* 선생님 도예토 작품은 사진첩 > 특색활동에만 */
 const CLASS_WORDS = ['핑크', '블루', '레드', '옐로', '옐로우', '그린', '퍼플', '오렌지', '무지개', '나리', '누리', '다솜', '다온', '새빛', '새별'];
 
 /* 글 제목·소개에 적힌 반 이름만 읽어 옵니다. (2027 반 이름으로 바꾸지 않음) */
@@ -706,7 +706,9 @@ function postShots(x) {
     .filter(g => g && g.src && safe(g.src, 'image'));
 }
 function postDateLabel(x) { return String(x.date || '').replace(/-/g, '.'); }
-function isVideoPost(x) { return !!(x.instagram || x.youtube || x.video); }
+/* 인스타그램 /p/ 주소는 사진 게시물이라 영상 표시를 붙이지 않습니다. */
+function instaIsVideo(x) { const ig = String(x.instagram || ''); return !!ig && !/\/p\//.test(ig); }
+function isVideoPost(x) { return !!(x.youtube || x.video) || instaIsVideo(x); }
 function byNewest(a, b) { return String(b.date || '').localeCompare(String(a.date || '')); }
 
 /* 짧은 소개 카드 없이 본문·사진을 바로 보여 줄 단일 안내 페이지인지 */
@@ -945,12 +947,25 @@ function mealPage(items) {
     }
     if (meals.length) {
       const photoCol = E('div', '', 'meal-photos');
-      const dates = meals.map(g => (String(g.caption || '').match(/(\d{1,2})월\s*(\d{1,2})일/) || [''])[0]).filter(Boolean);
+      /* 사진 날짜(12월 15일 등)를 읽어 최신순으로 정렬하고, 최근 4장만 2×2로 보여 줍니다. */
+      const mealDay = g => { const m = String(g.caption || '').match(/(\d{1,2})월\s*(\d{1,2})일/); return m ? Number(m[1]) * 100 + Number(m[2]) : 0; };
+      const mealLabel = g => { const m = String(g.caption || '').match(/\d{1,2}월\s*\d{1,2}일/); return m ? m[0].replace(/\s+/g, ' ') : ''; };
+      const ordered = meals.slice().sort((a, b) => mealDay(b) - mealDay(a));
+      const latest = ordered.slice(0, 4), olderMeals = ordered.slice(4);
+      const days = latest.map(mealLabel).filter(Boolean);
       let sub = '실제 급식 사진';
-      if (dates.length) sub += ' · ' + dates[0].replace(/\s+/g, ' ') + (dates.length > 1 ? ' ~ ' + dates[dates.length - 1].replace(/\s+/g, ' ') : '');
+      if (days.length) sub += ' · 최근 ' + latest.length + '장 (' + days[days.length - 1] + (days.length > 1 ? ' ~ ' + days[0] : '') + ')';
       photoCol.append(E('h4', sub, 'meal-sub'));
-      photoCol.append(shotgrid(meals.slice(0, 4), shots, 'meal-grid'));
-      if (meals.length > 4) photoCol.append(shotgrid(meals.slice(4), shots, 'meal-more'));
+      photoCol.append(shotgrid(latest, shots, 'meal-grid'));
+      if (olderMeals.length) {
+        const det = document.createElement('details'); det.className = 'morebox mealolder';
+        const sum = document.createElement('summary'); sum.append(E('span', '지난 급식사진 (' + olderMeals.length + '장)'));
+        det.append(sum);
+        const content = E('div', '', 'morecontent');
+        content.append(shotgrid(olderMeals, shots, 'meal-grid'));
+        det.append(content);
+        photoCol.append(det);
+      }
       photoCol.append(E('p', '사진은 예일유치원이 아이들에게 제공한 점심 식판을 그대로 촬영한 것입니다. 사진 아래 날짜는 실제로 제공한 날입니다.', 'photonote-line'));
       layout.append(photoCol);
     }
@@ -1106,6 +1121,16 @@ function shotgrid(list, all, extra = '') {
   list.forEach(x => { let i = all.indexOf(x); g.append(figure(x, i < 0 ? 0 : i, all)); });
   return g;
 }
+/* 추가 이야기가 짧으면 접지 않고 그대로 보여 주고, 긴 이야기만 접어 둡니다. */
+const SHORT_MORE_MAX = 300;
+function isShortMore(text) {
+  const t = String(text || '').trim();
+  return t.length > 0 && t.length <= SHORT_MORE_MAX && t.split(/\n{2,}/).filter(x => x.trim()).length <= 3;
+}
+function moreBlock(label, text) {
+  if (!String(text || '').trim()) return null;
+  return isShortMore(text) ? paras(text, 'psec-moretext') : accordion(label, text);
+}
 function accordion(label, text) {
   const det = document.createElement('details'); det.className = 'morebox';
   const sum = document.createElement('summary'); sum.append(E('span', label));
@@ -1123,12 +1148,12 @@ function articleBody(x, opt = {}) {
     if (ig) {
       const fr = E('iframe');
       fr.src = 'https://www.instagram.com/' + ig[1] + '/' + ig[2] + '/embed/';
-      fr.title = cleanTitle(x.title) + ' 인스타그램 영상';
+      fr.title = cleanTitle(x.title) + (instaIsVideo(x) ? ' 인스타그램 영상' : ' 인스타그램 게시물');
       fr.loading = 'lazy'; fr.allowFullscreen = true; fr.className = 'igframe';
       fr.setAttribute('allow', 'encrypted-media; picture-in-picture; clipboard-write');
       art.append(fr);
     }
-    art.append(A('인스타그램에서 영상 보기', x.instagram));
+    art.append(A(instaIsVideo(x) ? '인스타그램에서 영상 보기' : '인스타그램에서 보기', x.instagram));
   }
   if (x.research) {
     let rb = E('div', '', 'researchbanner');
@@ -1140,7 +1165,7 @@ function articleBody(x, opt = {}) {
   const moreLabel = isEdu ? '교육 이야기 더 읽기' : '이야기 더 읽기';
   if (sections.length) {
     if (x.lead) art.append(paras(x.lead, 'lead'));
-    if (x.leadMore) art.append(accordion(moreLabel, x.leadMore));
+    if (x.leadMore) art.append(moreBlock(moreLabel, x.leadMore));
     let used = [];
     sections.forEach(sec => {
       let el = E('section', '', 'pptsection');
@@ -1150,7 +1175,7 @@ function articleBody(x, opt = {}) {
       if (ph.length) el.append(shotgrid(ph, shots));
       if (sec.note) el.append(E('p', sec.note, 'photonote-line'));
       if (sec.body) el.append(paras(sec.body, 'psec-body'));
-      if (sec.more) el.append(accordion(moreLabel, sec.more));
+      if (sec.more) el.append(moreBlock(moreLabel, sec.more));
       art.append(el);
     });
     if (x.closing) { let el = E('section', '', 'pptsection closingsec'); el.append(paras(x.closing, 'closing')); art.append(el); }

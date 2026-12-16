@@ -221,6 +221,7 @@ body.official{background:#f5f7f0;color:#21382c;font-size:17px;line-height:1.75}
 .official .article .pptsection{margin:0 0 40px}
 .official .article .psec-head{font-size:23px;line-height:1.4;margin:28px 0 16px;padding:2px 0 12px 14px;border-left:5px solid #345b44;border-bottom:1px solid #e5ece1;color:#1d382a;letter-spacing:-.015em}
 .official .article .psec-body p.bodytext{font-size:17px;line-height:1.85;color:#263f31}
+.official .article .psec-moretext p.bodytext{font-size:17px;line-height:1.85;color:#263f31;margin:0 0 12px}
 .official .article .pblock.lead p.bodytext:first-child{font-size:19px;line-height:1.8;color:#244735}
 .official .article .psec-more{font-size:19px}
 .official .article .shotgrid .shotlabel{font-size:12px;padding:4px 10px}
@@ -552,12 +553,13 @@ h2.storyhead{margin-top:28px}
 .official .article.mealpage .meal-plans .shotgrid figure.shot:last-child{border-radius:0 0 14px 14px}
 .official .article.mealpage .meal-plans .shotgrid figure.shot:only-child{border-radius:14px;border-bottom:1px solid #e1e9dd}
 .official .article.mealpage .meal-plans .shotgrid figure.shot img{aspect-ratio:auto;min-height:0;object-fit:contain;background:#fff}
-/* 오른쪽: 실제 급식 사진 앞 4장은 2×2 네모 그리드, 다섯 번째부터는 그 아래에 */
+/* 오른쪽: 실제 급식 사진 최근 4장은 2×2 네모 그리드, 그 이전 사진은 '지난 급식사진' 접힘 영역에 */
 .official .article.mealpage .meal-photos>.meal-sub{margin:0 0 10px}
 .official .article.mealpage .meal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 12px}
 .official .article.mealpage .meal-grid figure.shot img{aspect-ratio:1/1;min-height:0;object-fit:cover}
-.official .article.mealpage .meal-more{grid-template-columns:minmax(0,1fr);gap:12px;margin:0 0 12px}
-.official .article.mealpage .meal-more figure.shot img{aspect-ratio:4/3;min-height:0;object-fit:cover}
+.official .article.mealpage .mealolder{margin:2px 0 14px}
+.official .article.mealpage .mealolder .morecontent{padding:12px}
+.official .article.mealpage .mealolder .meal-grid{margin:0}
 .official .article.mealpage .meal-photos .photonote-line{margin:10px 2px 0}
 @media(max-width:980px){
   .official .article.mealpage .meal-layout{grid-template-columns:minmax(0,1fr);gap:18px}
@@ -573,9 +575,7 @@ h2.storyhead{margin-top:28px}
   .official .article.mealpage .meal-grid figure.shot{padding-bottom:8px;border-radius:11px}
   .official .article.mealpage .meal-grid figure.shot img{aspect-ratio:1/1;min-height:0}
   .official .article.mealpage .meal-grid .shotcap{margin:5px 8px 0;font-size:12px}
-  .official .article.mealpage .meal-more{grid-template-columns:minmax(0,1fr);margin:0 0 10px}
-  .official .article.mealpage .meal-more figure.shot{padding-bottom:8px;border-radius:11px}
-  .official .article.mealpage .meal-more figure.shot img{aspect-ratio:4/3;min-height:0}
+  .official .article.mealpage .mealolder .morecontent{padding:10px}
 }
 
 /* ─────────────────────────────────────────────
