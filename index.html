@@ -263,7 +263,7 @@ function homeNotices() {
   function heading(el, t, url) { let row = E('div', '', 'sectionhead'); row.append(E('h2', t), route('더보기 +', url)); el.append(row); }
   heading(notice, '공지사항', rolePath('notice', 0));
   cards(notice, sorted(posts.filter(x => x.section === 'notice')).slice(0, 5), 'list');
-  heading(event, '행사 일정', rolePath('events', 1));
+  heading(event, '예일 행사', rolePath('events', 1));
   cards(event, sorted(posts.filter(x => x.section === 'events' && Number(x.category) === roleIndex('events', 1))).slice(0, 5), 'list');
   panels.append(notice, event); return panels;
 }
