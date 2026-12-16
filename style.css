@@ -290,3 +290,20 @@ footer small{font-size:13.5px}
 /* 한 장짜리 사진은 너무 커지지 않게 */
 .official .article .shotgrid.single{grid-template-columns:minmax(0,760px);justify-content:center}
 @media(max-width:650px){.official .article .shotgrid.single{grid-template-columns:minmax(0,1fr)}}
+
+/* 하루일과 표 (모바일에서도 가로 스크롤 없이 읽히게) */
+.official .tablewrap{overflow-x:auto}
+.official table.schedule{width:100%;border-collapse:collapse;table-layout:fixed;margin:4px 0 22px;background:#fff;font-size:16.5px;line-height:1.6}
+.official table.schedule th,.official table.schedule td{border:1px solid #d8e2d3;padding:11px 13px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.official table.schedule th{background:#f2f6ee;color:#2b4a36;font-weight:700}
+.official table.schedule td.time{width:36%;color:#345b44;font-weight:650;font-variant-numeric:tabular-nums}
+@media(max-width:650px){
+ .official table.schedule{font-size:15px;line-height:1.55}
+ .official table.schedule th,.official table.schedule td{padding:8px 9px}
+ .official table.schedule td.time{width:40%}
+}
+@media(max-width:400px){
+ .official table.schedule{font-size:14px}
+ .official table.schedule th,.official table.schedule td{padding:7px}
+ .official table.schedule td.time{width:42%;font-size:13.5px}
+}

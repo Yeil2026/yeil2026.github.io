@@ -66,7 +66,7 @@ MENU.forEach(m => {
   let group = E('div', '', 'navgroup'), a = route(m[1], '#' + m[0] + '/0');
   a.setAttribute('aria-haspopup', 'true');
   let sub = E('div', '', 'submenu');
-  m[2].forEach((v, i) => sub.append(route(v, '#' + m[0] + '/' + i)));
+  m[2].forEach((v, i) => { if (!isPending(m[0], i)) sub.append(route(v, '#' + m[0] + '/' + i)); });
   a.addEventListener('click', e => {
     if (matchMedia('(hover: none)').matches && !group.classList.contains('open')) {
       e.preventDefault();
@@ -290,23 +290,19 @@ function consultation() {
 <div style="background:#f7f4ef;padding:16px;border-radius:10px;margin:16px 0"><strong>운영시간 안내</strong>
 <p style="margin:8px 0 0">아침돌봄 07:30~09:00 (방과후과정 이용 유아) · 교육과정 09:00~14:00 · 방과후과정 14:00~19:00</p>
 <p style="margin:6px 0 0">통학차량은 등원 8시차·9시차로 운행하며 노선별 도착 시간이 다릅니다. 자세한 하루일과는 <a href="#post/notice-daily">하루일과 안내</a>에서 확인해 주세요.</p></div>
-<form method="POST" action="https://formsubmit.co/yeil-2026@naver.com">
-<input type="hidden" name="_subject" value="[예일유치원] 입학 상담 신청">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_next" value="${new URL('thanks.html', location.href).href.split('#')[0]}">
+<form id="admissionForm">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <label for="child">아이 이름 (필수)</label><input id="child" name="아이 이름" required maxlength="40" placeholder="아이 이름">
 <label for="contact">보호자 연락처 (필수)</label><input id="contact" name="보호자 연락처" type="tel" autocomplete="tel" required maxlength="25" placeholder="010-0000-0000">
 <label for="question">문의 내용 (필수)</label><textarea id="question" name="문의 내용" required maxlength="1500" placeholder="입학 희망 시기, 상담하고 싶은 내용을 적어 주세요."></textarea>
 <div style="background:#f1f5ed;padding:16px;border-radius:10px;margin:16px 0"><strong>개인정보 수집 및 이용 안내</strong>
-<p>수집 항목: 아이 이름, 보호자 연락처, 문의 내용. 이용 목적: 입학 상담 및 회신. 유치원 보유 기간: 상담 종료 후 30일 이내 삭제를 원칙으로 합니다. 외부 메일 전달 서비스 FormSubmit을 거쳐 전송되며 서비스는 제출 내용을 30일간 보관한다고 안내합니다. 입력하신 상담 내용은 이메일(yeil-2026@naver.com)과 원장님 카카오톡 알림으로 전달됩니다. 카카오톡 알림은 카카오(주)의 메시지 전송 서비스를 거쳐 원장님 본인에게만 발송되며, 입학 상담 확인 목적으로만 사용합니다. <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">외부 서비스 개인정보 안내</a>. 동의를 거부할 수 있으며, 거부 시 전화 상담을 이용해 주세요. 주민등록번호, 건강정보 등 민감한 정보는 입력하지 마세요.</p>
+<p>수집 항목: 아이 이름, 보호자 연락처, 문의 내용. 이용 목적: 입학 상담 및 회신. 유치원 보유 기간: 상담 종료 후 30일 이내 삭제를 원칙으로 합니다. 입력하신 상담 내용은 원장님 카카오톡 알림으로 전달됩니다. 카카오톡 알림은 카카오(주)의 메시지 전송 서비스를 거쳐 원장님 본인에게만 발송되며, 입학 상담 확인 목적으로만 사용합니다. 동의를 거부할 수 있으며, 거부 시 전화 상담을 이용해 주세요. 주민등록번호, 건강정보 등 민감한 정보는 입력하지 마세요.</p>
 <label style="display:flex;align-items:flex-start;gap:8px"><input style="width:auto;margin-top:6px" type="checkbox" name="개인정보 동의 및 법정대리인 확인" value="동의 및 확인" required> 본인은 아이의 법정대리인으로서 위 개인정보 수집·이용 및 외부 서비스 전달 안내를 확인하고 동의합니다.</label></div>
 <p class="form-status" role="status" aria-live="polite" style="margin:14px 0 0;font-weight:600"></p>
 <button type="submit">입학 상담 신청 전송</button> <a class="button secondary" href="${PHONE_TEL}">전화 상담 ${PHONE}</a></form>`;
   let form = panel.querySelector('form'), status = panel.querySelector('.form-status'), submitBtn = form.querySelector('button[type="submit"]');
-  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/yeil-2026@naver.com';
   const NOTIFY_ENDPOINT = 'https://yeil2026.vercel.app/api/kakao-notify';
-  const EMAIL_TIMEOUT = 20000, NOTIFY_TIMEOUT = 10000;
+  const NOTIFY_TIMEOUT = 12000;
   // 접수 상태를 색·아이콘과 함께 눈에 띄게 보여 줍니다.
   function setStatus(state, title, detail) {
     const look = {
@@ -351,24 +347,15 @@ function consultation() {
       question: String((fd && fd.get('문의 내용')) || '').trim(),
       honeypot: String((fd && fd.get('_honey')) || '').trim(),
     };
-    // 접수(메일)와 카카오톡 알림은 서로 영향을 주지 않도록 따로 보냅니다. 각각 시간 제한이 있습니다.
-    const [emailOut, notifyOut] = await Promise.allSettled([
-      fd ? postWithTimeout(FORM_ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd }, EMAIL_TIMEOUT)
-         : Promise.reject(new Error('form_data_unavailable')),
-      postWithTimeout(NOTIFY_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(notifyData) }, NOTIFY_TIMEOUT),
-    ]);
-    const pack = function (o) { return o.status === 'fulfilled' ? o.value : { ok: false, status: 0, data: null, error: String((o.reason && o.reason.message) || o.reason) }; };
-    const email = pack(emailOut), notify = pack(notifyOut);
+    // 신청 내용은 원장님 카카오톡 알림으로 보냅니다. 응답이 없으면 정해진 시간에 끊고 결과를 알려 줍니다.
+    const notify = await postWithTimeout(NOTIFY_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(notifyData) }, NOTIFY_TIMEOUT)
+      .catch(function (e) { return { ok: false, status: 0, data: null, error: String((e && e.message) || e) }; });
     // 점검용 기록(화면에는 보이지 않습니다)
     window.__yeilLastSubmit = {
       at: new Date().toISOString(),
-      email: { ok: email.ok, status: email.status, success: email.data && email.data.success, message: email.data && email.data.message, error: email.error, ms: email.ms },
       notify: { ok: notify.ok, status: notify.status, body: notify.data, error: notify.error, ms: notify.ms },
     };
-    const d = email.data || {};
-    const accepted = !!email.ok && d && (d.success === true || d.success === 'true');
-    const now = new Date();
-    const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    const accepted = !!notify.ok && !!notify.data && (notify.data.ok === true || notify.data.ok === 'true');
     if (accepted) {
       // 접수 성공: 입력값은 지우지 않고 그대로 두고, 다시 보내지지 않도록 잠급니다.
       form.dataset.sent = '1';
@@ -377,13 +364,13 @@ function consultation() {
       Array.prototype.forEach.call(form.querySelectorAll('input, textarea'), function (el) {
         if (el.type === 'checkbox') el.disabled = true; else el.readOnly = true;
       });
-      setStatus('success', '입학 상담 신청이 접수되었습니다. (' + hhmm + ' 접수)',
-        '확인 후 연락드리겠습니다. 급하신 문의는 전화 상담 ' + PHONE + '으로 연락 주세요.');
+      setStatus('success', '상담 신청이 접수되었습니다. 확인 후 연락드리겠습니다',
+        '급하신 문의는 전화 상담 ' + PHONE + '으로 연락 주세요.');
     } else {
       submitBtn.disabled = false;
-      const why = email.error === 'timeout'
+      const why = notify.error === 'timeout'
         ? '전송 시간이 너무 길어져 접수 여부를 확인하지 못했습니다. '
-        : (/activ|confirm|verif/i.test(String(d.message || '')) ? '수신 메일함 인증이 끝나지 않아 접수가 완료되지 않았습니다. ' : '전송이 완료되지 않았습니다. ');
+        : '전송이 완료되지 않았습니다. ';
       setStatus('failed', '접수되지 않았습니다.',
         why + '입력하신 내용은 그대로 남아 있습니다. 잠시 후 다시 [입학 상담 신청 전송]을 눌러 주시거나, 전화 상담 ' + PHONE + '으로 연락 주세요.');
     }
@@ -400,8 +387,9 @@ function eduIntro(i) {
 }
 function board(m, i) {
   main.append(E('small', '홈 > ' + m[1], 'crumb'), E('h1', m[1], 'page-title'));
-  let tabs = E('div', '', 'tabs'); m[2].forEach((v, j) => tabs.append(route(v, '#' + m[0] + '/' + j, j === i ? 'active' : '')));
+  let tabs = E('div', '', 'tabs'); m[2].forEach((v, j) => { if (!isPending(m[0], j)) tabs.append(route(v, '#' + m[0] + '/' + j, j === i ? 'active' : '')); });
   main.append(tabs, E('h2', m[2][i], 'cat-title'));
+  if (isPending(m[0], i)) { main.append(E('p', '준비 중입니다. 자료가 준비되는 대로 이 페이지에서 안내해 드리겠습니다.', 'empty')); return; }
   let items = posts.filter(x => x.section === m[0] && Number(x.category) === i);
   if (m[0] === 'education') {
     main.append(E('p', eduIntro(i), 'sectionlead'));
@@ -464,6 +452,26 @@ function paras(text, extra = '') {
   (text || '').split(/\n{2,}/).forEach(t => { t = t.replace(/\s+$/, ''); if (t.trim()) d.append(E('p', t, 'bodytext')); });
   return d;
 }
+function bodyBlock(x) {
+  if (!x.body) return null;
+  if (!x.table) return paras(x.body);
+  let wrap = E('div', '', 'pblock');
+  String(x.body).split('{{표}}').forEach((part, idx) => {
+    if (idx > 0) wrap.append(scheduleTable(x.table));
+    if (part.trim()) { let d = paras(part); while (d.firstChild) wrap.append(d.firstChild); }
+  });
+  return wrap;
+}
+function scheduleTable(t) {
+  let wrap = E('div', '', 'tablewrap'), tb = E('table', '', 'schedule');
+  let thead = document.createElement('thead'), tr = document.createElement('tr');
+  (t.head || ['시간', '활동 내용']).forEach(h => tr.append(E('th', h)));
+  thead.append(tr); tb.append(thead);
+  let tbody = document.createElement('tbody');
+  (t.rows || []).forEach(r => { let row = document.createElement('tr'); row.append(E('td', r[0], 'time'), E('td', r[1])); tbody.append(row); });
+  tb.append(tbody); wrap.append(tb);
+  return wrap;
+}
 function shotgrid(list, all, extra = '') {
   let g = E('div', '', 'shotgrid ' + (extra || '') + (list.length === 1 ? ' single' : ''));
   list.forEach(x => { let i = all.indexOf(x); g.append(figure(x, i < 0 ? 0 : i, all)); });
@@ -519,10 +527,10 @@ function detail(x) {
     if (x.lead) art.append(paras(x.lead, 'lead'));
     if (shots.length) {
       let photoFirst = x.section === 'gallery' || x.section === 'events';
-      let grid = shotgrid(shots, shots);
-      if (photoFirst) { art.append(grid); if (x.body) art.append(paras(x.body)); }
-      else { if (x.body) art.append(paras(x.body)); art.append(grid); }
-    } else if (x.body) art.append(paras(x.body));
+      let grid = shotgrid(shots, shots), body = bodyBlock(x);
+      if (photoFirst) { art.append(grid); if (body) art.append(body); }
+      else { if (body) art.append(body); art.append(grid); }
+    } else { let body = bodyBlock(x); if (body) art.append(body); }
   }
   (x.attachments || []).forEach(f => {
     if (!safe(f.url, 'pdf')) return;
@@ -554,7 +562,7 @@ function render() {
       board(m, i);
       let shell = E('div', '', 'subshell'), side = E('aside', '', 'subside'), body = E('div', '', 'subbody');
       side.append(E('h2', m[1]));
-      m[2].forEach((v, kk) => side.append(route(v, '#' + m[0] + '/' + kk, kk === i ? 'selected' : '')));
+      m[2].forEach((v, kk) => { if (!isPending(m[0], kk)) side.append(route(v, '#' + m[0] + '/' + kk, kk === i ? 'selected' : '')); });
       while (main.firstChild) body.append(main.firstChild);
       shell.append(side, body); main.append(shell);
     } else home();
