@@ -307,3 +307,14 @@ footer small{font-size:13.5px}
  .official table.schedule th,.official table.schedule td{padding:7px}
  .official table.schedule td.time{width:42%;font-size:13.5px}
 }
+
+/* 입학 상담 신청서 (8개 항목) */
+.official .fieldrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.official .fieldrow input[type=month]{flex:0 1 220px;width:auto;max-width:220px}
+.official .inlinecheck{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:600;white-space:nowrap}
+.official .inlinecheck input[type=checkbox]{width:auto;margin:0}
+.official .fieldhint{margin:6px 0 0;font-size:14.5px;line-height:1.55;color:#5b7263}
+@media(max-width:650px){
+ .official .fieldrow{gap:10px}
+ .official .fieldrow input[type=month]{flex:1 1 150px;max-width:none}
+}
