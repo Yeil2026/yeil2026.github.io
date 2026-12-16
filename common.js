@@ -5,4 +5,5 @@ const MENU=DEFAULT_MENU.map(([key,name,cats])=>{const m=DATA.menu?.[key]||{};ret
 function layoutFor(key,i){const v=DATA.menu?.[key]?.categories?.[i]?.layout;return ['gallery','list','blog'].includes(v)?v:(key==='gallery'||key==='events'&&i===2?'gallery':key==='notice'||key==='committee'||key==='events'?'list':'blog')}
 
 function isPending(key,i){const c=DATA.menu?.[key]?.categories?.[i];return !!(c&&c.pending)}
+function firstOpenIndex(key){let m=MENU.find(x=>x[0]===key);if(!m)return 0;for(let i=0;i<m[2].length;i++){if(!isPending(key,i))return i}return 0}
 function categoryRole(key,i){let x=DATA.menu?.[key]?.categories?.[i];return x&&Object.prototype.hasOwnProperty.call(x,'role')?x.role:i}function roleIndex(key,role){let m=MENU.find(x=>x[0]===key);let i=m?m[2].findIndex((_,i)=>categoryRole(key,i)===role):-1;return i<0?0:i}function rolePath(key,role){return '#'+key+'/'+roleIndex(key,role)}

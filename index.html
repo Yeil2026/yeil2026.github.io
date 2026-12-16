@@ -271,7 +271,7 @@ function homeNotices() {
 /* ── 홈 (아래) 홍보 및 SNS ── */
 function homeSns() {
   let sec = E('section', '', 'homesection'); sec.id = 'home-sns';
-  let head = E('div', '', 'sectionhead'); head.append(E('h2', '홍보 및 SNS'), route('더보기 +', rolePath('media', 0)));
+  let head = E('div', '', 'sectionhead'); head.append(E('h2', '홍보 및 SNS'), route('더보기 +', '#media/' + firstOpenIndex('media')));
   sec.append(head);
   sec.append(E('p', '예일의 소식과 아이들의 놀이 이야기를 네이버 블로그와 인스타그램에서도 만나 보세요.', 'sectionlead'));
   socials(sec);
