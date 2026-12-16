@@ -664,8 +664,8 @@ function fullStory(x) {
 
 /* 홍보영상 — 인스타그램 공개 릴스 카드 */
 function videoWall() {
-  main.append(E('p', '예일유치원 인스타그램(@yeyil_22150084)에 올린 공개 영상입니다. [영상 보기]를 누르면 영상과 이야기 화면이 열리고, [인스타그램에서 영상 보기]를 누르면 개별 영상 주소가 새 탭에서 열립니다.', 'sectionlead'));
-  const items = posts.filter(x => x.section === 'media' && Number(x.category) === 0);
+  main.append(E('p', '예일유치원의 행사와 아이들의 놀이 시간을 영상으로 담았습니다.', 'sectionlead'));
+  const items = posts.filter(x => x.section === 'media' && Number(x.category) === 0 && !x.hidden);
   items.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
   if (!items.length) { main.append(E('p', '등록된 영상이 없습니다.', 'empty')); return; }
   const grid = E('div', '', 'videowall');
