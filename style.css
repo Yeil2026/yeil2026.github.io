@@ -55,3 +55,47 @@ body.lb-open{overflow:hidden}
 .official .entry-media img[src*="program_"]{object-fit:contain;background:#fff;padding:14px}
 .official .article figure.shot img[src*="program_"]{background:#fff;padding:18px;max-height:420px}
 .official .shotlabel.ai{background:#fdf1e3;color:#7a4a1c;border-color:#f0dcc3}
+
+/* ── V10: PPT형 단락 구성 (소제목 → 사진 2~3장 → 짧은 설명) ── */
+.official .article .pblock{margin:0 0 20px}
+.official .article .pblock p.bodytext{margin:0 0 12px}
+.official .article .pblock.lead p.bodytext:first-child{font-size:17px;color:#2b4a36}
+.official .article .pblock.closing{margin-top:34px;padding-top:20px;border-top:1px solid #e3ebe0;color:#48604f}
+.official .photolegend{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 30px;padding:10px 12px;
+  background:#f4f7f1;border:1px solid #e2eade;border-radius:10px;font-size:12px;color:#5f7568}
+.official .photolegend .legend-label{font-weight:700;color:#3d5a43;margin-right:2px}
+.official .photolegend .shotlabel{margin:0}
+.official .article .pptsection{margin:0 0 42px}
+.official .article .psec-head{font-size:20px;line-height:1.45;margin:30px 0 16px;padding:2px 0 12px 14px;
+  border-left:5px solid #345b44;border-bottom:1px solid #e5ece1;color:#213a2d;letter-spacing:-.01em}
+.official .article .shotgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:0 0 18px}
+.official .article .shotgrid figure.shot{margin:0;padding-bottom:12px;gap:0;background:#fff;border:1px solid #e1e9dd;
+  border-radius:14px;overflow:hidden;box-shadow:0 4px 14px #263e3010}
+.official .article .shotgrid figure.shot img{width:100%;height:auto;aspect-ratio:4/3;max-height:none;object-fit:cover;
+  border-radius:0;margin:0;display:block}
+.official .article .shotgrid figure.shot img:hover{box-shadow:none;transform:none}
+.official .article .shotgrid .shotlabel{align-self:auto;margin:10px 12px 0;font-size:11px;line-height:1.5;padding:3px 9px}
+.official .article .shotgrid .shotcap{margin:7px 12px 0;font-size:14px;gap:1px;line-height:1.55}
+.official .article .shotgrid .shotcap-main{font-weight:600}
+.official .article .shotgrid .shotcap-sub{font-size:13px}
+.official .article .shotgrid .shotcredit{margin:5px 12px 0;font-size:11px}
+.official .article .psec-body{color:#39513f}
+.official .article .psec-body p.bodytext{margin:0 0 10px}
+.official .article .psec-more{font-size:17px;margin:38px 0 16px;padding-top:18px;border-top:1px solid #e5ece1;color:#3d5a43}
+.official .article .shotgrid.more{grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
+.official .article .shotgrid.more figure.shot img{aspect-ratio:1/1}
+.official .shotlabel.real{background:#e9f2e4;color:#2f5a38;border-color:#cfe0c7}
+@media(max-width:650px){
+  .official .article .psec-head{font-size:17px;margin:24px 0 12px;padding:2px 0 9px 10px}
+  .official .article .shotgrid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+  .official .article .shotgrid figure.shot{padding-bottom:9px;border-radius:11px}
+  .official .article .shotgrid figure.shot img{aspect-ratio:1/1}
+  .official .article .shotgrid .shotlabel{margin:7px 8px 0;font-size:10px;padding:2px 7px;letter-spacing:0}
+  .official .article .shotgrid .shotcap{margin:5px 8px 0;font-size:12px}
+  .official .article .shotgrid .shotcap-sub{font-size:11px}
+  .official .article .shotgrid .shotcredit{margin:4px 8px 0;font-size:10px}
+  .official .photolegend{font-size:11px;padding:8px 10px;margin-bottom:22px}
+  .official .article .pblock.lead p.bodytext:first-child{font-size:15.5px}
+  .official .article .pptsection{margin-bottom:32px}
+  .official .article .shotgrid.more figure.shot img{aspect-ratio:1/1}
+}
