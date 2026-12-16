@@ -94,14 +94,9 @@ window.YEIL = {
      "role": 0
     },
     {
-     "name": "월별 행사 일정",
-     "layout": "list",
-     "role": 1
-    },
-    {
-     "name": "행사별 사진 및 영상",
+     "name": "예일 행사",
      "layout": "gallery",
-     "role": 2
+     "role": 1
     }
    ]
   },
@@ -1424,7 +1419,58 @@ window.YEIL = {
    "title": "2027학년도 하루일과 안내",
    "short": "아침돌봄 07:30~09:00(방과후과정 이용 유아) · 교육과정 09:00~14:00 · 방과후과정 14:00~19:00",
    "body": "2027학년도 하루일과를 아침돌봄, 교육과정, 방과후과정으로 나누어 안내해 드립니다.\n\n{{표}}\n\n등원 시간은 아침돌봄과 통학차량이 다릅니다. 아침돌봄은 7시 30분부터이고, 통학차량은 등원 8시차·9시차로 운행하며 차수별 도착 시간과 정류장은 노선에 따라 다릅니다. 도보로 등원하는 아이는 9시까지, 행사가 있는 날에는 9시 30분까지 등원합니다.\n\n하원은 차량과 개별 귀가 모두 16시에서 19시 사이에 이루어집니다. 운영일과 행사에 따라 일부 차량 시간이 조정될 수 있습니다. (예: 12월 23일 산타잔치 — 정규반 3시 차량 미운행)\n\n통학차량 노선별 등·하원 시간은 '입학 안내 > 통학버스 안내'와 02-2215-0084로 확인해 주세요. 위 시간은 2027학년도 운영 시간 안내입니다.",
-   "table": {"head": ["시간", "활동 내용"], "rows": [["07:30~09:00", "아침돌봄 · 등원, 편안히 쉬기와 자유놀이 (방과후과정 이용 유아)"], ["09:00~09:50", "자유선택활동 · 정리와 평가"], ["09:50~10:00", "오전 간식 · 화장실"], ["10:00~11:00", "오전 실내자유놀이 · 숲활동/숲산책"], ["11:00~12:00", "바깥놀이 · 실내대체활동"], ["12:00~13:00", "점심식사"], ["13:00~14:00", "실내자유놀이 · 특색활동"], ["14:00~15:00", "특성화활동 · 방과후반"], ["15:00~15:30", "손씻기 · 오후 간식"], ["15:30~16:00", "방과후반 프로그램"], ["16:00~19:00", "차량 하원 · 개별 귀가"]]},
+   "table": {
+    "head": [
+     "시간",
+     "활동 내용"
+    ],
+    "rows": [
+     [
+      "07:30~09:00",
+      "아침돌봄 · 등원, 편안히 쉬기와 자유놀이 (방과후과정 이용 유아)"
+     ],
+     [
+      "09:00~09:50",
+      "자유선택활동 · 정리와 평가"
+     ],
+     [
+      "09:50~10:00",
+      "오전 간식 · 화장실"
+     ],
+     [
+      "10:00~11:00",
+      "오전 실내자유놀이 · 숲활동/숲산책"
+     ],
+     [
+      "11:00~12:00",
+      "바깥놀이 · 실내대체활동"
+     ],
+     [
+      "12:00~13:00",
+      "점심식사"
+     ],
+     [
+      "13:00~14:00",
+      "실내자유놀이 · 특색활동"
+     ],
+     [
+      "14:00~15:00",
+      "특성화활동 · 방과후반"
+     ],
+     [
+      "15:00~15:30",
+      "손씻기 · 오후 간식"
+     ],
+     [
+      "15:30~16:00",
+      "방과후반 프로그램"
+     ],
+     [
+      "16:00~19:00",
+      "차량 하원 · 개별 귀가"
+     ]
+    ]
+   },
    "gallery": [],
    "images": [],
    "attachments": [],
@@ -1450,7 +1496,7 @@ window.YEIL = {
   {
    "id": "events-plan",
    "section": "events",
-   "category": "0",
+   "category": 0,
    "date": "2026-12-15",
    "title": "2027학년도 교육행사(안)",
    "short": "2027학년도 월별 교육행사(안)을 한눈에 보실 수 있습니다.",
@@ -1465,7 +1511,7 @@ window.YEIL = {
   {
    "id": "events-month",
    "section": "events",
-   "category": "1",
+   "category": 0,
    "date": "2026-12-15",
    "title": "2027학년도 월별 행사(안)",
    "short": "2027학년도 월별 큰 행사 일정을 정리했습니다.",
@@ -1649,7 +1695,7 @@ window.YEIL = {
   {
    "id": "2026-12-05-2026-art-festival",
    "section": "events",
-   "category": 2,
+   "category": 1,
    "date": "2026-12-05",
    "title": "무대 위에서 반짝반짝 빛난 친구들의 2026 예일예술제",
    "images": [
@@ -1804,7 +1850,7 @@ window.YEIL = {
   {
    "id": "2026-12-education-plan",
    "section": "events",
-   "category": "1",
+   "category": 0,
    "date": "2026-12-01",
    "title": "2026년 12월 교육행사 계획표",
    "body": "2026년 12월 교육행사 계획표입니다. 아래 일정을 살펴보시고 즐거운 12월 보내시기 바랍니다.\n\n12월 주요 일정\n· 12/4(금) 전체 — 2026. 예일예술제\n· 12/10(목) 핑크1·2반, 그린2반 — 키즈카페 현장학습(뻐떼뭉드 키즈카페)\n· 12/11(금) 블루1·2반, 그린1반 — 키즈카페 현장학습(뻐떼뭉드 키즈카페)\n· 12/14(월) 전체 — 안전교육의 날(소방대피훈련)\n· 12/16(수) 전체 — 12월생 생일축하\n· 12/17(목) 블루반 — 한자 8급 자격증 시험\n· 12/21(월) 전체 — 무인상점 & 산타잔치 ①\n· 12/22(화) 전체 — 무인상점 & 산타잔치 ②\n· 12/23(수) 전체 — 겨울 방학식 (무인상점 & 산타잔치 ③)\n· 12/24(목) — 방과후과정 전체방학일 · 사전 신청 유아 긴급돌봄만 운영 (당일 셔틀 미운행)\n· 12/25(금) — 크리스마스 휴원\n· 12/28(월) ~ 12/31(목) 전체 — 방과후과정 방학기간\n\n주말 추천 그림책\n· 12/5 『눈사람 아저씨』\n· 12/12 『겨울 이불』\n· 12/19 『감귤 기차』\n· 12/26 『겨울이 왔어요』\n· 12월 마지막 주 『겨울 제빵』\n\n생활주제\n· 블루·그린·핑크반 모두 『가을』 (계획표 원문 표기)\n\n12월 24일 운영이 바뀌었습니다. 12월 초에 배부한 계획표에는 12월 24일이 '퍼플반 방과후과정 정상수업'으로 적혀 있지만, 학부모님 의견을 모은 결과 방과후과정 전체방학일로 운영합니다. 긴급돌봄을 미리 신청한 아이만 등원하고, 그날은 셔틀(차량)을 운행하지 않습니다. 12월 25일(금)은 크리스마스 휴원, 12월 28일(월)~31일(목)은 방과후과정 방학기간입니다. (2026학년도 12월 3주 가정통신문 기준)\n\n아래 계획표 이미지는 12월 초에 배부한 것이라 24일 칸에 이전 표기가 남아 있습니다. 24일은 위 안내대로 운영합니다. 날짜별 일정과 반별 대상, 그림책 표지는 이미지에서 함께 보실 수 있습니다. 문의 02-2215-0084",
@@ -2296,7 +2342,7 @@ window.YEIL = {
   {
    "id": "2026-11-13-healing-concert-2027-briefing",
    "section": "events",
-   "category": 2,
+   "category": 1,
    "date": "2026-11-13",
    "title": "엄마, 아빠를 위한 힐링 음악회와 2027학년도 재학생 교육설명회",
    "body": "안녕하세요. 동대문구 예일유치원입니다. 💚\n\n2026년 11월 12일 목요일, 예일유치원에서는 조금 특별한 시간이 마련되었습니다.\n\n바로 우리 아이들을 위해 매일 애쓰시는 학부모님들께 작은 쉼과 행복을 선물하고 싶어 준비한 ‘엄마, 아빠를 위한 힐링 시간’입니다.\n\n이번 행사는 유아들이 아닌, 오롯이 부모님들만을 위해 마련한 특별한 부모교육이었습니다.\n🎻 그림책과 클래식이 만나 전한 따뜻한 감동\n\n이번 공연은 쁘띠꼬숑 클래식 그림책 콘서트가 진행되었습니다.\n바이올린, 비올라, 첼로, 피아노의 아름다운 선율과 그림책 이야기가 어우러진 공연이었습니다.\n\n그림책 속 이야기에 음악이 더해지니 익숙한 장면도 새롭게 다가오고, 따뜻한 선율은 우리 마음에 잔잔한 울림을 전해주었습니다.\n\n바쁜 일상에서 잠시 벗어나 음악에 귀 기울이는 시간.\n부모님들께서 공연을 통해 많은 감동을 느끼셨다는 사실이 참 기뻤습니다.\n\n부모님들께 작은 행복을 선물해 드리고 싶었던 마음이 오히려 더 큰 감사와 감동으로 돌아온 하루였습니다.\n🌷 아이의 행복을 위해, 부모님의 행복도 함께 생각합니다\n\n우리 아이들을 위해 매일 애쓰시는 부모님들은 자신을 위해 얼마나 시간을 보내고 계실까요?\n\n아이의 성장을 위해 고민하고, 하루하루 바쁜 생활을 이어가는 부모님들께도 따뜻한 응원과 위로가 필요하다고 생각했습니다.\n\n그래서 이번 부모교육은 교육에 관한 정보를 전달하는 시간에 앞서, 부모님들께 아름다운 음악을 선물하는 자리로 준비했습니다.\n\n아이들이 행복한 유치원.\n\n부모님이 믿고 함께할 수 있는 유치원.\n\n그리고 선생님들도 행복하게 아이들을 만나는 유치원.\n\n예일유치원이 만들어 가고 싶은 모습입니다.\n🌱 2027학년도, 더욱 기대되는 예일유치원의 교육\n\n힐링 음악회에 이어 2027학년도 재원생 교육설명회도 진행되었습니다.\n\n이번 설명회에서는 새로운 학년을 준비하며 예일유치원이 계획한 교육 방향과 체계적으로 구성한 다양한 교육 프로그램을 부모님들께 소개해 드렸습니다.\n\n우리가 아이들에게 어떤 경험을 제공하고 싶은지, 놀이 속에서 무엇을 배우며, 어떤 힘을 길러갈 수 있도록 도울 것인지에 대해 함께 이야기 나누었습니다.\n\n예일유치원이 추구하는 교육의 중심에는 언제나 한 가지 생각이 있습니다.\n\n“스스로 생각하기, 그리고 함께 행복하기”\n\n아이가 스스로 생각하고 선택하며, 자신의 생각을 표현하고, 친구들과 함께 살아가는 기쁨을 알아가는 것.\n\n그러한 배움이 아이들의 일상에서 자연스럽게 이루어지도록 돕고 싶습니다.\n2027학년도에는 아이들의 발달과 흥미, 놀이 경험을 고려하여 준비한 교육 프로그램을 통해 더욱 풍성한 배움의 기회를 만들어 가고자 합니다.\n무엇보다 교육의 방향을 부모님들과 함께 나누고, 가정과 유치원이 같은 마음으로 아이들의 성장을 응원할 수 있다는 점에서 소중한 시간이었습니다.\n\n💚 예일 학부모님들께 감사드립니다\n\n바쁘신 일정 가운데 귀한 시간을 내어 함께해 주신 예일유치원 학부모님들께 진심으로 감사드립니다.\n\n오늘의 음악이 부모님들의 마음에 오래도록 따뜻한 기억으로 남기를 바랍니다.\n\n또한 교육설명회를 통해 전해드린 예일유치원의 새로운 교육 방향이 우리 아이들의 행복한 내일을 함께 그려보는 계기가 되었으면 합니다.\n\n아이들의 행복을 위해 늘 애쓰시는 부모님들.\n\n이번만큼은 예일유치원이 부모님들께 작은 행복을 선물해 드릴 수 있어 참 감사한 하루였습니다.\n\n앞으로도 동대문구 예일유치원은 아이들의 성장뿐만 아니라 부모님과 선생님이 함께 행복할 수 있는 교육공동체를 만들어 가겠습니다.\n\n2027학년도, 예일유치원의 새로운 이야기도 기대해 주세요. 🌿",
@@ -2559,8 +2605,7 @@ window.YEIL = {
    ],
    "closing": "2027학년도에는 숲의 경험을 교실 속 놀이로 이어갑니다\n\n예일유치원은 2027학년도 특색교육으로 숲 활동과 도예토 놀이를 연결해 가고자 합니다.\n\n숲에서 만난 나뭇잎의 모양, 나뭇가지의 굽은 선, 계절에 따라 달라지는 자연의 모습을 교실에서도 다시 만나 보는 것입니다.\n나뭇잎을 흙에 눌러 흔적을 남겨 보거나, 나뭇가지를 세워 새로운 모양을 구성하고, 숲에서 떠올린 생각을 도예토로 표현할 수도 있습니다. 아이들의 관심에 따라 놀이가 이어지도록 준비하겠습니다.\n\n이번 체험은 그 교육의 방향을 부모님과 아이들이 함께 만나 본 시간이었습니다.\n\n스스로 생각하기, 그리고 함께 행복하기.\n\n예일유치원은 아이가 자기 생각으로 시도하는 순간을 기다리고, 함께하는 즐거움을 느낄 수 있도록 곁에서 돕겠습니다.\n\n2027학년도 입학설명회에 함께해 주신 가족 여러분께 감사드립니다. 앞으로도 이곳에서 예일 아이들의 놀이와 배움 이야기를 차근차근 전해 드리겠습니다.",
    "short": "2027학년도 입학설명회에서 가족이 함께 도예토 흙놀이를 해 보았습니다."
-  }
-  ,
+  },
   {
    "id": "media-2026-art-festival",
    "section": "media",
@@ -2569,8 +2614,16 @@ window.YEIL = {
    "title": "2026 예일 예술제",
    "short": "무대에 오른 아이들의 노래와 연주를 객석에서 함께 지켜본 예술제입니다.",
    "body": "2026년 12월 4일, 예일 예술제가 열렸습니다.\n\n무대에 오른 아이들이 준비한 노래와 연주를 선보였고, 객석에서는 박수로 함께했습니다.",
-   "gallery": [{"src": "assets/weekly/2026-12-16-promo-reels/art-festival.jpg", "caption": "2026 예일 예술제", "kind": "real"}],
-   "images": ["assets/weekly/2026-12-16-promo-reels/art-festival.jpg"],
+   "gallery": [
+    {
+     "src": "assets/weekly/2026-12-16-promo-reels/art-festival.jpg",
+     "caption": "2026 예일 예술제",
+     "kind": "real"
+    }
+   ],
+   "images": [
+    "assets/weekly/2026-12-16-promo-reels/art-festival.jpg"
+   ],
    "instagram": "https://www.instagram.com/reel/DgmyU5up3l_/",
    "attachments": [],
    "youtube": "",
@@ -2579,14 +2632,22 @@ window.YEIL = {
   },
   {
    "id": "media-memory-box",
-   "section": "media",
-   "category": 0,
+   "section": "events",
+   "category": 1,
    "date": "2026-12-05",
-   "title": "MEMORY BOX — 아이들의 하루를 담은 기록",
-   "short": "교실과 강당에서 놀고 배우는 아이들의 하루를 카메라에 담았습니다.",
+   "title": "2026 예일예술제 — MEMORY BOX 추억 보관함",
+   "short": "예술제를 함께한 아이들의 소중한 순간을 담았습니다.",
    "body": "아이들의 하루를 한 대의 카메라로 기록한 영상입니다.\n\n교실에서의 놀이, 강당에서의 북 연주, 친구들과 어울리는 순간들이 이어집니다.",
-   "gallery": [{"src": "assets/weekly/2026-12-16-promo-reels/memory-box.jpg", "caption": "MEMORY BOX", "kind": "real"}],
-   "images": ["assets/weekly/2026-12-16-promo-reels/memory-box.jpg"],
+   "gallery": [
+    {
+     "src": "assets/weekly/2026-12-16-promo-reels/memory-box.jpg",
+     "caption": "MEMORY BOX",
+     "kind": "real"
+    }
+   ],
+   "images": [
+    "assets/weekly/2026-12-16-promo-reels/memory-box.jpg"
+   ],
    "instagram": "https://www.instagram.com/reel/DgkhL6up__g/",
    "attachments": [],
    "youtube": "",
@@ -2601,8 +2662,16 @@ window.YEIL = {
    "title": "우리는 예술제 연습중 — 북 연주 연습",
    "short": "예술제를 앞두고 북 장단을 맞춰 보는 연습 시간입니다.",
    "body": "예술제 무대를 앞두고 북을 두드리며 장단을 맞춰 본 연습 시간입니다.",
-   "gallery": [{"src": "assets/weekly/2026-12-16-promo-reels/festival-practice.jpg", "caption": "예술제 북 연주 연습", "kind": "real"}],
-   "images": ["assets/weekly/2026-12-16-promo-reels/festival-practice.jpg"],
+   "gallery": [
+    {
+     "src": "assets/weekly/2026-12-16-promo-reels/festival-practice.jpg",
+     "caption": "예술제 북 연주 연습",
+     "kind": "real"
+    }
+   ],
+   "images": [
+    "assets/weekly/2026-12-16-promo-reels/festival-practice.jpg"
+   ],
    "instagram": "https://www.instagram.com/reel/Df95EVmTV2M/",
    "attachments": [],
    "youtube": "",
@@ -2634,8 +2703,16 @@ window.YEIL = {
    "title": "학부모 힐링 음악회 — 부모님만을 위한 그림책 콘서트",
    "short": "부모님만을 위해 준비한 그림책 클래식 콘서트에 부모님들로 객석이 가득했습니다.",
    "body": "부모님만을 위해 마련한 그림책 클래식 콘서트입니다.\n\n바이올린과 첼로 선율에 그림책 이야기가 어우러진 무대를 부모님들이 함께 지켜봐 주셨습니다.",
-   "gallery": [{"src": "assets/weekly/2026-12-16-promo-reels/healing-concert-1.jpg", "caption": "학부모 힐링 음악회", "kind": "real"}],
-   "images": ["assets/weekly/2026-12-16-promo-reels/healing-concert-1.jpg"],
+   "gallery": [
+    {
+     "src": "assets/weekly/2026-12-16-promo-reels/healing-concert-1.jpg",
+     "caption": "학부모 힐링 음악회",
+     "kind": "real"
+    }
+   ],
+   "images": [
+    "assets/weekly/2026-12-16-promo-reels/healing-concert-1.jpg"
+   ],
    "instagram": "https://www.instagram.com/reel/Dfo-JwvhKUI/",
    "attachments": [],
    "youtube": "",
@@ -2650,8 +2727,16 @@ window.YEIL = {
    "title": "학부모 힐링 음악회 — 부모님께 드리는 작은 행복",
    "short": "아이들 걱정은 잠시 내려놓고 부모님 자신을 위한 시간을 즐기시길 바란 자리였습니다.",
    "body": "오늘 이 시간만큼은 아이들 걱정은 잠시 내려놓으시고, 부모님 자신을 위한 시간을 마음껏 즐겨 주시길 바라는 마음을 담아 준비했습니다.",
-   "gallery": [{"src": "assets/weekly/2026-12-16-promo-reels/healing-concert-2.jpg", "caption": "학부모 힐링 음악회", "kind": "real"}],
-   "images": ["assets/weekly/2026-12-16-promo-reels/healing-concert-2.jpg"],
+   "gallery": [
+    {
+     "src": "assets/weekly/2026-12-16-promo-reels/healing-concert-2.jpg",
+     "caption": "학부모 힐링 음악회",
+     "kind": "real"
+    }
+   ],
+   "images": [
+    "assets/weekly/2026-12-16-promo-reels/healing-concert-2.jpg"
+   ],
    "instagram": "https://www.instagram.com/reel/Dfo9sX4BbVF/",
    "attachments": [],
    "youtube": "",
@@ -2666,8 +2751,16 @@ window.YEIL = {
    "title": "블루반 재활용 프로젝트 — 우리들이 버린 쓰레기는 어디로 갈까?",
    "short": "생활 속 작은 질문에서 시작해 5주 동안 이어간 블루반 재활용 프로젝트입니다.",
    "body": "우리의 일상생활에서 궁금한 작은 질문에서 시작한 블루반 프로젝트입니다.\n\n1주 우리가 알고 있는 재활용은 무엇일까?, 2주 재활용에 대해 알아보기, 3주 작은 실천이 모여 만든 우리의 환경 이야기, 4주 재활용품의 놀라운 변신, 5주 지구를 지키는 환경 캠페인 순서로 진행했습니다.",
-   "gallery": [{"src": "assets/weekly/2026-12-16-promo-reels/blue-recycle-project.jpg", "caption": "블루반 재활용 프로젝트", "kind": "real"}],
-   "images": ["assets/weekly/2026-12-16-promo-reels/blue-recycle-project.jpg"],
+   "gallery": [
+    {
+     "src": "assets/weekly/2026-12-16-promo-reels/blue-recycle-project.jpg",
+     "caption": "블루반 재활용 프로젝트",
+     "kind": "real"
+    }
+   ],
+   "images": [
+    "assets/weekly/2026-12-16-promo-reels/blue-recycle-project.jpg"
+   ],
    "instagram": "https://www.instagram.com/reel/DfSNMqZp3Z6/",
    "attachments": [],
    "youtube": "",
@@ -2682,8 +2775,16 @@ window.YEIL = {
    "title": "그림반 문학적 접근 프로젝트 — 책 한 권이 놀이가 되고, 배움이 되다",
    "short": "「바다 100층짜리 집」을 5주 동안 읽고 바다를 상상하고 표현한 프로젝트입니다.",
    "body": "「바다 100층짜리 집」 그림책을 5주 동안 함께 읽은 그림반 프로젝트입니다.\n\n1주 동화와 첫 만남, 2주 그림책 알아보기, 3주 바다 생물들의 먹이, 4주 바다 생물들의 생김새와 종류, 5주 소중한 우리들의 바다 순서로 읽은 이야기를 그리고 만들어 보았습니다.",
-   "gallery": [{"src": "assets/weekly/2026-12-16-promo-reels/art-class-book-project.jpg", "caption": "그림반 문학적 접근 프로젝트", "kind": "real"}],
-   "images": ["assets/weekly/2026-12-16-promo-reels/art-class-book-project.jpg"],
+   "gallery": [
+    {
+     "src": "assets/weekly/2026-12-16-promo-reels/art-class-book-project.jpg",
+     "caption": "그림반 문학적 접근 프로젝트",
+     "kind": "real"
+    }
+   ],
+   "images": [
+    "assets/weekly/2026-12-16-promo-reels/art-class-book-project.jpg"
+   ],
    "instagram": "https://www.instagram.com/reel/DfKMAlUBxRL/",
    "attachments": [],
    "youtube": "",
@@ -2698,8 +2799,16 @@ window.YEIL = {
    "title": "2027학년도 입학설명회 — 흙놀이도예토·놀이체험영어·뮤지컬영어",
    "short": "입학설명회에서 흙놀이도예토와 영어 프로그램을 직접 만나 보셨습니다.",
    "body": "2027학년도 입학설명회에서 흙놀이도예토, 놀이체험영어, 뮤지컬영어 프로그램을 소개하고 함께 체험해 보았습니다.",
-   "gallery": [{"src": "assets/weekly/2026-12-16-promo-reels/admission-briefing.jpg", "caption": "2027학년도 입학설명회 흙놀이도예토", "kind": "real"}],
-   "images": ["assets/weekly/2026-12-16-promo-reels/admission-briefing.jpg"],
+   "gallery": [
+    {
+     "src": "assets/weekly/2026-12-16-promo-reels/admission-briefing.jpg",
+     "caption": "2027학년도 입학설명회 흙놀이도예토",
+     "kind": "real"
+    }
+   ],
+   "images": [
+    "assets/weekly/2026-12-16-promo-reels/admission-briefing.jpg"
+   ],
    "instagram": "https://www.instagram.com/reel/DfKLLfGh_4J/",
    "attachments": [],
    "youtube": "",
@@ -2714,12 +2823,108 @@ window.YEIL = {
    "title": "선생님들이 만든 도예토 작품",
    "short": "도예토로 빚은 선생님들의 작품입니다.",
    "body": "선생님들이 도예토로 직접 빚은 작품입니다.",
-   "gallery": [{"src": "assets/weekly/2026-12-16-promo-reels/teacher-clay-art.jpg", "caption": "선생님들의 도예토 작품", "kind": "real"}],
-   "images": ["assets/weekly/2026-12-16-promo-reels/teacher-clay-art.jpg"],
+   "gallery": [
+    {
+     "src": "assets/weekly/2026-12-16-promo-reels/teacher-clay-art.jpg",
+     "caption": "선생님들의 도예토 작품",
+     "kind": "real"
+    }
+   ],
+   "images": [
+    "assets/weekly/2026-12-16-promo-reels/teacher-clay-art.jpg"
+   ],
    "instagram": "https://www.instagram.com/p/DfKYGHVhipA/",
    "attachments": [],
    "youtube": "",
    "video": "",
    "link": ""
-  } ]
+  }
+ ],
+ "eventFolders": [
+  {
+   "key": "art-festival-2026",
+   "title": "2026 예일예술제",
+   "date": "2026-12-05",
+   "cover": "assets/weekly/2026-12-05-2026-art-festival/photo-01.jpg",
+   "note": "예술제 당일의 무대 사진과 MEMORY BOX 추억 영상, 예술제를 준비하며 찍은 북 연주 연습 영상을 한 폴더에 모았습니다.",
+   "postIds": [
+    "2026-12-05-2026-art-festival",
+    "media-memory-box",
+    "media-art-festival-practice",
+    "media-2026-art-festival"
+   ]
+  },
+  {
+   "key": "healing-concert-2026",
+   "title": "힐링 음악회와 2027학년도 재학생 교육설명회",
+   "date": "2026-11-13",
+   "cover": "assets/weekly/2026-11-13-healing-concert-2027-briefing/photo-01.jpg",
+   "note": "부모님을 위한 힐링 음악회와 2027학년도 재학생 교육설명회 현장입니다.",
+   "postIds": [
+    "2026-11-13-healing-concert-2027-briefing",
+    "media-healing-concert-1",
+    "media-healing-concert-2"
+   ]
+  }
+ ],
+ "annualPlan": {
+  "title": "2027학년도 연간 행사계획안",
+  "lead": "2027학년도에 아이들과 만날 행사를 월별로 정리했습니다. 아이들이 손꼽아 기다릴 날들을 미리 살펴보세요.",
+  "head": [
+   "월",
+   "주요 행사"
+  ],
+  "rows": [
+   [
+    "3월",
+    "제34회 입학식 · 신체검사 · 1학기 학부모 상담"
+   ],
+   [
+    "4월",
+    "식목일 행사 · 봄 소풍"
+   ],
+   [
+    "5월",
+    "어린이날 행사 · 어버이날 · 아빠 참여수업"
+   ],
+   [
+    "6월",
+    "예일 나눔마트"
+   ],
+   [
+    "7월",
+    "물놀이 기간 · 여름방학식"
+   ],
+   [
+    "8월",
+    "개학식"
+   ],
+   [
+    "9월",
+    "가을 소풍 · 추석 행사 · 학부모 참여수업"
+   ],
+   [
+    "10월",
+    "졸업캠프 · 2학기 학부모 상담"
+   ],
+   [
+    "11월",
+    "입학설명회 · 졸업·수료사진 촬영"
+   ],
+   [
+    "12월",
+    "크리스마스 행사 · 겨울방학식"
+   ],
+   [
+    "1월",
+    "개학식 · 예일예술제"
+   ],
+   [
+    "2월",
+    "설 행사 · 오리엔테이션 · 수료식 및 졸업식"
+   ]
+  ],
+  "monthly": "매월은 생일파티, 쿠킹&베이킹 클래스, 숲 활동, 주제별 현장학습을 함께 합니다.",
+  "note": "(안)으로 마련한 계획이라 학기 운영에 따라 조정될 수 있습니다. 확정된 날짜는 행사가 가까워질 때 다시 안내해 드리겠습니다."
+ }
 };

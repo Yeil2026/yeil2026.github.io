@@ -26,10 +26,11 @@
         '· 교육과정 09:00~14:00\n' +
         '· 방과후과정 14:00~19:00\n\n' +
         '하원은 차량·개별 귀가 모두 16:00~19:00 사이에 이루어집니다. 도보·개별 등원은 09:00까지, 행사가 있는 날은 09:30까지 등원합니다.\n' +
-        '통학차량은 등원 8시차·9시차로 운행하며 노선별 도착 시간이 다르고, 아침돌봄 등원 시간(07:30부터)과는 다릅니다.',
+        '통학차량은 등원 8시차·9시차로 운행하며 노선별 도착 시간이 다르고, 아침돌봄 등원 시간(07:30부터)과는 다릅니다.\n\n' +
+        '아이의 등·하원 시간은 반과 차수에 따라 달라 확인이 필요합니다. 희망 등원·하원 시간을 입학상담 신청서에 남겨주시면 원장님 카카오톡으로 전달되어 확인 후 안내드리겠습니다.',
       actions: [
-        { t: '하루일과 안내 보기', hash: '#post/notice-daily' },
-        { t: '통학버스 안내 보기', hash: '#post/admission-bus' }
+        { t: '하루일과 안내 보기', hash: '#notice/0' },
+        { t: '통학버스 안내 보기', hash: '#admission/2' }
       ]
     },
     {
@@ -42,7 +43,7 @@
         '· 6세 — 다솜반 · 다온반 (놀이를 스스로 계획하고 친구와 생각을 나누며 관계를 넓혀 가는 반)\n' +
         '· 7세 — 새빛반 · 새별반 (놀이를 깊이 이어 가고 자신의 생각을 표현하며 한 해를 마무리해 가는 반)\n\n' +
         '반별 담임 선생님과 연령별 세부 활동은 확정된 뒤 안내드립니다.',
-      actions: [{ t: '반 이름 페이지 보기', hash: '#post/edu-class' }]
+      actions: [{ t: '반 이야기 보기', hash: '#about/1' }]
     },
     {
       id: 'clay',
@@ -64,9 +65,10 @@
         '· 등원 8시차 · 9시차 / 하원 4시차 · 5시차\n' +
         '· 운행 권역 — 휘경동(신규 운행 확정: 해모로·브라운스톤·SK뷰·휘경자이), 장안권(장안동), 답십리·청계·전농권\n\n' +
         '차수별 출발·도착 시간과 정류장은 노선에 따라 다릅니다. 거주하시는 동이나 도로명을 알려 주시면 운행 가능 여부와 탑승 시간을 확인해 드립니다(02-2215-0084). 2027학년도 확정 노선과 시간표는 정해지는 대로 홈페이지에 안내합니다.\n' +
-        '차량비는 교육비에 포함되어 있고, 2027학년도 금액은 확정된 뒤 안내합니다.',
+        '차량비는 교육비에 포함되어 있고, 2027학년도 금액은 확정된 뒤 안내합니다.\n\n' +
+        '아파트 단지별 정류장과 도착 시간은 개별 확인이 필요합니다. 거주 지역을 입학상담 신청서에 남겨주시면 원장님 카카오톡으로 전달되어 확인 후 안내드리겠습니다.',
       actions: [
-        { t: '통학버스 안내 보기', hash: '#post/admission-bus' },
+        { t: '통학버스 안내 보기', hash: '#admission/2' },
         { t: '전화로 노선 확인', href: PHONE_TEL }
       ]
     },
@@ -81,7 +83,7 @@
         '· 각종 동의서\n\n' +
         '서류의 세부 양식과 제출 일정은 입학이 확정된 뒤 유치원에서 별도로 안내합니다.',
       actions: [
-        { t: '입학 관련 서류 페이지', hash: '#post/admission-docs' },
+        { t: '입학 관련 서류 페이지', hash: '#admission/1' },
         { t: '입학 상담 신청', hash: FORM_HASH }
       ]
     },
@@ -109,7 +111,7 @@
         '· 일반모집 접수 11.17~11.23 · 발표 11.26 · 등록 11.27~11.30\n\n' +
         '현재 접수 상황과 추가 모집 여부, 2028학년도 일정은 02-2215-0084로 문의해 주세요. 2027학년도 우선모집 2순위 대상에는 통학차량 운행구간 거주자가 포함되어 있습니다.',
       actions: [
-        { t: '모집 안내 보기', hash: '#post/admission-guide' },
+        { t: '모집 안내 보기', hash: '#admission/0' },
         { t: '전화로 문의', href: PHONE_TEL }
       ]
     },
@@ -122,7 +124,8 @@
         '· 특색활동·방과후프로그램·차량비·방과후과정비 포함 교육비 — 월 132,078원\n' +
         '· 방과후 특성화활동 6과목 — 월 160,000원\n' +
         '· 월 학부모 부담금 합계 — 292,078원 (2.8% 인상 예정)\n\n' +
-        '※ 위 금액은 예정액이며 최종 확정 금액이 아닙니다. 확정 금액과 개별 해당 여부는 02-2215-0084로 확인해 주세요.',
+        '※ 위 금액은 예정액이며 최종 확정 금액이 아닙니다.\n\n' +
+        '확정 금액과 개별 해당 여부(방과후과정·차량 이용 등)는 확인이 필요합니다. 입학상담 신청서를 남겨주시면 원장님 카카오톡으로 전달되어 확인 후 안내드리고, 02-2215-0084로도 확인하실 수 있습니다.',
       actions: [
         { t: '교육비 안내 보기', hash: '#post/2026-12-08-2027-tuition-guide' },
         { t: '전화로 확인', href: PHONE_TEL }
@@ -151,7 +154,7 @@
       answer:
         '급식은 영양사 1명, 조리사 1명, 조리원 1명이 함께 준비합니다(2026학년도 입학설명회 교직원 현황 기준).\n\n' +
         '월간 식단표와 알레르기 안내, 영양교육 운영 내용은 확정된 자료를 받은 뒤 홈페이지에 게시합니다. 아이의 알레르기나 식이 관련 상담은 02-2215-0084로 문의해 주세요.',
-      actions: [{ t: '급식과 영양 안내', hash: '#post/notice-meal' }]
+      actions: [{ t: '급식 안내 보기', hash: '#notice/2' }]
     },
     {
       id: 'facility',
@@ -163,7 +166,7 @@
         '· 키즈카페 — 아이들이 몸을 움직이고 친구와 어울리며 놀이의 즐거움을 나누는 실내 놀이공간\n\n' +
         '시설 사진은 실제 유치원 시설을 촬영한 것으로, 사람이 나오지 않는 사진만 사용했습니다.\n' +
         '방문·견학 가능 여부와 시간은 02-2215-0084로 확인해 주세요.',
-      actions: [{ t: '시설 소개 보기', hash: '#post/about-facility' }, { t: '전화로 문의', href: PHONE_TEL }]
+      actions: [{ t: '시설 소개 보기', hash: '#about/2' }, { t: '전화로 문의', href: PHONE_TEL }]
     },
     {
       id: 'events',
@@ -176,7 +179,7 @@
         '· 9월 가을 소풍·추석 행사·학부모 참여수업 / 10월 졸업캠프·2학기 학부모 상담 / 11월 입학설명회·졸업·수료사진 촬영\n' +
         '· 12월 크리스마스 행사·겨울방학식 / 1월 개학식·예일예술제 / 2월 설 행사·오리엔테이션·수료식 및 졸업식\n\n' +
         '매월 생일파티, 쿠킹&베이킹 클래스, 숲 활동, 주제별 현장학습이 있습니다. 확정된 날짜는 행사가 가까워질 때 다시 안내합니다.',
-      actions: [{ t: '월별 행사 일정 보기', hash: '#events/1' }]
+      actions: [{ t: '연간 행사계획안 보기', hash: '#events/0' }]
     },
     {
       id: 'location',
@@ -187,7 +190,7 @@
         '정확한 위치 안내와 방문 상담 가능 시간은 02-2215-0084로 확인해 주세요. 통학버스 운행 권역(휘경동·장안동·답십리·청계·전농권)에 거주하시면 차량 이용도 함께 확인하실 수 있습니다.',
       actions: [
         { t: '전화로 위치 문의', href: PHONE_TEL },
-        { t: '통학버스 안내 보기', hash: '#post/admission-bus' }
+        { t: '통학버스 안내 보기', hash: '#admission/2' }
       ]
     },
     {
@@ -198,7 +201,7 @@
         '예일유치원은 영양사 1명, 조리사 1명, 조리원 1명이 급식을 함께 준비하는 것으로 안내되어 있습니다(2026학년도 입학설명회 교직원 현황 기준).\n\n' +
         '반별 담임 선생님 성함과 전체 교직원 현황은 확정된 뒤 안내드립니다. 2027학년도 반은 5세 나리반·누리반, 6세 다솜반·다온반, 7세 새빛반·새별반입니다.\n' +
         '궁금한 점은 02-2215-0084로 문의해 주세요.', 
-      actions: [{ t: '반 이름 페이지 보기', hash: '#post/edu-class' }, { t: '전화로 문의', href: PHONE_TEL }]
+      actions: [{ t: '반 이야기 보기', hash: '#about/1' }, { t: '전화로 문의', href: PHONE_TEL }]
     },
     {
       id: 'consult',
@@ -210,8 +213,8 @@
         '② 홈페이지 입학 상담 신청서 — 확인 후 연락드립니다\n\n' +
         '아이 나이, 거주하시는 동, 궁금한 점을 함께 알려 주시면 더 정확히 안내드릴 수 있습니다.',
       actions: [
-        { t: '전화 상담', href: PHONE_TEL },
-        { t: '입학 상담 신청서', hash: FORM_HASH }
+        { t: '입학 상담 신청서 (원장님 카카오톡 전달)', hash: FORM_HASH },
+        { t: '전화 상담 02-2215-0084', href: PHONE_TEL }
       ]
     },
     {
@@ -223,7 +226,7 @@
         '아이의 출생 연도에 따른 입학 가능 여부와 반 배정은 확정된 기준으로 안내드려야 하므로, 02-2215-0084로 확인해 주세요.',
       actions: [
         { t: '전화로 확인', href: PHONE_TEL },
-        { t: '반 이름 페이지', hash: '#post/edu-class' }
+        { t: '반 이야기 보기', hash: '#about/1' }
       ]
     },
     {
@@ -240,10 +243,10 @@
   var FALLBACK = {
     answer:
       '그 부분은 홈페이지에 안내된 내용만으로는 정확히 답하기 어렵습니다.\n' +
-      '아이 나이와 거주하시는 동, 궁금한 점을 02-2215-0084로 문의하시거나 입학 상담 신청서를 남겨 주시면 원장님이 직접 확인해 드립니다.',
+      '아이 나이와 거주하시는 동, 궁금한 점을 입학상담 신청서에 남겨 주시면 원장님 카카오톡으로 전달되어 확인 후 안내드립니다. 전화 02-2215-0084로 문의하셔도 됩니다.',
     actions: [
-      { t: '전화 상담', href: PHONE_TEL },
-      { t: '입학 상담 신청서', hash: FORM_HASH }
+      { t: '입학 상담 신청서 (원장님 카카오톡 전달)', hash: FORM_HASH },
+      { t: '전화 상담 02-2215-0084', href: PHONE_TEL }
     ]
   };
 
@@ -257,7 +260,143 @@
 
   var INTRO =
     '안녕하세요! 동대문구 예일유치원 AI 입학상담 도우미입니다 🌸\n' +
-    '2027학년도 입학과 교육과정에 대해 홈페이지에 안내된 내용을 바탕으로 답해 드립니다. 아래 질문을 골라 주시거나 직접 입력해 주세요.';
+    '2027학년도 입학과 교육과정에 대해 홈페이지에 안내된 내용을 바탕으로 답해 드립니다. 아래 질문을 골라 주시거나 직접 입력해 주세요.\n' +
+    '입학 상담 신청서는 원장님 카카오톡으로 전달됩니다.';
+
+  /* ── 입학 학년도 · 출생연도 기준 ──────────────────────────────
+     연령은 입학 학년도 기준으로 계산합니다.
+       2027학년도 — 2023년생 만 3세(5세반), 2022년생 만 4세(6세반), 2021년생 만 5세(7세반)
+       2026학년도 — 2022년생 만 3세, 2021년생 만 4세, 2020년생 만 5세
+     확정 자료가 바뀌면 이 표만 고치면 됩니다. */
+  var DEFAULT_YEAR = 2027;
+  var AGE_TABLE = {
+    2027: {
+      2023: { age: '만 3세', band: '5세반' },
+      2022: { age: '만 4세', band: '6세반' },
+      2021: { age: '만 5세', band: '7세반' }
+    },
+    2026: {
+      2022: { age: '만 3세', band: '' },
+      2021: { age: '만 4세', band: '' },
+      2020: { age: '만 5세', band: '' }
+    }
+  };
+  var APPLY_ACTIONS = [
+    { t: '입학 상담 신청서 (원장님 카카오톡 전달)', hash: FORM_HASH },
+    { t: '전화 상담 02-2215-0084', href: PHONE_TEL }
+  ];
+
+  function parseQuestion(question) {
+    var t = String(question || '');
+    var sy = 0, by = 0, i;
+    var msy = t.match(/(20\d{2})\s*학년도/);
+    if (msy) sy = Number(msy[1]);
+    var mby = t.match(/(20\d{2})\s*(?:년)?\s*생/);
+    if (mby) by = Number(mby[1]);
+    var years = (t.match(/20\d{2}/g) || []).map(Number);
+    if (!sy) { for (i = 0; i < years.length; i++) { if (years[i] >= 2026) { sy = years[i]; break; } } }
+    if (!by) { for (i = 0; i < years.length; i++) { if (years[i] !== sy && years[i] >= 2010 && years[i] <= 2025) { by = years[i]; break; } } }
+    return { text: t, year: sy, birth: by };
+  }
+
+  function ageInfo(year, birth) {
+    if (!year || !birth || !AGE_TABLE[year]) return null;
+    return AGE_TABLE[year][birth] || null;
+  }
+
+  /* 자리·결원 문의: 연령 안내 → 확인 필요 → 상담 신청 안내 순서로만 짧게 답합니다.
+     (반 이름·프로그램 소개는 붙이지 않습니다.) */
+  function availabilityAnswer(ctx) {
+    var year = ctx.year || DEFAULT_YEAR;
+    var info = ageInfo(year, ctx.birth);
+    var lines = [];
+    if (ctx.birth && info) {
+      lines.push(year + '학년도 입학을 문의하신다면, ' + ctx.birth + '년생은 ' + info.age + '반 대상입니다.');
+    } else if (ctx.birth) {
+      lines.push(year + '학년도 입학을 문의하신다면, ' + ctx.birth + '년생의 연령은 자료만으로 확인이 어렵습니다.');
+    } else {
+      lines.push(year + '학년도 입학을 문의하셨습니다.');
+    }
+    lines.push('현재 입학 가능한 자리는 확인이 필요합니다.');
+    if (ctx.birth) {
+      lines.push('희망 입학 시기와 연락처를 입학상담 신청서에 남겨주시면 확인 후 안내드리겠습니다.');
+    } else {
+      lines.push('아이의 출생 연도와 희망 입학 시기, 연락처를 입학상담 신청서에 남겨주시면 확인 후 안내드리겠습니다.');
+    }
+    return { answer: lines.join('\n'), actions: APPLY_ACTIONS };
+  }
+
+  function ageAnswer(ctx) {
+    var year = ctx.year || DEFAULT_YEAR;
+    var info = ageInfo(year, ctx.birth);
+    var lines = [];
+    if (ctx.birth && info) {
+      lines.push(ctx.birth + '년생은 ' + year + '학년도 기준 ' + info.age + (info.band ? '(' + info.band + ')' : '') + '입니다.');
+    } else if (ctx.birth) {
+      lines.push(ctx.birth + '년생의 연령은 자료만으로 확인이 어렵습니다. 학년도를 함께 알려 주시면 다시 안내드리겠습니다.');
+    }
+    lines.push('연령은 입학 학년도를 기준으로 계산합니다.');
+    lines.push('· 2027학년도 — 2023년생 만 3세(5세반) · 2022년생 만 4세(6세반) · 2021년생 만 5세(7세반)');
+    lines.push('· 2026학년도 — 2022년생 만 3세 · 2021년생 만 4세 · 2020년생 만 5세');
+    if (!ctx.year) lines.push('다른 학년도를 문의하시면 학년도를 함께 알려 주세요.');
+    lines.push('반 배정과 입학 가능 여부는 확인이 필요합니다. 아이 생년월일과 희망 입학 시기를 입학상담 신청서에 남겨주시면 확인 후 안내드리겠습니다.');
+    return { answer: lines.join('\n'), actions: APPLY_ACTIONS };
+  }
+
+  /* ── 질문 의도 판별 (우선순위 순서대로 확인) ─────────────────── */
+  var INTENTS = [
+    ['availability', function (q, t) {
+      return /자리|빈자리|결원|대기|티오|정원|여석/.test(q) || /입학.{0,6}가능/.test(q) || /\bto\b/.test(t);
+    }],
+    ['tuition', function (q) {
+      return /교육비|원비|학비|비용|얼마|가격|부담금|특성화비|차량비|월비|돈|인상/.test(q);
+    }],
+    ['hours', function (q, t) {
+      return /아침돌봄|07:?30|7시\s?30|칠시\s?삼십|몇시|몇\s?시|등원시간|하원시간|일찍|늦게|늦은|운영시간|하루일과|일과|돌봄|종일반|몇시까지|등원|하원/.test(q) || /07:30/.test(t);
+    }],
+    ['bus', function (q) {
+      return /통학|셔틀|버스|차량|정류장|노선|권역|픽업|데리러|태워|아파트/.test(q) || /[가-힣]{1,3}동(?!\s*[가-힣])/.test(q);
+    }],
+    ['class', function (q) {
+      return /반이름|반\s?이름|무슨반|어떤반|반편성|반\s?구성|몇반|반은|반이|나리반|누리반|다솜반|다온반|새빛반|새별반/.test(q);
+    }],
+    ['age', function (q) {
+      return /몇살|나이|출생|년생|생년|만\s?[3-7]세|[3-7]세|20[12]\d년|태어/.test(q);
+    }],
+    ['docs', function (q) {
+      return /서류|원서|등본|동의서|준비물|제출/.test(q);
+    }],
+    ['admission', function (q) {
+      return /모집|접수|전형|추첨|발표|등록|우선모집|일반모집|마감|입학일정|원서접수/.test(q);
+    }],
+    ['meal', function (q) {
+      return /급식|식단|알레르기|영양사|점심|간식/.test(q);
+    }],
+    ['facility', function (q) {
+      return /시설|강당|키즈카페|놀이터|교실|공간/.test(q);
+    }],
+    ['location', function (q) {
+      return /위치|주소|오시는길|지하철|몇번출구|찾아가는|어디/.test(q);
+    }],
+    ['staff', function (q) {
+      return /교직원|선생님|담임|원장|교사|성함/.test(q);
+    }],
+    ['clay', function (q) {
+      return /도예토|흙놀이|특색교육|찰흙|도자기|숲활동|숲유치원|숲교육|숲체험|숲|논문/.test(q);
+    }],
+    ['events', function (q) {
+      return /행사|축제|예술제|입학식|졸업식|수료식|소풍|캠프|생일파티|현장학습|연간/.test(q);
+    }],
+    ['programs', function (q) {
+      return /방과후|특성화|영어|파닉스|뮤지컬|음악|체육|미술|과학|한글|수학|코딩|레고|발표|과목|프로그램/.test(q);
+    }],
+    ['consult', function (q) {
+      return /상담|문의|전화|연락|견학|설명회|체험|방문|카카오|카톡/.test(q);
+    }],
+    ['greet', function (q) {
+      return /안녕|반가|고마|감사|수고/.test(q);
+    }]
+  ];
 
   /* ── 질문 → 답 찾기 (한국어 키워드 매칭) ─────────────────── */
   function norm(s) {
@@ -278,22 +417,32 @@
       if (norm(QUICK[i].label) === q) return byId[QUICK[i].id];
     }
 
-    var best = null;
-    var bestScore = 0;
+    var ctx = parseQuestion(question);
+    var raw = String(question || '').toLowerCase();
+
+    // 질문의 핵심 의도를 먼저 판단합니다(연령·출생연도가 섞여 있어도 의도대로 답합니다).
+    for (var k = 0; k < INTENTS.length; k++) {
+      var id = INTENTS[k][0];
+      if (!INTENTS[k][1](q, raw)) continue;
+      if (id === 'availability') return availabilityAnswer(ctx);
+      if (id === 'age') return ageAnswer(ctx);
+      if (byId[id]) return byId[id];
+    }
+
+    // 의도가 분명하지 않으면 기존 약한 키워드 점수로 한 번 더 찾습니다.
+    var best = null, bestScore = 0;
     KB.forEach(function (item) {
       var score = 0;
-      (item.strong || []).forEach(function (k) {
-        var nk = norm(k);
+      (item.strong || []).forEach(function (kk) {
+        var nk = norm(kk);
         if (nk && q.indexOf(nk) > -1) score += 3;
       });
-      (item.weak || []).forEach(function (k) {
-        var nk = norm(k);
+      (item.weak || []).forEach(function (kk) {
+        var nk = norm(kk);
         if (nk && q.indexOf(nk) > -1) score += 1;
       });
       if (score > bestScore) { bestScore = score; best = item; }
     });
-
-    // 약한 키워드 하나만 걸린 경우(예: "시간")는 다시 물어보는 편이 정확합니다.
     return bestScore >= 2 ? best : FALLBACK;
   }
 
@@ -504,7 +653,7 @@
     panel.appendChild(body);
     panel.appendChild(chipsWrap);
     panel.appendChild(form);
-    panel.appendChild(make('p', 'aiw-note', 'AI 답변은 홈페이지에 안내된 내용만 사용합니다. 확정되지 않은 사항은 02-2215-0084로 확인해 주세요.'));
+    panel.appendChild(make('p', 'aiw-note', 'AI 답변은 홈페이지에 안내된 내용만 사용합니다. 확정되지 않은 사항은 02-2215-0084로 확인해 주세요. 입학상담 신청서는 원장님 카카오톡으로 전달됩니다.'));
 
     backdrop = make('button', 'aiw-backdrop');
     backdrop.type = 'button';
