@@ -484,8 +484,12 @@ function classStories() {
   const intro = E('div', '', 'classintro');
   intro.append(E('strong', '2027학년도 반 구성', 'classintro-title'));
   const ul = E('ul', '', 'classintro-list');
-  [['5세', '나리반 · 누리반'], ['6세', '다솜반 · 다온반'], ['7세', '새빛반 · 새별반']].forEach(([age, names]) => {
-    const li = E('li'); li.append(E('span', age, 'age'), E('span', names)); ul.append(li);
+  [['5세', '나리반 · 누리반', '유치원 생활에 익숙해지며 친구와 함께 놀이하는 즐거움을 알아가는 반'],
+   ['6세', '다솜반 · 다온반', '놀이를 스스로 계획하고 친구와 생각을 나누며 관계를 넓혀 가는 반'],
+   ['7세', '새빛반 · 새별반', '놀이를 깊이 이어 가며 자신의 생각을 표현하고 한 해를 마무리해 가는 반']].forEach(([age, names, desc]) => {
+    const li = E('li');
+    li.append(E('span', age, 'age'), E('span', names, 'names'), E('span', desc, 'desc'));
+    ul.append(li);
   });
   intro.append(ul);
   intro.append(E('p', '아이들이 각자의 모습으로 자라기를 바라는 마음을 담았습니다. 반별 담임 선생님과 연령별 활동은 확정되는 대로 가정통신문으로 안내해 드립니다.', 'classintro-note'));

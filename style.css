@@ -392,3 +392,9 @@ h2.storyhead{margin-top:28px}
  .official .eduessay .shotgrid,.official .sc-fullinner .shotgrid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
  .official .eduessay .shotgrid figure.shot img,.official .sc-fullinner .shotgrid figure.shot img{aspect-ratio:1/1}
 }
+/* 반 구성 안내 — 연령별 한 줄 소개 */
+.classintro-list{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.classintro-list li{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:10px;font-weight:700;color:#22412f;line-height:1.5}
+.classintro-list .names{font-weight:800;white-space:nowrap}
+.classintro-list .desc{font-weight:500;font-size:14px;color:#41604c}
+@media(max-width:650px){.classintro-list li{grid-template-columns:auto minmax(0,1fr);align-items:start;gap:6px 10px}.classintro-list .desc{grid-column:1/-1;font-size:13.5px}}
