@@ -575,3 +575,19 @@ h2.storyhead{margin-top:28px}
   .official .article.mealpage .meal-more figure.shot{padding-bottom:8px;border-radius:11px}
   .official .article.mealpage .meal-more figure.shot img{aspect-ratio:4/3;min-height:0}
 }
+
+/* ─────────────────────────────────────────────
+   2026-12-16: 통학버스 안내 — 운행 안내도를 본문 폭에 맞춰 원본 비율 그대로 크게
+   ───────────────────────────────────────────── */
+.official .article .shotgrid.busmap{display:block;margin:0 0 20px}
+.official .article .shotgrid.busmap figure.shot{margin:0;padding-bottom:12px;border-radius:14px;overflow:hidden}
+.official .article .shotgrid.busmap figure.shot img{width:100%;height:auto;aspect-ratio:auto;min-height:0;max-height:none;object-fit:contain;border-radius:0;margin:0;display:block;background:#fff}
+.official .article .shotgrid.busmap .shotlabel{margin:10px 12px 0}
+.official .article .shotgrid.busmap .shotcap{margin:7px 12px 0}
+@media(max-width:650px){
+  .official .article .shotgrid.busmap{margin:0 0 16px}
+  .official .article .shotgrid.busmap figure.shot{padding-bottom:9px;border-radius:11px}
+  .official .article .shotgrid.busmap figure.shot img{width:100%;height:auto;aspect-ratio:auto;min-height:0}
+  .official .article .shotgrid.busmap .shotlabel{margin:7px 8px 0}
+  .official .article .shotgrid.busmap .shotcap{margin:5px 8px 0}
+}

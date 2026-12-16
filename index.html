@@ -770,8 +770,12 @@ function directPage(m, i, items) {
   const shown = catName && headTitle.indexOf(catName + ' ·') === 0 ? headTitle.slice(catName.length + 1).replace(/^[\s·]+/, '').trim() : headTitle;
   art.append(E('h3', shown || headTitle, 'direct-title'));
   if (first.date) art.append(E('span', postDateLabel(first), 'direct-date'));
+  /* 통학버스 안내: 제목 → 큰 운행 안내도(원본 비율) → 짧은 핵심 안내 → 세부 설명 */
+  const busPage = first.id === 'admission-bus' || (m[0] === 'admission' && categoryRole(m[0], i) === 2);
+  const shots = busPage ? postShots(first) : [];
+  if (shots.length) art.append(shotgrid(shots, shots, 'busmap'));
   if (first.short) art.append(paras(first.short, 'lead'));
-  articleBody(first).forEach(n => art.append(n));
+  articleBody(first, busPage ? { skipShots: true } : {}).forEach(n => art.append(n));
   main.append(art);
   if (rest.length) {
     main.append(E('h3', '이어서 보실 안내', 'relatedhead'));
@@ -1131,7 +1135,7 @@ function articleBody(x, opt = {}) {
     rb.append(E('span', '예일 대표 특색교육', 'rb-label'), E('strong', x.research));
     art.append(rb);
   }
-  let shots = (opt.skipThumbs && (x.instagram || x.youtube || x.video)) ? [] : (x.gallery && x.gallery.length ? x.gallery : (x.images || []).map(u => ({ src: u }))).filter(g => g && g.src && safe(g.src, 'image'));
+  let shots = (opt.skipShots || (opt.skipThumbs && (x.instagram || x.youtube || x.video))) ? [] : (x.gallery && x.gallery.length ? x.gallery : (x.images || []).map(u => ({ src: u }))).filter(g => g && g.src && safe(g.src, 'image'));
   let sections = Array.isArray(x.sections) ? x.sections.filter(s => s && ((s.photos && s.photos.length) || s.heading || s.body || s.more)) : [];
   const moreLabel = isEdu ? '교육 이야기 더 읽기' : '이야기 더 읽기';
   if (sections.length) {
