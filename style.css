@@ -99,3 +99,5 @@ body.lb-open{overflow:hidden}
   .official .article .pptsection{margin-bottom:32px}
   .official .article .shotgrid.more figure.shot img{aspect-ratio:1/1}
 }
+
+footer small.photonote{display:block;margin-top:6px;font-size:12px;line-height:1.6;color:#c6d4c6}
