@@ -208,7 +208,7 @@ function homeEdu() {
 /* ── 홈 ④ 시설 ── */
 function homeFacility() {
   let sec = E('section', '', 'homesection'); sec.id = 'home-facility';
-  let head = E('div', '', 'sectionhead'); head.append(E('h2', '예일 시설'), route('시설 소개 보기 →', '#about/3'));
+  let head = E('div', '', 'sectionhead'); head.append(E('h2', '예일 시설'), route('시설 소개 보기 →', rolePath('about', 3)));
   sec.append(head);
   let fac = posts.find(p => p.id === 'about-facility');
   if (!fac) return sec;
@@ -478,21 +478,106 @@ function essay(x) {
   return a;
 }
 
-/* 반 이야기 — 반 구성 안내 + 반별 필터 + 날짜순 목록 (카드 한 번에 전체 보기) */
+/* 원장 인사말 — 인사말 본문·사진과 교육철학 안내를 한 화면에 */
+const PHILOSOPHY_ID = 'about-philosophy';
+
+function greetShots(x) {
+  return (x.gallery && x.gallery.length ? x.gallery : (x.images || []).map(u => ({ src: u })))
+    .filter(g => g && g.src && safe(g.src, 'image'));
+}
+
+function philosophyBox() {
+  const x = posts.find(p => p.id === PHILOSOPHY_ID);
+  if (!x) return null;
+  const lines = String(x.body || '').split(/\n{2,}/).map(t => t.replace(/\s+$/, '')).filter(t => t.trim());
+  const title = cleanTitle(x.title).split('·').slice(1).join('·').trim() || cleanTitle(x.title);
+  const box = E('aside', '', 'philbox');
+  box.append(E('span', '예일 교육철학', 'philbox-label'));
+  if (lines.length) box.append(E('strong', lines[0], 'philbox-motto'));
+  if (title) box.append(E('span', title, 'philbox-sub'));
+  const body = E('div', '', 'philbox-body');
+  lines.slice(1).forEach(t => body.append(E('p', t)));
+  box.append(body);
+  return box;
+}
+
+function greeting(m, i) {
+  main.append(E('h2', m[2][i], 'cat-title'));
+  const box = philosophyBox();
+  const items = sorted(posts.filter(x => x.section === 'about' && Number(x.category) === i && x.id !== PHILOSOPHY_ID));
+  if (!items.length && !box) { main.append(E('p', '등록된 게시물이 없습니다.', 'empty')); return; }
+  const first = items[0];
+  if (first) {
+    const art = E('article', '', 'article brochure greeting');
+    art.append(E('h3', cleanTitle(first.title), 'greeting-title'));
+    const shots = greetShots(first);
+    const aside = E('div', '', 'greeting-aside');
+    if (first.short) aside.append(E('p', first.short, 'greeting-short'));
+    if (box) aside.append(box);
+    if (shots.length) {
+      const top = E('div', '', 'greeting-top'), media = E('div', '', 'greeting-media');
+      media.append(shotgrid(shots, shots));
+      top.append(media, aside);
+      art.append(top);
+    } else { while (aside.firstChild) art.append(aside.firstChild); }
+    if (first.body) {
+      const body = E('div', '', 'greeting-body pblock');
+      String(first.body).split(/\n{2,}/).forEach(t => { t = t.replace(/\s+$/, ''); if (t.trim()) body.append(E('p', t, 'bodytext')); });
+      art.append(body);
+    }
+    main.append(art);
+  } else if (box) main.append(box);
+  items.slice(1).forEach(x => {
+    const extra = E('article', '', 'article brochure greeting greeting-extra');
+    extra.append(E('h3', cleanTitle(x.title), 'greeting-title'));
+    if (x.short) extra.append(E('p', x.short, 'greeting-short'));
+    if (x.body) extra.append(paras(x.body));
+    const shots = greetShots(x);
+    if (shots.length) extra.append(shotgrid(shots, shots));
+    main.append(extra);
+  });
+}
+
+/* 반 이야기 — 2027학년도 반 이름 안내 + 반별 필터 + 날짜순 목록 (카드 한 번에 전체 보기) */
+const CLASS_INTRO = [
+  ['5세', [
+    ['🌼', '나리반', '백합을 가리키는 우리말 ‘나리’에서 가져왔습니다. 아이마다 지닌 고운 빛깔을 소중히 여기며, 저마다의 속도로 활짝 피어나기를 바랍니다.'],
+    ['🌏', '누리반', '‘세상’을 뜻하는 우리말 ‘누리’에서 가져왔습니다. 즐거운 놀이로 새로운 세상을 만나고, 친구와 함께하는 기쁨을 알아가기를 바랍니다.']
+  ]],
+  ['6세', [
+    ['💗', '다솜반', '‘애틋하게 사랑함’을 뜻하는 ‘다솜’에서 가져왔습니다. 자신과 친구를 소중히 여기고, 따뜻한 마음을 나누는 아이들로 자라기를 바랍니다.'],
+    ['🍀', '다온반', '‘좋은 일이 다 온다’는 바람을 담은 이름입니다. 새로운 경험을 반갑게 맞이하고, 함께하는 일상에서 기쁨을 발견하기를 바랍니다.']
+  ]],
+  ['7세', [
+    ['☀️', '새빛반', '‘새로운 빛’이라는 뜻을 담아 지은 이름입니다. 스스로 생각하고 도전하며, 자신만의 빛으로 세상을 밝혀 가기를 바랍니다.'],
+    ['⭐', '새별반', '‘새로운 별처럼 빛나기를’ 바라는 마음을 담은 이름입니다. 저마다의 꿈과 가능성을 키우고, 친구와 함께 반짝이며 자라기를 바랍니다.']
+  ]]
+];
+
 function classStories() {
   main.append(E('h2', '반 이야기', 'cat-title'));
   const intro = E('div', '', 'classintro');
-  intro.append(E('strong', '2027학년도 반 구성', 'classintro-title'));
-  const ul = E('ul', '', 'classintro-list');
-  [['5세', '나리반 · 누리반', '유치원 생활에 익숙해지며 친구와 함께 놀이하는 즐거움을 알아가는 반'],
-   ['6세', '다솜반 · 다온반', '놀이를 스스로 계획하고 친구와 생각을 나누며 관계를 넓혀 가는 반'],
-   ['7세', '새빛반 · 새별반', '놀이를 깊이 이어 가며 자신의 생각을 표현하고 한 해를 마무리해 가는 반']].forEach(([age, names, desc]) => {
-    const li = E('li');
-    li.append(E('span', age, 'age'), E('span', names, 'names'), E('span', desc, 'desc'));
-    ul.append(li);
+  intro.append(E('strong', '2027학년도, 예쁜 우리말 이름으로 만나요', 'classintro-title'));
+  intro.append(E('p', '우리말의 아름다움과 아이들을 향한 바람을 담은 반 이름입니다. 예일유치원의 새 반 이름에는 꽃처럼 피어나고, 넓은 세상을 만나며, 사랑과 빛을 나누는 아이들로 자라기를 바라는 마음을 담았습니다.', 'classintro-lead'));
+  const groups = E('div', '', 'classgroups');
+  CLASS_INTRO.forEach(([age, classes]) => {
+    const grp = E('section', '', 'classgroup');
+    grp.append(E('h3', age, 'classgroup-age'));
+    const cards = E('div', '', 'classcards');
+    classes.forEach(([mark, name, desc]) => {
+      const card = E('div', '', 'classcard');
+      const title = E('strong', '', 'classcard-name');
+      const emoji = E('span', mark, 'classcard-emoji');
+      emoji.setAttribute('aria-hidden', 'true');
+      title.append(emoji, E('span', name));
+      card.append(title, E('p', desc, 'classcard-desc'));
+      cards.append(card);
+    });
+    grp.append(cards);
+    groups.append(grp);
   });
-  intro.append(ul);
-  intro.append(E('p', '아이들이 각자의 모습으로 자라기를 바라는 마음을 담았습니다. 반별 담임 선생님과 연령별 활동은 확정되는 대로 가정통신문으로 안내해 드립니다.', 'classintro-note'));
+  intro.append(groups);
+  intro.append(E('p', '여섯 이름에 담긴 마음처럼, 아이 한 명 한 명의 다름과 성장을 소중히 지켜보겠습니다.', 'classintro-note'));
   main.append(intro);
 
   let items = posts.filter(x => x.section === 'gallery' && (x.images || []).length && STORY_SKIP_IDS.indexOf(x.id) < 0);
@@ -620,7 +705,8 @@ function board(m, i) {
   main.append(tabs);
   if (m[0] === 'education' && i < 0) { eduOverview(); return; }
   if (m[0] === 'education' && i === 0) { eduOverview(); return; }
-  if (m[0] === 'about' && i === 2) { classStories(m); return; }
+  if (m[0] === 'about' && i === roleIndex('about', 0)) { greeting(m, i); return; }
+  if (m[0] === 'about' && i === roleIndex('about', 2)) { classStories(m); return; }
   main.append(E('h2', m[2][i], 'cat-title'));
   if (isPending(m[0], i)) { main.append(E('p', '준비 중입니다. 자료가 준비되는 대로 이 페이지에서 안내해 드리겠습니다.', 'empty')); return; }
   let items = posts.filter(x => x.section === m[0] && Number(x.category) === i);

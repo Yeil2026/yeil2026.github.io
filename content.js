@@ -28,11 +28,6 @@ window.YEIL = {
      "role": 0
     },
     {
-     "name": "교육철학",
-     "layout": "blog",
-     "role": 1
-    },
-    {
      "name": "반 이야기",
      "layout": "blog",
      "role": 2
@@ -240,7 +235,7 @@ window.YEIL = {
   {
    "id": "about-facility",
    "section": "about",
-   "category": "3",
+   "category": "2",
    "date": "2026-12-16",
    "title": "시설 소개 · 함께 움직이고 표현하는 공간",
    "short": "강당과 키즈카페 — 아이들이 함께 움직이고 표현하는 공간을 소개합니다.",
@@ -1409,7 +1404,7 @@ window.YEIL = {
   {
    "id": "about-philosophy",
    "section": "about",
-   "category": "1",
+   "category": "0",
    "date": "2026-12-15",
    "title": "교육철학 · 놀이에서 시작하는 배움",
    "short": "유아의 관심에서 시작하는 놀이를 중심으로 하루를 운영합니다.",
