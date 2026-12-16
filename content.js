@@ -348,10 +348,10 @@ window.YEIL = {
     }
    ],
    "images": [
+    "photos/clay_hands.jpg",
     "photos/clay_forest.jpg",
     "photos/forest_leaves.jpg",
     "photos/clay_hand_shaping.jpg",
-    "photos/clay_hands.jpg",
     "photos/clay_figures_new.jpg",
     "photos/clay_window_houses.jpg",
     "photos/clay_house_detail.jpg",
