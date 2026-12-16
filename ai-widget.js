@@ -517,11 +517,49 @@
     document.body.appendChild(root);
 
     buildChips();
+    setupAvoid();
 
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       if (panel && !panel.hidden) closePanel();
     });
+  }
+
+  /* 우측 하단 버튼이 상담 버튼·링크·토글·푸터 글자 위에 겹치면 잠시 비켜 줍니다. */
+  function setupAvoid() {
+    var SEL = '[data-ai-avoid], .admissioncta, footer .wrap, #phone, .sectionhead a, .tabs a, .morebox summary, .consultation a, .consultation button, .consultation input, .consultation textarea, .detail-back, .hero-cta a';
+    var ticking = false;
+    function check() {
+      ticking = false;
+      if (!panel || !panel.hidden) { root.classList.remove('aiw-avoid'); return; }
+      if (!launcher) return;
+      var lr = launcher.getBoundingClientRect();
+      var pad = 6;
+      var rx1 = lr.left - pad, ry1 = lr.top - pad, rx2 = lr.right + pad, ry2 = lr.bottom + pad;
+      var els = document.querySelectorAll(SEL);
+      var hit = false;
+      for (var i = 0; i < els.length; i++) {
+        var e = els[i];
+        if (root.contains(e)) continue;
+        var r = e.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2) continue;
+        if (r.bottom <= 0 || r.top >= window.innerHeight || r.right <= 0 || r.left >= window.innerWidth) continue;
+        if (!(r.right <= rx1 || r.left >= rx2 || r.bottom <= ry1 || r.top >= ry2)) { hit = true; break; }
+      }
+      root.classList.toggle('aiw-avoid', hit);
+    }
+    function schedule() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () { check(); });
+    }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('hashchange', function () { setTimeout(schedule, 80); setTimeout(schedule, 420); });
+    if (window.MutationObserver) {
+      try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true }); } catch (err) {}
+    }
+    check();
   }
 
   if (document.readyState === 'loading') {

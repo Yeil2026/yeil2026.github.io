@@ -1,26 +1,498 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>예일유치원</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="ai-widget.css"></head><body class="official"><header><div class="wrap"><div class="top"><a class="brand" id="brand" href="#home"></a><a id="phone" class="button">입학 문의</a></div><nav class="nav" id="nav"></nav></div></header><main id="main"></main><footer><div class="wrap"><strong>동대문구 예일유치원</strong><p id="foot"></p><small>© 예일유치원</small><small class="photonote">사진 속 아이들의 얼굴은 초상권 보호를 위해 실제 얼굴이 아닌 이미지로 바꾸어 올렸습니다.</small></div></footer><div id="lightbox" class="lightbox" hidden><button class="lb-close" id="lbClose" aria-label="확대 보기 닫기">×</button><button class="lb-nav lb-prev" id="lbPrev" aria-label="이전 사진">‹</button><figure class="lb-figure"><img id="lbImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><figcaption id="lbCap"></figcaption></figure><button class="lb-nav lb-next" id="lbNext" aria-label="다음 사진">›</button></div><script src="content.js"></script><script src="common.js"></script><script src="ai-widget.js"></script><script>
-if(new URLSearchParams(location.search).get('preview')==='1'){let bar=E('div','임시본 미리보기 · 아직 공개되지 않았습니다. ','warning');let back=E('a','편집 화면으로 돌아가기');back.href='admin.html';bar.append(back);document.body.prepend(bar)}const s=DATA.settings||{}, posts=DATA.posts||[];const main=$('main');$('brand').append(s.logo?img(s.logo,'로고'):E('span','🌿'),E('span',s.name||'예일유치원'));$('phone').href=rolePath('admission',3); $('phone').textContent='입학 상담 신청';$('foot').textContent='입학 및 교육 상담 '+(s.phone||'');function route(t,h,c=''){let a=E('a',t,c);a.href=h;return a}MENU.forEach(m=>{let group=E('div','','navgroup'),a=route(m[1],'#'+m[0]+'/0');a.setAttribute('aria-haspopup','true');let sub=E('div','','submenu');m[2].forEach((v,i)=>sub.append(route(v,'#'+m[0]+'/'+i)));a.addEventListener('click',e=>{if(matchMedia('(hover: none)').matches&&!group.classList.contains('open')){e.preventDefault();document.querySelectorAll('.navgroup.open').forEach(g=>g.classList.remove('open'));group.classList.add('open')}});sub.addEventListener('click',()=>group.classList.remove('open'));group.append(a,sub);$('nav').append(group)});document.addEventListener('click',e=>{if(!e.target.closest('.navgroup'))document.querySelectorAll('.navgroup.open').forEach(g=>g.classList.remove('open'))});function sorted(p){return [...p].sort((a,b)=>(b.date||'').localeCompare(a.date||''))}function cards(p,items,mode='gallery'){let g=E('div','','collection '+mode);if(!items.length){p.append(E('p','등록된 게시물이 없습니다.','empty'));return}sorted(items).forEach(x=>{let c=route('','#post/'+encodeURIComponent(x.id),'entry');let media=E('div','','entry-media');if(x.images?.[0]&&safe(x.images[0],'image'))media.append(img(x.images[0],x.title));else media.append(E('span','YEIL · 예일유치원','placeholder'));if(x.images?.length>1)media.append(E('span','사진 '+x.images.length+'장','photo-count'));let info=E('div','','entry-info');info.append(E('small',x.date||''),E('h3',x.title),E('p',(x.short||x.body||'').slice(0,mode==='blog'?180:80)),E('span',x.attachments?.length?'첨부 '+x.attachments.length+'개 · 자세히 보기':'자세히 보기 →','entry-more'));c.append(media,info);g.append(c)});p.append(g)}function socials(p){let r=E('div','','row');if(s.blog)r.append(A('네이버 블로그',s.blog));if(s.instagram)r.append(A('인스타그램',s.instagram));p.append(r)}let disposeHero=()=>{};
-function heroSlider(){
- const photos=(Array.isArray(s.heroPhotos)&&s.heroPhotos.length?s.heroPhotos:[s.hero]).filter(u=>typeof u==='string'&&safe(u,'image'));
- if(!photos.length)return E('div','예일유치원 대표 사진 · 관리자에서 등록','heroempty');
- const box=E('div','','hero-slider'),frame=E('div','','hero-frame');box.setAttribute('aria-label','예일유치원 대표 사진 슬라이드');box.append(frame);
- const images=photos.map((u,i)=>{const el=img(u,'유치원 대표 사진 '+(i+1));el.loading='eager';el.className='hero-slide';frame.append(el);return el});
- let current=0,timer=null,paused=false;const buttons=[];
- function show(i){current=(i+photos.length)%photos.length;images.forEach((el,j)=>{el.classList.toggle('active',j===current);el.setAttribute('aria-hidden',String(j!==current))});buttons.forEach((el,j)=>{el.classList.toggle('active',j===current);el.setAttribute('aria-pressed',String(j===current))})}
- function schedule(){clearInterval(timer);if(!paused&&photos.length>1)timer=setInterval(()=>show(current+1),5000)}
- function button(t,label,fn){const el=E('button',t);el.type='button';el.setAttribute('aria-label',label);el.onclick=fn;return el}
- if(photos.length>1){const controls=E('div','','hero-controls'),dots=E('div','','hero-dots');photos.forEach((_,i)=>{const el=button('','사진 '+(i+1)+' 보기',()=>{show(i);schedule()});buttons.push(el);dots.append(el)});const toggle=button('Ⅱ','자동 전환 일시정지',()=>{paused=!paused;toggle.textContent=paused?'▶':'Ⅱ';toggle.setAttribute('aria-label',paused?'자동 전환 재생':'자동 전환 일시정지');schedule()});controls.append(button('‹','이전 사진',()=>{show(current-1);schedule()}),dots,button('›','다음 사진',()=>{show(current+1);schedule()}),toggle);box.append(controls)}
- show(0);schedule();disposeHero=()=>{clearInterval(timer)};return box
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>예일유치원</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ai-widget.css">
+</head>
+<body class="official">
+<header><div class="wrap"><div class="top"><a class="brand" id="brand" href="#home"></a><a id="phone" class="button">입학 상담 신청</a></div><nav class="nav" id="nav"></nav></div></header>
+<main id="main"></main>
+<footer><div class="wrap"><strong>동대문구 예일유치원</strong><p id="foot"></p><small>© 예일유치원</small><small class="photonote">사진 속 아이들의 얼굴은 초상권 보호를 위해 실제 얼굴이 아닌 이미지로 바꾸어 올렸습니다.</small></div></footer>
+<div id="lightbox" class="lightbox" hidden><button class="lb-close" id="lbClose" aria-label="확대 보기 닫기">×</button><button class="lb-nav lb-prev" id="lbPrev" aria-label="이전 사진">‹</button><figure class="lb-figure"><img id="lbImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><figcaption id="lbCap"></figcaption></figure><button class="lb-nav lb-next" id="lbNext" aria-label="다음 사진">›</button></div>
+<script src="content.js"></script>
+<script src="common.js"></script>
+<script src="ai-widget.js"></script>
+<script>
+/* ── 예일유치원 · 공개 홈페이지 (홍보 브로슈어형) ── */
+if (new URLSearchParams(location.search).get('preview') === '1') {
+  let bar = E('div', '임시본 미리보기 · 아직 공개되지 않았습니다. ', 'warning');
+  let back = E('a', '편집 화면으로 돌아가기'); back.href = 'admin.html';
+  bar.append(back); document.body.prepend(bar);
 }
-function home(){let h=E('section','','hero officialhero'),a=E('div','','hero-caption');a.append(E('small','PLAY · NATURE · GROWTH'),E('h1',s.headline||'놀이로 배우고 자연 속에서 자라는 아이들'),E('p',s.intro||'아이들의 행복한 성장을 함께하는 예일유치원'),route('입학 안내',rolePath('admission',0),'button'));h.append(heroSlider(),a);main.append(h);let quick=E('div','','quicklinks');for(let [name,url,symbol] of [['입학 안내',rolePath('admission',0),'✎'],['행사 일정',rolePath('events',1),'▦'],['사진첩',rolePath('gallery',0),'▧'],['통학차량',rolePath('admission',2),'⌂']]){let link=route('',url);link.append(E('span',symbol),E('strong',name));quick.append(link)}main.append(quick);let panels=E('div','','homepanels'),notice=E('section','','homepanel'),event=E('section','','homepanel');function heading(el,t,url){let row=E('div','','sectionhead');row.append(E('h2',t),route('더보기 +',url));el.append(row)}heading(notice,'예일 알리미',rolePath('notice',0));cards(notice,sorted(posts.filter(x=>x.section==='notice'||x.section==='admission')).slice(0,5),'list');heading(event,'월별 행사 일정',rolePath('events',1));cards(event,sorted(posts.filter(x=>x.section==='events'&&categoryRole('events',Number(x.category))===1)).slice(0,5),'list');panels.append(notice,event);main.append(panels);heading(main,'사진으로 만나는 예일',rolePath('gallery',0));cards(main,sorted(posts.filter(x=>x.images?.length)).slice(0,9),'gallery');heading(main,'홍보 및 SNS',rolePath('media',0));socials(main);cards(main,sorted(posts.filter(x=>x.section==='media')).slice(0,3),'gallery')}function consultation(){let panel=E('section','','article');panel.innerHTML=`<h2 style="margin-top:0">입학 상담 신청</h2><p>예일유치원 입학에 대해 궁금한 점을 남겨 주세요. 확인 후 연락드리겠습니다.</p><div style="background:#f7f4ef;padding:16px;border-radius:10px;margin:16px 0"><strong>운영시간 안내</strong><p style="margin:8px 0 0">아침돌봄 07:30~09:00 (방과후과정 이용 유아) · 교육과정 09:00~14:00 · 방과후과정 14:00~19:00</p><p style="margin:6px 0 0">통학차량은 등원 8시차·9시차로 운행하며 노선별 도착 시간이 다릅니다. 자세한 하루일과는 <a href="#post/notice-daily">하루일과 안내</a>에서 확인해 주세요.</p></div><form method="POST" action="https://formsubmit.co/yeil-2026@naver.com"><input type="hidden" name="_subject" value="[예일유치원] 입학 상담 신청"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="${new URL('thanks.html',location.href).href.split('#')[0]}"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"><label for="child">아이 이름 (필수)</label><input id="child" name="아이 이름" required maxlength="40" placeholder="아이 이름"><label for="contact">보호자 연락처 (필수)</label><input id="contact" name="보호자 연락처" type="tel" autocomplete="tel" required maxlength="25"  placeholder="010-0000-0000"><label for="question">문의 내용 (필수)</label><textarea id="question" name="문의 내용" required maxlength="1500" placeholder="입학 희망 시기, 상담하고 싶은 내용을 적어 주세요."></textarea><div style="background:#f1f5ed;padding:16px;border-radius:10px;margin:16px 0"><strong>개인정보 수집 및 이용 안내</strong><p>수집 항목: 아이 이름, 보호자 연락처, 문의 내용. 이용 목적: 입학 상담 및 회신. 유치원 보유 기간: 상담 종료 후 30일 이내 삭제를 원칙으로 합니다. 외부 메일 전달 서비스 FormSubmit을 거쳐 전송되며 서비스는 제출 내용을 30일간 보관한다고 안내합니다. <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">외부 서비스 개인정보 안내</a>. 동의를 거부할 수 있으며, 거부 시 전화 상담을 이용해 주세요. 주민등록번호, 건강정보 등 민감한 정보는 입력하지 마세요.</p><label style="display:flex;align-items:flex-start;gap:8px"><input style="width:auto;margin-top:6px" type="checkbox" name="개인정보 동의 및 법정대리인 확인" value="동의 및 확인" required> 본인은 아이의 법정대리인으로서 위 개인정보 수집·이용 및 외부 서비스 전달 안내를 확인하고 동의합니다.</label></div><p class="form-status" role="status" aria-live="polite" style="margin:14px 0 0;font-weight:600"></p><button type="submit">입학 상담 신청 전송</button> <a class="button secondary" href="tel:0222150084">전화 상담 02-2215-0084</a></form>`;let form=panel.querySelector('form'),status=panel.querySelector('.form-status'),submitBtn=form.querySelector('button[type="submit"]');function setStatus(text,color){status.textContent=text;status.style.color=color}form.addEventListener('submit',async function(ev){ev.preventDefault();submitBtn.disabled=true;setStatus('전송 중입니다…','#4a5b3f');try{const res=await fetch('https://formsubmit.co/ajax/yeil-2026@naver.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});let data=null;try{data=await res.json()}catch(_){data=null}const ok=res.ok&&data&&(data.success===true||data.success==='true');const msg=(data&&data.message)||'';if(ok){form.reset();setStatus('입학 상담 신청이 정상 전송되었습니다. 확인 후 연락드리겠습니다.','#2f6b2f')}else if(/activ|confirm|verif/i.test(msg)){setStatus('전송 요청이 접수되었습니다. 수신 메일함에서 인증(Activate) 확인 후 정상적으로 접수됩니다.','#8a6d1f')}else{setStatus('전송에 실패했습니다. 잠시 후 다시 시도하시거나 전화 상담 02-2215-0084를 이용해 주세요.','#b3261e')}}catch(err){setStatus('전송에 실패했습니다. 잠시 후 다시 시도하시거나 전화 상담 02-2215-0084를 이용해 주세요.','#b3261e')}finally{submitBtn.disabled=false}});main.append(panel)}function board(m,i){main.append(E('small','홈 > '+m[1]),E('h1',m[1]));let tabs=E('div','','tabs');m[2].forEach((v,j)=>tabs.append(route(v,'#'+m[0]+'/'+j,j===i?'active':'')));main.append(tabs,E('h2',m[2][i]));let items=posts.filter(x=>x.section===m[0]&&Number(x.category)===i);if(m[0]==='media')socials(main);if(m[0]==='events'){let r=E('div','','row'),y=E('select'),mo=E('select'),years=[...new Set([String(new Date().getFullYear()),String(new Date().getFullYear()+1),...items.map(x=>x.date?.slice(0,4)).filter(Boolean)])].sort().reverse();for(let z of ['전체 연도',...years]){let o=E('option',z);o.value=z==='전체 연도'?'':z;y.append(o)}for(let j=0;j<=12;j++){let o=E('option',j?j+'월':'전체 월');o.value=j?String(j).padStart(2,'0'):'';mo.append(o)}r.append(y,mo);main.append(r);let list=E('div');main.append(list);function render(){list.replaceChildren();cards(list,items.filter(x=>(!y.value||x.date?.startsWith(y.value))&&(!mo.value||x.date?.slice(5,7)===mo.value)),layoutFor(m[0],i))}y.onchange=mo.onchange=render;render()}else if(!(m[0]==='admission'&&i===roleIndex('admission',3)))cards(main,items,layoutFor(m[0],i));if(m[0]==='admission'&&(i===roleIndex('admission',0)||i===roleIndex('admission',3)))consultation()}let lbList=[],lbIndex=0;
-function openLightbox(list,index){lbList=list;lbIndex=index;let g=list[index];$('lbImg').src=g.src;$('lbImg').alt=g.caption||'';$('lbCap').textContent=[g.caption,g.label,g.credit?'출처 '+g.credit:''].filter(Boolean).join('  ·  ');$('lightbox').hidden=false;document.body.classList.add('lb-open');$('lbPrev').style.visibility=list.length>1?'visible':'hidden';$('lbNext').style.visibility=list.length>1?'visible':'hidden'}
-function closeLightbox(){$('lightbox').hidden=true;document.body.classList.remove('lb-open')}
-function stepLightbox(d){if(!lbList.length)return;lbIndex=(lbIndex+d+lbList.length)%lbList.length;openLightbox(lbList,lbIndex)}
-function figure(g,i,list){let fig=E('figure','','shot'),im=img(g.src,g.caption||'');im.tabIndex=0;im.setAttribute('role','button');im.setAttribute('aria-label','사진 크게 보기');im.onclick=()=>openLightbox(list,i);im.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLightbox(list,i)}};fig.append(im);if(g.label)fig.append(E('span',g.label,'shotlabel '+(g.kind||'')));if(g.caption){let c=E('figcaption','','shotcap');g.caption.split('\n').forEach((line,k)=>{if(line.trim())c.append(E('span',line,k===0?'shotcap-main':'shotcap-sub'))});fig.append(c)}if(g.credit)fig.append(E('small','출처 · '+g.credit,'shotcredit'));return fig}
-$('lbClose').onclick=closeLightbox;$('lbPrev').onclick=()=>stepLightbox(-1);$('lbNext').onclick=()=>stepLightbox(1);
-$('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closeLightbox()});
-document.addEventListener('keydown',e=>{if($('lightbox').hidden)return;if(e.key==='Escape')closeLightbox();if(e.key==='ArrowLeft')stepLightbox(-1);if(e.key==='ArrowRight')stepLightbox(1)});
-function paras(text,extra=''){let d=E('div','','pblock '+(extra||''));(text||'').split(/\n{2,}/).forEach(t=>{t=t.replace(/\s+$/,'');if(t.trim())d.append(E('p',t,'bodytext'))});return d}
-function shotgrid(list,all,extra=''){let g=E('div','','shotgrid '+(extra||''));list.forEach(x=>{let i=all.indexOf(x);g.append(figure(x,i<0?0:i,all))});return g}
-function detail(x){let m=MENU.find(m=>m[0]===x.section);main.append(route('← 목록으로','#'+x.section+'/'+x.category),E('h1',x.title),E('small',(m?.[1]||'')+' · '+(x.date||'')));let a=E('article','','article');let shots=(x.gallery&&x.gallery.length?x.gallery:(x.images||[]).map(u=>({src:u}))).filter(g=>g&&g.src&&safe(g.src,'image'));let sections=Array.isArray(x.sections)?x.sections.filter(s=>s&&((s.photos&&s.photos.length)||s.heading||s.body)):[];if(sections.length){if(x.lead)a.append(paras(x.lead,'lead'));let used=[];sections.forEach(s=>{let sec=E('section','','pptsection');if(s.heading)sec.append(E('h2',s.heading,'psec-head'));let ph=(s.photos||[]).map(it=>typeof it==='string'?shots.find(g=>g.src===it):shots.find(g=>g.src===(it&&it.src))).filter(Boolean);ph.forEach(p=>{if(used.indexOf(p)<0)used.push(p)});if(ph.length)sec.append(shotgrid(ph,shots));if(s.body)sec.append(paras(s.body,'psec-body'));a.append(sec)});if(x.closing)a.append(paras(x.closing,'closing'));let rest=shots.filter(g=>used.indexOf(g)<0);if(rest.length){a.append(E('h2','더 많은 사진','psec-more'));a.append(shotgrid(rest,shots,'more'))}}else{a.append(paras(x.body||''));shots.forEach((g,i)=>a.append(figure(g,i,shots)))}(x.attachments||[]).forEach(f=>{if(!safe(f.url,'pdf'))return;let l=E('a',f.name||'첨부자료','button secondary');l.href=f.url;l.download=f.name||'자료.pdf';if(!f.url.startsWith('data:')){l.target='_blank';l.rel='noopener'}a.append(l,document.createTextNode(' '))});if(x.youtube){let match=x.youtube.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/);if(match||/^[\w-]{11}$/.test(x.youtube)){let f=E('iframe');f.src='https://www.youtube-nocookie.com/embed/'+(match?match[1]:x.youtube);f.title=x.title;f.allowFullscreen=true;a.append(f)}}if(safe(x.video)){let v=E('video');v.src=x.video;v.controls=true;v.preload='metadata';a.append(v)}if(safe(x.link))a.append(A('관련 사이트 열기',x.link));main.append(a)}function render(){disposeHero();closeLightbox();main.replaceChildren();let [k,j]=(location.hash.slice(1)||'home').split('/');if(k==='post'){let x=posts.find(p=>p.id===decodeURIComponent(j||''));if(x)detail(x);else main.append(E('p','게시물을 찾을 수 없습니다.'))}else{let m=MENU.find(m=>m[0]===k);if(m){let i=Math.min(m[2].length-1,Math.max(0,Number(j)||0));board(m,i);let shell=E('div','','subshell'),side=E('aside','','subside'),body=E('div','','subbody');side.append(E('h2',m[1]));m[2].forEach((v,k)=>side.append(route(v,'#'+m[0]+'/'+k,k===i?'selected':'')));while(main.firstChild)body.append(main.firstChild);shell.append(side,body);main.append(shell)}else home()}window.scrollTo(0,0)}window.addEventListener('hashchange',render);render();
-</script></body></html>
+const s = DATA.settings || {}, posts = DATA.posts || [], main = $('main');
+const PHONE = s.phone || '02-2215-0084';
+const PHONE_TEL = 'tel:' + PHONE.replace(/[^0-9]/g, '');
+const HOME_EDU = ['edu-01', 'edu-02', 'edu-07', 'edu-09', 'edu-16'];
+
+$('brand').append(s.logo ? img(s.logo, '로고') : E('span', '🌿'), E('span', s.name || '예일유치원'));
+$('phone').href = rolePath('admission', 3);
+$('phone').textContent = '입학 상담 신청';
+$('foot').textContent = '입학 및 교육 상담 ' + PHONE;
+
+function route(t, h, c = '') { let a = E('a', t, c); a.href = h; return a; }
+function sorted(p) { return [...p].sort((a, b) => (b.date || '').localeCompare(a.date || '')); }
+function cleanTitle(t) { return String(t || '').replace(/^\d+\s*[.)]\s*/, ''); }
+function clip(t, n) {
+  t = String(t || '').trim();
+  if (t.length <= n) return t;
+  let cut = t.slice(0, n);
+  let m = cut.match(/^.*[.!?。]/);
+  return (m && m[0].length > n * 0.5 ? m[0] : cut.replace(/\s+\S*$/, '')) + '…';
+}
+function firstSentence(t) {
+  t = String(t || '').replace(/\s+/g, ' ').trim();
+  if (!t) return '';
+  let m = t.match(/^.*?[.!?。](\s|$)/);
+  return m ? m[0].trim() : t;
+}
+function kindOf(x) {
+  let gal = x.gallery || [], imgs = x.images || [];
+  for (let src of imgs) { let g = gal.find(g => g.src === src); if (g) return g.kind || 'real'; }
+  return (gal[0] && gal[0].kind) || 'real';
+}
+function kindLabel(kind) {
+  if (kind === 'ai') return '활동 예시 그림';
+  if (kind === 'program') return '프로그램 소개 이미지';
+  if (kind === 'card') return '안내 자료';
+  return '';
+}
+function eduNum(x) { if (x.id === 'edu-class') return -1; let m = String(x.id || '').match(/^edu-(\d+)$/); return m ? Number(m[1]) : 500; }
+
+/* ── 메뉴 ── */
+MENU.forEach(m => {
+  let group = E('div', '', 'navgroup'), a = route(m[1], '#' + m[0] + '/0');
+  a.setAttribute('aria-haspopup', 'true');
+  let sub = E('div', '', 'submenu');
+  m[2].forEach((v, i) => sub.append(route(v, '#' + m[0] + '/' + i)));
+  a.addEventListener('click', e => {
+    if (matchMedia('(hover: none)').matches && !group.classList.contains('open')) {
+      e.preventDefault();
+      document.querySelectorAll('.navgroup.open').forEach(g => g.classList.remove('open'));
+      group.classList.add('open');
+    }
+  });
+  sub.addEventListener('click', () => group.classList.remove('open'));
+  group.append(a, sub); $('nav').append(group);
+});
+document.addEventListener('click', e => { if (!e.target.closest('.navgroup')) document.querySelectorAll('.navgroup.open').forEach(g => g.classList.remove('open')); });
+
+/* ── 공통 카드(게시판/사진첩/블로그) ── */
+function cards(p, items, mode = 'gallery') {
+  let g = E('div', '', 'collection ' + mode);
+  if (!items.length) { p.append(E('p', '등록된 게시물이 없습니다.', 'empty')); return; }
+  sorted(items).forEach(x => {
+    let c = route('', '#post/' + encodeURIComponent(x.id), 'entry');
+    let media = E('div', '', 'entry-media');
+    if (x.images?.[0] && safe(x.images[0], 'image')) media.append(img(x.images[0], cleanTitle(x.title)));
+    else media.append(E('span', 'YEIL · 예일유치원', 'placeholder'));
+    let kl = kindLabel(kindOf(x));
+    if (kl) media.append(E('span', kl, 'entry-badge ' + kindOf(x)));
+    if (x.images?.length > 1) media.append(E('span', '사진 ' + x.images.length + '장', 'photo-count'));
+    let info = E('div', '', 'entry-info');
+    info.append(E('small', x.date || ''), E('h3', cleanTitle(x.title)));
+    let text = x.short || firstSentence(x.body || '');
+    if (text) info.append(E('p', clip(text, mode === 'blog' ? 150 : 90)));
+    info.append(E('span', x.attachments?.length ? '첨부 ' + x.attachments.length + '개 · 자세히 보기' : '자세히 보기 →', 'entry-more'));
+    c.append(media, info); g.append(c);
+  });
+  p.append(g);
+}
+function socials(p) {
+  let r = E('div', '', 'row');
+  if (s.blog) r.append(A('네이버 블로그', s.blog));
+  if (s.instagram) r.append(A('인스타그램', s.instagram));
+  p.append(r);
+}
+
+/* ── 대문 슬라이드 ── */
+let disposeHero = () => {};
+function heroSlider() {
+  const photos = (Array.isArray(s.heroPhotos) && s.heroPhotos.length ? s.heroPhotos : [s.hero]).filter(u => typeof u === 'string' && safe(u, 'image'));
+  if (!photos.length) return E('div', '예일유치원 대표 사진 · 관리자에서 등록', 'heroempty');
+  const box = E('div', '', 'hero-slider'), frame = E('div', '', 'hero-frame');
+  box.setAttribute('aria-label', '예일유치원 대표 사진 슬라이드'); box.append(frame);
+  const images = photos.map((u, i) => {
+    const el = img(u, '유치원 대표 사진 ' + (i + 1));
+    el.loading = 'eager'; el.className = 'hero-slide'; frame.append(el); return el;
+  });
+  let current = 0, timer = null, paused = false; const buttons = [];
+  function show(i) {
+    current = (i + photos.length) % photos.length;
+    images.forEach((el, j) => { el.classList.toggle('active', j === current); el.setAttribute('aria-hidden', String(j !== current)); });
+    buttons.forEach((el, j) => { el.classList.toggle('active', j === current); el.setAttribute('aria-pressed', String(j === current)); });
+  }
+  function schedule() { clearInterval(timer); if (!paused && photos.length > 1) timer = setInterval(() => show(current + 1), 5000); }
+  function button(t, label, fn) { const el = E('button', t); el.type = 'button'; el.setAttribute('aria-label', label); el.onclick = fn; return el; }
+  if (photos.length > 1) {
+    const controls = E('div', '', 'hero-controls'), dots = E('div', '', 'hero-dots');
+    photos.forEach((_, i) => { const el = button('', '사진 ' + (i + 1) + ' 보기', () => { show(i); schedule(); }); buttons.push(el); dots.append(el); });
+    const toggle = button('Ⅱ', '자동 전환 일시정지', () => { paused = !paused; toggle.textContent = paused ? '▶' : 'Ⅱ'; toggle.setAttribute('aria-label', paused ? '자동 전환 재생' : '자동 전환 일시정지'); schedule(); });
+    controls.append(button('‹', '이전 사진', () => { show(current - 1); schedule(); }), dots, button('›', '다음 사진', () => { show(current + 1); schedule(); }), toggle);
+    box.append(controls);
+  }
+  show(0); schedule(); disposeHero = () => { clearInterval(timer); }; return box;
+}
+
+/* ── 사진 카드 (교육과정·대표교육·놀이이야기) ── */
+function photoCard(x, opt = {}) {
+  const title = cleanTitle(x.title);
+  const a = route('', '#post/' + encodeURIComponent(x.id), 'photocard' + (opt.feature ? ' feature' : ''));
+  const media = E('div', '', 'pc-media');
+  const src = (x.images || [])[0];
+  if (src && safe(src, 'image')) media.append(img(src, title));
+  else media.append(E('span', 'YEIL · 예일유치원', 'placeholder'));
+  const kind = kindOf(x), kl = kindLabel(kind);
+  if (kl) media.append(E('span', kl, 'pc-badge ' + kind));
+  const body = E('div', '', 'pc-body');
+  if (opt.date && x.date) body.append(E('span', x.date.replace(/-/g, '.'), 'pc-date'));
+  body.append(E('h3', title));
+  let sentence = x.short || firstSentence(x.body || '');
+  if (sentence) body.append(E('p', opt.full ? sentence : clip(sentence, 110)));
+  if (opt.moreText) body.append(E('span', opt.moreText, 'pc-more'));
+  a.append(media, body);
+  return a;
+}
+
+/* ── 홈 ① 대표 사진과 핵심 문구 ── */
+function homeHero() {
+  let h = E('section', '', 'hero officialhero'), a = E('div', '', 'hero-caption');
+  a.append(E('small', 'PLAY · NATURE · GROWTH'),
+    E('h1', s.headline || '놀이로 배우고 자연 속에서 자라는 아이들'),
+    E('p', s.intro || '아이들의 행복한 성장을 함께하는 예일유치원'));
+  let cta = E('div', '', 'hero-cta');
+  cta.append(route('입학 상담 신청', rolePath('admission', 3), 'button'));
+  let tel = E('a', '전화 상담 ' + PHONE, 'button hero-tel'); tel.href = PHONE_TEL;
+  cta.append(tel); a.append(cta);
+  h.append(heroSlider(), a);
+  return h;
+}
+
+/* ── 홈 ② 운영시간 3칸 ── */
+function homeHours() {
+  let sec = E('section', '', 'homesection'); sec.id = 'home-hours';
+  let head = E('div', '', 'sectionhead'); head.append(E('h2', '운영시간')); sec.append(head);
+  sec.append(E('p', '아이의 하루가 이렇게 이어집니다. 아침돌봄부터 방과후까지 한눈에 확인하세요.', 'sectionlead'));
+  const rows = [
+    ['morning', '☀️', '아침돌봄', '07:30부터', '대상: 방과후과정 이용 유아', '이른 등원 후 편안히 놀이하며 하루를 시작합니다'],
+    ['class', '🌿', '교육과정', '09:00~14:00', '놀이와 배움이 함께하는 시간', '자유선택활동 · 숲활동 · 점심 · 특색활동'],
+    ['after', '🌙', '방과후', '14:00~19:00', '특성화활동과 방과후 프로그램, 하원', '차량 하원과 개별 귀가는 16:00~19:00']
+  ];
+  let grid = E('div', '', 'hours-grid');
+  rows.forEach(([cls, icon, label, time, desc, sub]) => {
+    let c = E('div', '', 'hourcard ' + cls);
+    let top = E('div', '', 'h-label'); top.append(E('span', icon, 'h-icon'), E('span', label));
+    c.append(top, E('strong', time, 'h-time'), E('p', desc, 'h-desc'), E('p', sub, 'h-sub'));
+    grid.append(c);
+  });
+  sec.append(grid);
+  return sec;
+}
+
+/* ── 홈 ③ 예일 대표교육 ── */
+function homeEdu() {
+  let sec = E('section', '', 'homesection'); sec.id = 'home-edu';
+  let head = E('div', '', 'sectionhead'); head.append(E('h2', '예일 대표교육'), route('특색교육 전체 보기 →', rolePath('education', 1)));
+  sec.append(head);
+  sec.append(E('p', '숲과 자연, 도예토 흙놀이를 중심으로 아이가 스스로 생각하고 표현하는 예일의 특색교육입니다.', 'sectionlead'));
+  let list = HOME_EDU.map(id => posts.find(p => p.id === id)).filter(Boolean);
+  if (list.length < 5) list = sorted(posts.filter(p => p.section === 'education' && Number(p.category) === 1)).slice(0, 5);
+  let grid = E('div', '', 'photogrid featured');
+  list.forEach((x, i) => grid.append(photoCard(x, { feature: i === 0, full: true, moreText: '자세히 보기 →' })));
+  sec.append(grid);
+  return sec;
+}
+
+/* ── 홈 ④ 시설 ── */
+function homeFacility() {
+  let sec = E('section', '', 'homesection'); sec.id = 'home-facility';
+  let head = E('div', '', 'sectionhead'); head.append(E('h2', '예일 시설'), route('시설 소개 보기 →', '#about/3'));
+  sec.append(head);
+  let fac = posts.find(p => p.id === 'about-facility');
+  if (!fac) return sec;
+  sec.append(E('p', fac.short || '강당과 키즈카페 — 아이들이 함께 움직이고 표현하는 공간입니다.', 'sectionlead'));
+  let paras = (fac.body || '').split(/\n{2,}/).map(t => t.trim()).filter(Boolean);
+  let texts = paras.filter(t => t.startsWith('강당') || t.startsWith('키즈카페'));
+  let grid = E('div', '', 'photogrid facility');
+  (fac.gallery || []).forEach((g, i) => {
+    let a = route('', '#post/about-facility', 'photocard facilitycard');
+    let media = E('div', '', 'pc-media'); media.append(img(g.src, g.caption || ''));
+    let body = E('div', '', 'pc-body');
+    let cap = (g.caption || '').split(' — ');
+    body.append(E('h3', cap[0] || '예일 시설'));
+    if (cap[1]) body.append(E('span', cap[1], 'pc-subtitle'));
+    if (texts[i]) body.append(E('p', texts[i]));
+    a.append(media, body); grid.append(a);
+  });
+  sec.append(grid);
+  return sec;
+}
+
+/* ── 홈 ⑤ 실제 놀이 이야기 ── */
+function homePlay() {
+  let sec = E('section', '', 'homesection'); sec.id = 'home-play';
+  let head = E('div', '', 'sectionhead'); head.append(E('h2', '실제 놀이 이야기'), route('놀이 이야기 더 보기 →', rolePath('gallery', 0)));
+  sec.append(head);
+  sec.append(E('p', '아이들이 유치원에서 실제로 만들어 가는 놀이와 활동 모습입니다.', 'sectionlead'));
+  let list = sorted(posts.filter(x => x.section === 'gallery' && x.id !== 'gallery-clay' && (x.images || []).length)).slice(0, 6);
+  let grid = E('div', '', 'photogrid');
+  list.forEach(x => grid.append(photoCard(x, { date: true, moreText: '이야기 보기 →' })));
+  sec.append(grid);
+  return sec;
+}
+
+/* ── 홈 ⑥ 입학 상담 ── */
+function homeAdmission() {
+  let sec = E('section', '', 'admissioncta'); sec.id = 'home-admission';
+  let left = E('div', '', 'cta-text');
+  left.append(E('h2', '입학 상담'),
+    E('p', '2027학년도 입학, 교육비, 통학버스가 궁금하시면 편하게 문의해 주세요. 남겨 주신 연락처로 확인 후 연락드리겠습니다.'));
+  let act = E('div', '', 'cta-actions');
+  let apply = route('입학 상담 신청', rolePath('admission', 3), 'button'); apply.id = 'homeAdmissionApply';
+  let tel = E('a', '전화 상담 ' + PHONE, 'button phonebtn'); tel.id = 'homeAdmissionTel'; tel.href = PHONE_TEL;
+  act.append(apply, tel); sec.append(left, act);
+  return sec;
+}
+
+/* ── 홈 ⑦ 공지와 행사 일정 ── */
+function homeNotices() {
+  let panels = E('div', '', 'homepanels'); panels.id = 'home-notices';
+  let notice = E('section', '', 'homepanel'), event = E('section', '', 'homepanel');
+  function heading(el, t, url) { let row = E('div', '', 'sectionhead'); row.append(E('h2', t), route('더보기 +', url)); el.append(row); }
+  heading(notice, '공지사항', rolePath('notice', 0));
+  cards(notice, sorted(posts.filter(x => x.section === 'notice')).slice(0, 5), 'list');
+  heading(event, '행사 일정', rolePath('events', 1));
+  cards(event, sorted(posts.filter(x => x.section === 'events' && Number(x.category) === roleIndex('events', 1))).slice(0, 5), 'list');
+  panels.append(notice, event); return panels;
+}
+
+/* ── 홈 (아래) 홍보 및 SNS ── */
+function homeSns() {
+  let sec = E('section', '', 'homesection'); sec.id = 'home-sns';
+  let head = E('div', '', 'sectionhead'); head.append(E('h2', '홍보 및 SNS'), route('더보기 +', rolePath('media', 0)));
+  sec.append(head);
+  sec.append(E('p', '예일의 소식과 아이들의 놀이 이야기를 네이버 블로그와 인스타그램에서도 만나 보세요.', 'sectionlead'));
+  socials(sec);
+  return sec;
+}
+
+function home() {
+  main.append(homeHero(), homeHours(), homeEdu(), homeFacility(), homePlay(), homeAdmission(), homeNotices(), homeSns());
+}
+
+/* ── 입학 상담 신청서 ── */
+function consultation() {
+  let panel = E('section', '', 'article consultation');
+  panel.innerHTML = `<h2 style="margin-top:0">입학 상담 신청</h2>
+<p>예일유치원 입학에 대해 궁금한 점을 남겨 주세요. 확인 후 연락드리겠습니다.</p>
+<div style="background:#f7f4ef;padding:16px;border-radius:10px;margin:16px 0"><strong>운영시간 안내</strong>
+<p style="margin:8px 0 0">아침돌봄 07:30~09:00 (방과후과정 이용 유아) · 교육과정 09:00~14:00 · 방과후과정 14:00~19:00</p>
+<p style="margin:6px 0 0">통학차량은 등원 8시차·9시차로 운행하며 노선별 도착 시간이 다릅니다. 자세한 하루일과는 <a href="#post/notice-daily">하루일과 안내</a>에서 확인해 주세요.</p></div>
+<form method="POST" action="https://formsubmit.co/yeil-2026@naver.com">
+<input type="hidden" name="_subject" value="[예일유치원] 입학 상담 신청">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="${new URL('thanks.html', location.href).href.split('#')[0]}">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<label for="child">아이 이름 (필수)</label><input id="child" name="아이 이름" required maxlength="40" placeholder="아이 이름">
+<label for="contact">보호자 연락처 (필수)</label><input id="contact" name="보호자 연락처" type="tel" autocomplete="tel" required maxlength="25" placeholder="010-0000-0000">
+<label for="question">문의 내용 (필수)</label><textarea id="question" name="문의 내용" required maxlength="1500" placeholder="입학 희망 시기, 상담하고 싶은 내용을 적어 주세요."></textarea>
+<div style="background:#f1f5ed;padding:16px;border-radius:10px;margin:16px 0"><strong>개인정보 수집 및 이용 안내</strong>
+<p>수집 항목: 아이 이름, 보호자 연락처, 문의 내용. 이용 목적: 입학 상담 및 회신. 유치원 보유 기간: 상담 종료 후 30일 이내 삭제를 원칙으로 합니다. 외부 메일 전달 서비스 FormSubmit을 거쳐 전송되며 서비스는 제출 내용을 30일간 보관한다고 안내합니다. <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">외부 서비스 개인정보 안내</a>. 동의를 거부할 수 있으며, 거부 시 전화 상담을 이용해 주세요. 주민등록번호, 건강정보 등 민감한 정보는 입력하지 마세요.</p>
+<label style="display:flex;align-items:flex-start;gap:8px"><input style="width:auto;margin-top:6px" type="checkbox" name="개인정보 동의 및 법정대리인 확인" value="동의 및 확인" required> 본인은 아이의 법정대리인으로서 위 개인정보 수집·이용 및 외부 서비스 전달 안내를 확인하고 동의합니다.</label></div>
+<p class="form-status" role="status" aria-live="polite" style="margin:14px 0 0;font-weight:600"></p>
+<button type="submit">입학 상담 신청 전송</button> <a class="button secondary" href="${PHONE_TEL}">전화 상담 ${PHONE}</a></form>`;
+  let form = panel.querySelector('form'), status = panel.querySelector('.form-status'), submitBtn = form.querySelector('button[type="submit"]');
+  function setStatus(text, color) { status.textContent = text; status.style.color = color; }
+  form.addEventListener('submit', async function (ev) {
+    ev.preventDefault(); submitBtn.disabled = true; setStatus('전송 중입니다…', '#4a5b3f');
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/yeil-2026@naver.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) });
+      let data = null; try { data = await res.json(); } catch (_) { data = null; }
+      const ok = res.ok && data && (data.success === true || data.success === 'true');
+      const msg = (data && data.message) || '';
+      if (ok) { form.reset(); setStatus('입학 상담 신청이 정상 전송되었습니다. 확인 후 연락드리겠습니다.', '#2f6b2f'); }
+      else if (/activ|confirm|verif/i.test(msg)) { setStatus('전송 요청이 접수되었습니다. 수신 메일함에서 인증(Activate) 확인 후 정상적으로 접수됩니다.', '#8a6d1f'); }
+      else { setStatus('전송에 실패했습니다. 잠시 후 다시 시도하시거나 전화 상담 02-2215-0084를 이용해 주세요.', '#b3261e'); }
+    } catch (err) { setStatus('전송에 실패했습니다. 잠시 후 다시 시도하시거나 전화 상담 02-2215-0084를 이용해 주세요.', '#b3261e'); }
+    finally { submitBtn.disabled = false; }
+  });
+  main.append(panel);
+}
+
+/* ── 목록(게시판) ── */
+function eduIntro(i) {
+  if (i === 0) return '2027학년도 새 반 이름을 소개합니다.';
+  if (i === 1) return '예일유치원이 2027학년도에 준비한 특색교육입니다. 사진과 한 문장으로 먼저 만나 보세요.';
+  if (i === 2) return '오후에 진행하는 특성화활동입니다. 사진과 한 문장으로 먼저 만나 보세요.';
+  return '방과후에 진행하는 프로그램입니다. 사진과 한 문장으로 먼저 만나 보세요.';
+}
+function board(m, i) {
+  main.append(E('small', '홈 > ' + m[1], 'crumb'), E('h1', m[1], 'page-title'));
+  let tabs = E('div', '', 'tabs'); m[2].forEach((v, j) => tabs.append(route(v, '#' + m[0] + '/' + j, j === i ? 'active' : '')));
+  main.append(tabs, E('h2', m[2][i], 'cat-title'));
+  let items = posts.filter(x => x.section === m[0] && Number(x.category) === i);
+  if (m[0] === 'education') {
+    main.append(E('p', eduIntro(i), 'sectionlead'));
+    items.sort((a, b) => eduNum(a) - eduNum(b));
+    if (!items.length) main.append(E('p', '등록된 게시물이 없습니다.', 'empty'));
+    else { let g = E('div', '', 'photogrid edu'); items.forEach(x => g.append(photoCard(x, { full: true, moreText: '자세히 보기 →' }))); main.append(g); }
+    return;
+  }
+  if (m[0] === 'media') socials(main);
+  if (m[0] === 'events') {
+    let r = E('div', '', 'row'), y = E('select'), mo = E('select');
+    let years = [...new Set([String(new Date().getFullYear()), String(new Date().getFullYear() + 1), ...items.map(x => x.date?.slice(0, 4)).filter(Boolean)])].sort().reverse();
+    for (let z of ['전체 연도', ...years]) { let o = E('option', z); o.value = z === '전체 연도' ? '' : z; y.append(o); }
+    for (let j = 0; j <= 12; j++) { let o = E('option', j ? j + '월' : '전체 월'); o.value = j ? String(j).padStart(2, '0') : ''; mo.append(o); }
+    r.append(y, mo); main.append(r);
+    let list = E('div'); main.append(list);
+    function render() { list.replaceChildren(); cards(list, items.filter(x => (!y.value || x.date?.startsWith(y.value)) && (!mo.value || x.date?.slice(5, 7) === mo.value)), layoutFor(m[0], i)); }
+    y.onchange = mo.onchange = render; render();
+  } else if (!(m[0] === 'admission' && i === roleIndex('admission', 3))) {
+    cards(main, items, layoutFor(m[0], i));
+  }
+  if (m[0] === 'admission' && (i === roleIndex('admission', 0) || i === roleIndex('admission', 3))) consultation();
+}
+
+/* ── 사진 확대 보기 ── */
+let lbList = [], lbIndex = 0;
+function openLightbox(list, index) {
+  lbList = list; lbIndex = index; let g = list[index];
+  $('lbImg').src = g.src; $('lbImg').alt = g.caption || '';
+  $('lbCap').textContent = [g.caption, g.label || kindLabel(g.kind), g.credit ? '출처 ' + g.credit : ''].filter(Boolean).join('  ·  ');
+  $('lightbox').hidden = false; document.body.classList.add('lb-open');
+  $('lbPrev').style.visibility = list.length > 1 ? 'visible' : 'hidden';
+  $('lbNext').style.visibility = list.length > 1 ? 'visible' : 'hidden';
+}
+function closeLightbox() { $('lightbox').hidden = true; document.body.classList.remove('lb-open'); }
+function stepLightbox(d) { if (!lbList.length) return; lbIndex = (lbIndex + d + lbList.length) % lbList.length; openLightbox(lbList, lbIndex); }
+$('lbClose').onclick = closeLightbox; $('lbPrev').onclick = () => stepLightbox(-1); $('lbNext').onclick = () => stepLightbox(1);
+$('lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') closeLightbox(); });
+document.addEventListener('keydown', e => { if ($('lightbox').hidden) return; if (e.key === 'Escape') closeLightbox(); if (e.key === 'ArrowLeft') stepLightbox(-1); if (e.key === 'ArrowRight') stepLightbox(1); });
+
+/* ── 상세 페이지 ── */
+function figure(g, i, list) {
+  let fig = E('figure', '', 'shot'), im = img(g.src, g.caption || '');
+  im.tabIndex = 0; im.setAttribute('role', 'button'); im.setAttribute('aria-label', '사진 크게 보기');
+  im.onclick = () => openLightbox(list, i);
+  im.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(list, i); } };
+  fig.append(im);
+  let lab = g.label || kindLabel(g.kind);
+  if (lab) fig.append(E('span', lab, 'shotlabel ' + (g.kind || '')));
+  if (g.caption) {
+    let c = E('figcaption', '', 'shotcap');
+    g.caption.split('\n').forEach((line, k) => { if (line.trim()) c.append(E('span', line, k === 0 ? 'shotcap-main' : 'shotcap-sub')); });
+    fig.append(c);
+  }
+  if (g.credit) fig.append(E('small', '출처 · ' + g.credit, 'shotcredit'));
+  return fig;
+}
+function paras(text, extra = '') {
+  let d = E('div', '', 'pblock ' + (extra || ''));
+  (text || '').split(/\n{2,}/).forEach(t => { t = t.replace(/\s+$/, ''); if (t.trim()) d.append(E('p', t, 'bodytext')); });
+  return d;
+}
+function shotgrid(list, all, extra = '') {
+  let g = E('div', '', 'shotgrid ' + (extra || '') + (list.length === 1 ? ' single' : ''));
+  list.forEach(x => { let i = all.indexOf(x); g.append(figure(x, i < 0 ? 0 : i, all)); });
+  return g;
+}
+function accordion(label, text) {
+  const det = document.createElement('details'); det.className = 'morebox';
+  const sum = document.createElement('summary'); sum.append(E('span', label));
+  det.append(sum);
+  const c = E('div', '', 'morecontent');
+  (text || '').split(/\n{2,}/).forEach(t => { t = t.replace(/\s+$/, ''); if (t.trim()) c.append(E('p', t)); });
+  det.append(c);
+  return det;
+}
+function detail(x) {
+  const isEdu = x.section === 'education';
+  const m = MENU.find(m => m[0] === x.section);
+  const catName = m ? (m[2][x.category] || '') : '';
+  main.append(route('← 목록으로', '#' + x.section + '/' + x.category, 'detail-back'));
+  const head = E('div', '', 'detail-head');
+  head.append(E('small', isEdu ? ((m ? m[1] : '') + ' · ' + catName) : ((m ? m[1] : '') + ' · ' + (x.date || '')), 'detail-meta'));
+  head.append(E('h1', cleanTitle(x.title), 'detail-title'));
+  if (x.short) head.append(E('p', x.short, 'detail-short'));
+  main.append(head);
+  const art = E('article', '', 'article brochure');
+  if (x.research) {
+    let rb = E('div', '', 'researchbanner');
+    rb.append(E('span', '예일 대표 특색교육', 'rb-label'), E('strong', x.research));
+    art.append(rb);
+  }
+  let shots = (x.gallery && x.gallery.length ? x.gallery : (x.images || []).map(u => ({ src: u }))).filter(g => g && g.src && safe(g.src, 'image'));
+  let sections = Array.isArray(x.sections) ? x.sections.filter(s => s && ((s.photos && s.photos.length) || s.heading || s.body || s.more)) : [];
+  const moreLabel = isEdu ? '교육 이야기 더 읽기' : '이야기 더 읽기';
+  if (sections.length) {
+    if (x.lead) art.append(paras(x.lead, 'lead'));
+    if (x.leadMore) art.append(accordion(moreLabel, x.leadMore));
+    let used = [];
+    sections.forEach(sec => {
+      let el = E('section', '', 'pptsection');
+      if (sec.heading) el.append(E('h2', sec.heading, 'psec-head'));
+      let ph = (sec.photos || []).map(it => typeof it === 'string' ? shots.find(g => g.src === it) : shots.find(g => g.src === (it && it.src))).filter(Boolean);
+      ph.forEach(p => { if (used.indexOf(p) < 0) used.push(p); });
+      if (ph.length) el.append(shotgrid(ph, shots));
+      if (sec.note) el.append(E('p', sec.note, 'photonote-line'));
+      if (sec.body) el.append(paras(sec.body, 'psec-body'));
+      if (sec.more) el.append(accordion(moreLabel, sec.more));
+      art.append(el);
+    });
+    if (x.closing) { let el = E('section', '', 'pptsection closingsec'); el.append(paras(x.closing, 'closing')); art.append(el); }
+    let rest = shots.filter(g => used.indexOf(g) < 0);
+    if (rest.length) { art.append(E('h2', '더 많은 사진', 'psec-more')); art.append(shotgrid(rest, shots, 'more')); }
+  } else {
+    if (x.lead) art.append(paras(x.lead, 'lead'));
+    if (shots.length) {
+      let photoFirst = x.section === 'gallery' || x.section === 'events';
+      let grid = shotgrid(shots, shots);
+      if (photoFirst) { art.append(grid); if (x.body) art.append(paras(x.body)); }
+      else { if (x.body) art.append(paras(x.body)); art.append(grid); }
+    } else if (x.body) art.append(paras(x.body));
+  }
+  (x.attachments || []).forEach(f => {
+    if (!safe(f.url, 'pdf')) return;
+    let l = E('a', f.name || '첨부자료', 'button secondary'); l.href = f.url; l.download = f.name || '자료.pdf';
+    if (!f.url.startsWith('data:')) { l.target = '_blank'; l.rel = 'noopener'; }
+    art.append(l, document.createTextNode(' '));
+  });
+  if (x.youtube) {
+    let match = x.youtube.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/);
+    if (match || /^[\w-]{11}$/.test(x.youtube)) { let f = E('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + (match ? match[1] : x.youtube); f.title = cleanTitle(x.title); f.allowFullscreen = true; art.append(f); }
+  }
+  if (safe(x.video)) { let v = E('video'); v.src = x.video; v.controls = true; v.preload = 'metadata'; art.append(v); }
+  if (safe(x.link)) art.append(A('관련 사이트 열기', x.link));
+  main.append(art);
+}
+
+/* ── 라우터 ── */
+function render() {
+  disposeHero(); closeLightbox();
+  main.replaceChildren();
+  let [k, j] = (location.hash.slice(1) || 'home').split('/');
+  if (k === 'post') {
+    let x = posts.find(p => p.id === decodeURIComponent(j || ''));
+    if (x) detail(x); else main.append(E('p', '게시물을 찾을 수 없습니다.'));
+  } else {
+    let m = MENU.find(m => m[0] === k);
+    if (m) {
+      let i = Math.min(m[2].length - 1, Math.max(0, Number(j) || 0));
+      board(m, i);
+      let shell = E('div', '', 'subshell'), side = E('aside', '', 'subside'), body = E('div', '', 'subbody');
+      side.append(E('h2', m[1]));
+      m[2].forEach((v, kk) => side.append(route(v, '#' + m[0] + '/' + kk, kk === i ? 'selected' : '')));
+      while (main.firstChild) body.append(main.firstChild);
+      shell.append(side, body); main.append(shell);
+    } else home();
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>

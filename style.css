@@ -101,3 +101,192 @@ body.lb-open{overflow:hidden}
 }
 
 footer small.photonote{display:block;margin-top:6px;font-size:12px;line-height:1.6;color:#c6d4c6}
+
+/* ─────────────────────────────────────────────
+   V11 — 홍보 브로슈어형 개편 (첫 화면 순서 · 운영시간 큰 카드 · 사진 카드 · 아코디언 · 가독성)
+   ───────────────────────────────────────────── */
+html{-webkit-text-size-adjust:100%}
+body.official{background:#f5f7f0;color:#21382c;font-size:17px;line-height:1.75}
+.official p{overflow-wrap:anywhere}
+.official small{color:#46604f}
+.official .button{font-weight:700;border-radius:11px}
+
+/* 대문: 대표 사진 + 핵심 문구 */
+.official .officialhero{width:calc(100% + 44px);margin-left:-22px}
+.official .hero-frame{height:clamp(280px,34vw,460px)}
+.official .hero-caption{padding:22px 20px 26px}
+.official .hero-caption small{font-size:14px;letter-spacing:.14em;color:#4b6b56;font-weight:700}
+.official .hero-caption h1{font-size:clamp(25px,3.6vw,40px);margin:6px 0 8px;letter-spacing:-.02em}
+.official .hero-caption p{font-size:17px;line-height:1.7;margin:0 auto 16px;max-width:760px;color:#2f4939}
+.official .hero-cta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.official .hero-cta .button{padding:12px 20px;font-size:16.5px}
+.official .hero-cta .hero-tel{background:#fff;border:2px solid #a9c1a8;color:#234834}
+
+/* 홈 섹션 공통 */
+.official .homesection{margin:56px 0 0;scroll-margin-top:80px}
+.official .sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px}
+.official .sectionhead h2{margin:0;font-size:clamp(24px,2.8vw,31px);letter-spacing:-.02em;color:#193326}
+.official .sectionhead a{font-size:15px;font-weight:700;color:#2b5a40;text-decoration:none;white-space:nowrap}
+.official .sectionhead a:hover{text-decoration:underline}
+.official .sectionlead{font-size:16.5px;line-height:1.7;color:#3d5848;margin:0 0 18px}
+
+/* 운영시간 큰 카드 3칸 */
+.hours-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hourcard{position:relative;background:#fff;border:1px solid #d6e3d2;border-radius:20px;padding:26px 26px 24px;min-width:0;box-shadow:0 8px 24px #233c2b10;overflow:hidden}
+.hourcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:#88ab86}
+.hourcard.morning::before{background:#dfa63c}
+.hourcard.class::before{background:#4f8a63}
+.hourcard.after::before{background:#54709a}
+.hourcard .h-label{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:800;color:#234c38;line-height:1.4}
+.hourcard .h-icon{font-size:20px}
+.hourcard .h-time{display:block;font-size:clamp(30px,3.3vw,42px);font-weight:850;letter-spacing:-.03em;line-height:1.2;color:#163a29;margin:14px 0 8px;white-space:nowrap}
+.hourcard .h-desc{font-size:17px;font-weight:700;color:#284a37;margin:0;line-height:1.55}
+.hourcard .h-sub{font-size:15px;color:#4a6353;margin:6px 0 0;line-height:1.6}
+
+/* 사진 카드 그리드 (대표교육·시설·놀이이야기·교육과정) */
+.photogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.photogrid.featured .photocard.feature{grid-column:span 2}
+.photogrid.facility{grid-template-columns:repeat(2,minmax(0,1fr))}
+.photocard{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #d6e2d2;border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 6px 18px #233c2b0c;transition:transform .15s ease,box-shadow .15s ease}
+.photocard:hover{transform:translateY(-3px);box-shadow:0 14px 30px #233c2b1c}
+.photocard:focus-visible{outline:3px solid #7da883;outline-offset:3px}
+.pc-media{position:relative;aspect-ratio:16/10;background:#e7eee1;overflow:hidden}
+.pc-media img{display:block;width:100%;height:100%;object-fit:cover}
+.photocard.feature .pc-media{aspect-ratio:16/8}
+.facilitycard .pc-media{aspect-ratio:4/3}
+.pc-badge{position:absolute;left:10px;top:10px;background:#fff8e9;color:#7a4a1c;border:1px solid #efd9b8;border-radius:999px;font-size:12.5px;font-weight:700;padding:4px 10px;line-height:1.4}
+.pc-badge.program{background:#eef3fb;color:#2f4a6b;border-color:#d3e0f2}
+.pc-badge.card{background:#f2f4ef;color:#3f5546;border-color:#d8e2d2}
+.pc-body{display:flex;flex-direction:column;gap:7px;padding:16px 18px 18px;min-width:0}
+.pc-date{font-size:14px;font-weight:700;color:#4a6453}
+.pc-body h3{margin:0;font-size:20px;line-height:1.42;letter-spacing:-.015em;color:#1b3929;font-weight:800;overflow-wrap:anywhere}
+.photocard.feature .pc-body h3{font-size:24px}
+.pc-body p{margin:0;font-size:16px;line-height:1.65;color:#3b5646}
+.pc-subtitle{font-size:15px;font-weight:700;color:#3a6a4f}
+.pc-more{font-size:14px;font-weight:700;color:#2c6044;margin-top:2px}
+
+/* 입학 상담 띠 */
+.admissioncta{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:22px;align-items:center;margin:56px 0 0;padding:clamp(24px,3.6vw,42px);border-radius:24px;background:linear-gradient(135deg,#2c5540,#3f7457);color:#fff;box-shadow:0 14px 34px #1d3a2a2e;scroll-margin-top:80px}
+.admissioncta h2{color:#fff;margin:0 0 8px;font-size:clamp(25px,3vw,34px);letter-spacing:-.02em}
+.admissioncta p{margin:0;color:#e4f0e3;font-size:17px;line-height:1.7}
+.admissioncta .cta-actions{display:flex;flex-direction:column;gap:10px}
+.admissioncta .button{display:block;text-align:center;padding:15px 20px;font-size:17.5px;font-weight:800;border-radius:14px;background:#fff;color:#1f4632;text-decoration:none;white-space:nowrap}
+.admissioncta .button.phonebtn{background:#1c3e2d;color:#fff;border:2px solid #8fbc99}
+.admissioncta .button:hover{filter:brightness(.96)}
+
+/* 공지·행사 패널 */
+.official .homepanels{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;margin-top:56px;scroll-margin-top:80px}
+.official .homepanel{background:#fff;border:1px solid #d6e2d2;border-radius:18px;padding:22px;min-width:0;box-shadow:0 6px 18px #233c2b0c}
+.official .homepanel .sectionhead{margin:0 0 12px}
+.official .homepanel .sectionhead h2{font-size:22px}
+
+/* 게시판 카드 글씨 크기 보정 */
+.official .entry{border-radius:16px;border-color:#d6e2d2}
+.official .entry-info{padding:16px 18px}
+.official .entry h3{font-size:19px;color:#1c3929}
+.official .entry p{font-size:15.5px;line-height:1.65;color:#405c4b}
+.official .entry-info small{font-size:13.5px;color:#4c6655}
+.official .entry-more{font-size:13.5px;font-weight:700;color:#2c6044}
+.official .list .entry h3{font-size:17.5px}
+.official .list .entry-info small{font-size:14px}
+.official .tabs a{font-size:15px}
+.entry-badge{position:absolute;left:8px;top:8px;background:#fff8e9;color:#7a4a1c;border-radius:999px;font-size:11px;font-weight:700;padding:3px 8px;border:1px solid #efd9b8;line-height:1.4}
+.entry-badge.program{background:#eef3fb;color:#2f4a6b;border-color:#d3e0f2}
+
+/* 목록 페이지 */
+.official .crumb{font-size:14.5px;color:#4a6453}
+.official .page-title{font-size:clamp(28px,3.6vw,38px);margin:6px 0 12px;letter-spacing:-.02em;line-height:1.3}
+.official .cat-title{font-size:clamp(23px,2.6vw,29px);margin:8px 0 6px;line-height:1.35}
+
+/* 상세 페이지 (사진 중심 + 교육 이야기 더 읽기) */
+.detail-back{display:inline-block;font-size:15.5px;font-weight:700;color:#2b5a40;text-decoration:none;margin:4px 0 0}
+.detail-back:hover{text-decoration:underline}
+.detail-head{margin:10px 0 18px}
+.detail-meta{font-size:15px;color:#45604f;font-weight:600}
+.official .detail-title{font-size:clamp(28px,4vw,40px);line-height:1.3;letter-spacing:-.025em;margin:8px 0 10px;color:#173325}
+.detail-short{font-size:19px;line-height:1.65;font-weight:650;color:#2c5740;margin:0}
+.official .article.brochure{padding:clamp(18px,3.4vw,34px);border-radius:20px}
+.researchbanner{background:linear-gradient(135deg,#fdf7e9,#f4f8ee);border:1px solid #ead9b7;border-left:6px solid #b8873a;border-radius:14px;padding:18px 20px;margin:0 0 22px}
+.researchbanner .rb-label{display:inline-block;font-size:14px;font-weight:800;color:#7a5321;background:#f7e7c6;padding:3px 11px;border-radius:999px;margin-bottom:8px}
+.researchbanner strong{display:block;font-size:20px;line-height:1.55;letter-spacing:-.01em;color:#3a2b10;overflow-wrap:anywhere}
+.morebox{margin:14px 0 0;border:1px solid #d5e2d1;border-radius:14px;background:#f4f8f0;overflow:hidden}
+.morebox summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;font-size:17px;font-weight:800;color:#23523a}
+.morebox summary::-webkit-details-marker{display:none}
+.morebox summary::after{content:'＋';font-size:20px;font-weight:700;color:#3a6b4f;line-height:1}
+.morebox[open] summary::after{content:'－'}
+.morebox summary:focus-visible{outline:3px solid #93bd98;outline-offset:-3px}
+.morebox .morecontent{padding:4px 18px 16px;background:#fff;border-top:1px solid #dfe9db}
+.morebox .morecontent p{margin:12px 0 0;font-size:16.5px;line-height:1.82;color:#2b4536;white-space:pre-line;overflow-wrap:anywhere}
+.photonote-line{margin:10px 2px 0;font-size:15px;line-height:1.65;color:#48614f}
+.official .article .pptsection{margin:0 0 40px}
+.official .article .psec-head{font-size:23px;line-height:1.4;margin:28px 0 16px;padding:2px 0 12px 14px;border-left:5px solid #345b44;border-bottom:1px solid #e5ece1;color:#1d382a;letter-spacing:-.015em}
+.official .article .psec-body p.bodytext{font-size:17px;line-height:1.85;color:#263f31}
+.official .article .pblock.lead p.bodytext:first-child{font-size:19px;line-height:1.8;color:#244735}
+.official .article .psec-more{font-size:19px}
+.official .article .shotgrid .shotlabel{font-size:12px;padding:4px 10px}
+.official .article .shotgrid .shotcap-main{font-size:15px}
+.official .article .shotgrid .shotcap-sub{font-size:14px}
+
+/* 안내문 맨 아래 여백 — 우측 하단 AI 상담 버튼이 푸터 글자를 가리지 않게 */
+footer{padding:28px 0 92px;margin-top:56px}
+footer .wrap{padding:0 22px}
+footer p{font-size:17px;font-weight:700;margin:8px 0}
+footer small{font-size:13.5px}
+
+@media(max-width:800px){
+  .photogrid,.photogrid.featured{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .photogrid.featured .photocard.feature{grid-column:span 2}
+  .admissioncta{grid-template-columns:1fr;gap:18px}
+  .official .homepanels{grid-template-columns:1fr;gap:14px}
+  .hours-grid{grid-template-columns:1fr;gap:12px}
+}
+@media(max-width:650px){
+  body.official{font-size:17.5px;line-height:1.78}
+  .official .officialhero{width:calc(100% + 28px);margin-left:-14px}
+  .official .hero-frame{height:clamp(210px,52vw,320px)}
+  .official .hero-caption{padding:18px 16px 22px}
+  .official .hero-caption h1{font-size:26px}
+  .official .hero-caption p{font-size:17px}
+  .official .hero-cta .button{padding:11px 16px;font-size:16px}
+  .official .homesection{margin-top:40px}
+  .official .sectionhead h2{font-size:23px}
+  .official .sectionhead a{font-size:14px}
+  .official .sectionlead{font-size:16.5px}
+  .hourcard{padding:20px 20px 20px 24px}
+  .hourcard .h-label{font-size:18px}
+  .hourcard .h-time{font-size:34px;margin:10px 0 6px}
+  .hourcard .h-desc{font-size:16.5px}
+  .hourcard .h-sub{font-size:15px}
+  .photogrid,.photogrid.featured,.photogrid.facility{grid-template-columns:1fr;gap:14px}
+  .photogrid.featured .photocard.feature{grid-column:auto}
+  .pc-body{padding:15px 16px 17px}
+  .pc-body h3{font-size:20px}
+  .photocard.feature .pc-body h3{font-size:22px}
+  .pc-body p{font-size:16px}
+  .admissioncta{padding:22px 18px;border-radius:18px;margin-top:40px}
+  .admissioncta .button{white-space:normal;font-size:17px}
+  .official .homepanels{margin-top:40px}
+  .official .entry p{font-size:15px}
+  .official .entry h3{font-size:17px;line-height:1.45}
+  .official .entry-info small{font-size:13.5px}
+  .official .list .entry h3{font-size:16.5px}
+  .official .detail-title{font-size:28px}
+  .detail-short{font-size:18.5px}
+  .official .article.brochure{padding:16px 15px;border-radius:16px}
+  .researchbanner{padding:15px 15px;border-left-width:5px}
+  .researchbanner strong{font-size:18px;line-height:1.55}
+  .morebox summary{padding:13px 15px;font-size:16.5px}
+  .morebox .morecontent{padding:2px 15px 15px}
+  .official .article p.bodytext,.official .article .pblock p.bodytext,.official .article .psec-body p.bodytext,.official .article .morecontent p,.official .article .pblock.lead p.bodytext:first-child{font-size:17.5px;line-height:1.82}
+  .official .article .psec-head{font-size:21px;margin:26px 0 14px;padding:2px 0 10px 12px}
+  .photonote-line{font-size:15px}
+  .official .article .shotgrid .shotcap-main{font-size:14.5px}
+  .official .article .shotgrid .shotcap-sub{font-size:13.5px}
+  .official .article .shotgrid .shotlabel{font-size:11.5px}
+  footer{padding:24px 0 96px;margin-top:40px}
+  footer .wrap{padding:0 16px}
+}
+
+/* 한 장짜리 사진은 너무 커지지 않게 */
+.official .article .shotgrid.single{grid-template-columns:minmax(0,760px);justify-content:center}
+@media(max-width:650px){.official .article .shotgrid.single{grid-template-columns:minmax(0,1fr)}}
