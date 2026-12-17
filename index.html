@@ -157,10 +157,15 @@ function photoCard(x, opt = {}) {
 }
 
 /* ── 홈 ① 대표 사진과 핵심 문구 ── */
+function headlineEl(text) {
+  let el = E('h1');
+  String(text).split('\n').forEach((line, i) => { if (i) el.append(E('br')); el.append(line); });
+  return el;
+}
 function homeHero() {
   let h = E('section', '', 'hero officialhero'), a = E('div', '', 'hero-caption');
   a.append(E('small', 'PLAY · NATURE · GROWTH'),
-    E('h1', s.headline || '놀이로 배우고 자연 속에서 자라는 아이들'),
+    headlineEl(s.headline || '놀이로 배우고 자연 속에서 자라는 아이들'),
     E('p', s.intro || '아이들의 행복한 성장을 함께하는 예일유치원'));
   let cta = E('div', '', 'hero-cta');
   cta.append(route('입학 상담 신청', rolePath('admission', 3), 'button'));
@@ -178,7 +183,7 @@ function homeHours() {
   const rows = [
     ['morning', '☀️', '아침돌봄', '07:30부터', '대상: 방과후과정 이용 유아', '이른 등원 후 편안히 놀이하며 하루를 시작합니다'],
     ['class', '🌿', '교육과정', '09:00~14:00', '놀이와 배움이 함께하는 시간', '자유선택활동 · 숲활동 · 점심 · 특색활동'],
-    ['after', '🌙', '방과후', '14:00~19:00', '특성화활동과 방과후 프로그램, 하원', '차량 하원과 개별 귀가는 16:00~19:00']
+    ['after', '🌙', '방과후', '14:00~19:00', '특성화활동과 방과후 프로그램, 하원', '하원 차량 4시차·5시차 · 도보(개별) 하원은 16:00 이후 자율 하원']
   ];
   let grid = E('div', '', 'hours-grid');
   rows.forEach(([cls, icon, label, time, desc, sub]) => {
@@ -289,7 +294,8 @@ function consultation() {
 <p>예일유치원 입학에 대해 궁금한 점을 남겨 주세요. 확인 후 남겨주신 연락처로 연락드리겠습니다.</p>
 <div style="background:#f7f4ef;padding:16px;border-radius:10px;margin:16px 0"><strong>운영시간 안내</strong>
 <p style="margin:8px 0 0">아침돌봄 07:30~09:00 (방과후과정 이용 유아) · 교육과정 09:00~14:00 · 방과후과정 14:00~19:00</p>
-<p style="margin:6px 0 0">통학차량은 등원 8시차·9시차로 운행하며 노선별 도착 시간이 다릅니다. 자세한 하루일과는 <a href="#post/notice-daily">하루일과 안내</a>에서 확인해 주세요.</p></div>
+<p style="margin:6px 0 0">통학차량은 등원 8시차·9시차로 운행하며 노선별 도착 시간이 다릅니다. 하원 차량은 4시차와 5시차가 있으며, 도보(개별) 하원은 오후 4시(16:00) 이후 자율 하원입니다.</p>
+<p style="margin:6px 0 0">도보 등원과 행사가 있는 날에는 9시 30분까지 등원할 수 있게 해 주세요. 자세한 하루일과는 <a href="#post/notice-daily">하루일과 안내</a>에서 확인해 주세요.</p></div>
 <form id="admissionForm">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <label for="child">아이 이름 (필수)</label><input id="child" name="아이 이름" required maxlength="40" placeholder="아이 이름">
