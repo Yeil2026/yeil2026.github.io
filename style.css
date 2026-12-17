@@ -340,7 +340,7 @@ footer small{font-size:13.5px}
 .classintro-title{display:block;font-size:clamp(19px,2.2vw,22px);color:#2c4a37;margin-bottom:8px;line-height:1.42}
 .classintro-lead{margin:0 0 14px;font-size:14.5px;line-height:1.7;color:#3d5848}
 .classintro-note{margin:0;font-size:14.5px;line-height:1.65;color:#3d5848}
-.classgroups{display:flex;flex-direction:column;gap:12px;margin:0 0 14px}
+.classgroups{display:flex;flex-direction:column;gap:12px;margin:0}
 .classgroup{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:start}
 .classgroup-age{margin:3px 0 0;background:#345b44;color:#fff;border-radius:999px;padding:2px 11px;font-size:13px;font-weight:700;white-space:nowrap}
 .classcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}

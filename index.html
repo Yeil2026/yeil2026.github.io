@@ -482,7 +482,6 @@ function eduOverview() {
   });
   box.append(grid);
   box.append(E('h2', '교육 이야기', 'essayhead'));
-  box.append(E('p', '두 편의 교육 이야기를 요약 카드로 준비했습니다. 카드의 ‘전체 이야기 보기’를 누르면 전문과 사진을 볼 수 있습니다.', 'sectionlead essaylead'));
   const egrid = E('div', '', 'essaygrid');
   EDU_ESSAY_IDS.forEach(id => { const x = posts.find(p => p.id === id); if (x) egrid.append(essay(x)); });
   box.append(egrid);
@@ -577,16 +576,16 @@ function greeting(m, i) {
 /* 반 이야기 — 2027학년도 반 이름 안내 + 반별 필터 + 날짜순 목록 (카드 한 번에 전체 보기) */
 const CLASS_INTRO = [
   ['5세', [
-    ['🌼', '나리반', '백합을 가리키는 우리말 ‘나리’', '저마다의 빛깔과 속도로 활짝 피어나기를 바랍니다.'],
-    ['🌏', '누리반', '‘세상’을 뜻하는 우리말 ‘누리’', '놀이로 넓은 세상을 만나고, 친구와 함께하는 기쁨을 알아가기를 바랍니다.']
+    ['🌼', '나리반', '백합을 가리키는 우리말 ‘나리’'],
+    ['🌏', '누리반', '‘세상’을 뜻하는 우리말 ‘누리’']
   ]],
   ['6세', [
-    ['💗', '다솜반', '‘사랑’을 뜻하는 말 ‘다솜’', '자신과 친구를 소중히 여기고, 따뜻한 마음을 나누기를 바랍니다.'],
-    ['🍀', '다온반', '‘좋은 일이 다 온다’는 바람을 담은 이름', '새로운 경험을 반갑게 맞이하고, 함께하는 일상에서 기쁨을 찾기를 바랍니다.']
+    ['💗', '다솜반', '‘사랑’을 뜻하는 말 ‘다솜’'],
+    ['🍀', '다온반', '‘좋은 일이 다 온다’는 바람을 담은 이름']
   ]],
   ['7세', [
-    ['☀️', '새빛반', '‘새로운 빛’이라는 뜻을 담아 지은 이름', '스스로 생각하고 도전하며, 자신만의 빛으로 세상을 밝히기를 바랍니다.'],
-    ['⭐', '새별반', '‘새로운 별’처럼 빛나기를 바라는 마음', '저마다의 꿈과 가능성을 키우고, 친구와 함께 반짝이며 자라기를 바랍니다.']
+    ['☀️', '새빛반', '‘새로운 빛’이라는 뜻을 담아 지은 이름'],
+    ['⭐', '새별반', '‘새로운 별’처럼 빛나기를 바라는 마음']
   ]]
 ];
 
@@ -594,13 +593,13 @@ function classStories() {
   main.append(E('h2', '반 이야기', 'cat-title'));
   const intro = E('div', '', 'classintro');
   intro.append(E('strong', '2027학년도, 예쁜 우리말 이름으로 만나요', 'classintro-title'));
-  intro.append(E('p', '꽃처럼 피어나고, 넓은 세상을 만나며, 사랑과 빛을 나누는 아이들로 자라기를 바라는 마음을 담아 지은 반 이름입니다. 여섯 반 이름의 뜻을 한 줄씩 소개합니다.', 'classintro-lead'));
+  intro.append(E('p', '꽃과 세상, 사랑과 빛을 담은 여섯 반 이름을 소개합니다.', 'classintro-lead'));
   const groups = E('div', '', 'classgroups');
   CLASS_INTRO.forEach(([age, classes]) => {
     const grp = E('section', '', 'classgroup');
     grp.append(E('h3', age, 'classgroup-age'));
     const cards = E('div', '', 'classcards');
-    classes.forEach(([mark, name, meaning, desc]) => {
+    classes.forEach(([mark, name, meaning]) => {
       const card = E('div', '', 'classcard');
       const title = E('strong', '', 'classcard-name');
       const emoji = E('span', mark, 'classcard-emoji');
@@ -608,14 +607,13 @@ function classStories() {
       title.append(emoji, E('span', name));
       const mean = E('p', '', 'classcard-meaning');
       mean.append(E('span', '뜻', 'classcard-meaning-label'), E('span', meaning));
-      card.append(title, mean, E('p', desc, 'classcard-desc'));
+      card.append(title, mean);
       cards.append(card);
     });
     grp.append(cards);
     groups.append(grp);
   });
   intro.append(groups);
-  intro.append(E('p', '여섯 이름에 담긴 마음처럼, 아이 한 명 한 명의 다름과 성장을 소중히 지켜보겠습니다.', 'classintro-note'));
   main.append(intro);
 
   let items = posts.filter(x => x.section === 'gallery' && (x.images || []).length && STORY_SKIP_IDS.indexOf(x.id) < 0);
