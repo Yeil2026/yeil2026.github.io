@@ -25,7 +25,7 @@ if (new URLSearchParams(location.search).get('preview') === '1') {
 const s = DATA.settings || {}, posts = DATA.posts || [], main = $('main');
 const PHONE = s.phone || '02-2215-0084';
 const PHONE_TEL = 'tel:' + PHONE.replace(/[^0-9]/g, '');
-const HOME_EDU = ['edu-01', 'edu-02', 'edu-07', 'edu-09', 'edu-16'];
+const HOME_EDU = ['edu-01', 'edu-02', 'edu-04'];
 
 $('brand').append(s.logo ? img(s.logo, '로고') : E('span', '🌿'), E('span', s.name || '예일유치원'));
 $('phone').href = rolePath('admission', 3);
@@ -199,9 +199,9 @@ function homeHours() {
 /* ── 홈 ③ 예일 대표교육 ── */
 function homeEdu() {
   let sec = E('section', '', 'homesection'); sec.id = 'home-edu';
-  let head = E('div', '', 'sectionhead'); head.append(E('h2', '예일 대표교육'), route('특색교육 전체 보기 →', rolePath('education', 1)));
+  let head = E('div', '', 'sectionhead'); head.append(E('h2', '예일의 핵심교육'), route('특색교육 전체 보기 →', rolePath('education', 1)));
   sec.append(head);
-  sec.append(E('p', '숲과 자연, 도예토 흙놀이를 중심으로 아이가 스스로 생각하고 표현하는 예일의 특색교육입니다.', 'sectionlead'));
+  sec.append(E('p', '숲과 텃밭에서 자연을 만나고, 그 자연을 도예토로 표현하고, 그림책으로 이야기를 나누는 예일의 하루입니다.', 'sectionlead'));
   let list = HOME_EDU.map(id => posts.find(p => p.id === id)).filter(Boolean);
   if (list.length < 5) list = sorted(posts.filter(p => p.section === 'education' && Number(p.category) === 1)).slice(0, 5);
   let grid = E('div', '', 'photogrid featured');
@@ -986,9 +986,7 @@ function mealPage(items) {
   }
   guides.forEach(x => { if (x.body) main.append(accordion('급식 운영 안내 — ' + cleanTitle(x.title), x.body)); });
   const older = plans.slice(1);
-  if (!older.length) {
-    main.append(E('p', '2026년 11월 식단 자료는 없습니다.', 'photonote-line'));
-  } else {
+  if (older.length) {
     main.append(E('h3', '지난달 식단 자료', 'meal-sub'));
     older.forEach(p => {
       const det = document.createElement('details'); det.className = 'morebox monthbox';
@@ -1017,9 +1015,9 @@ function monthLabel(k) {
 /* ── 목록(게시판) ── */
 function eduIntro(i) {
   if (i === 0) return '2027학년도 새 반 이름을 소개합니다.';
-  if (i === 1) return '예일유치원이 2027학년도에 준비한 특색교육입니다. 사진과 한 문장으로 먼저 만나 보세요.';
-  if (i === 2) return '오후에 진행하는 특성화활동입니다. 사진과 한 문장으로 먼저 만나 보세요.';
-  return '방과후에 진행하는 프로그램입니다. 사진과 한 문장으로 먼저 만나 보세요.';
+  if (i === 1) return '숲과 텃밭, 도예토 흙놀이처럼 예일유치원이 학급의 놀이와 연결해 운영하는 특색교육입니다.';
+  if (i === 2) return '오후에 진행하는 특성화활동입니다. 무엇을 경험하고, 선생님이 어떻게 돕고, 어떤 배움으로 이어지는지 담았습니다.';
+  return '방과후에 진행하는 프로그램입니다. 무엇을 경험하고, 선생님이 어떻게 돕고, 어떤 배움으로 이어지는지 담았습니다.';
 }
 function board(m, i) {
   main.append(E('small', '홈 > ' + m[1], 'crumb'), E('h1', m[1], 'page-title'));
@@ -1208,6 +1206,8 @@ function articleBody(x, opt = {}) {
     if (match || /^[\w-]{11}$/.test(x.youtube)) { let f = E('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + (match ? match[1] : x.youtube); f.title = cleanTitle(x.title); f.allowFullscreen = true; art.append(f); }
   }
   if (safe(x.video)) { let v = E('video'); v.src = x.video; v.controls = true; v.preload = 'metadata'; art.append(v); }
+  const shownShots = shots.filter(g => g && g.kind === 'ai');
+  if (shownShots.length) art.append(E('p', '‘활동 예시 그림’ 표시가 있는 사진은 실제 수업 모습이 없어 활동을 소개하려고 만든 예시 그림입니다.', 'photonote-line'));
   if (safe(x.link)) art.append(A('관련 사이트 열기', x.link));
   return M;
 }
