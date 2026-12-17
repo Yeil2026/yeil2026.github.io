@@ -203,7 +203,7 @@ function homeEdu() {
   sec.append(head);
   sec.append(E('p', '숲과 텃밭에서 자연을 만나고, 그 자연을 도예토로 표현하고, 그림책으로 이야기를 나누는 예일의 하루입니다.', 'sectionlead'));
   let list = HOME_EDU.map(id => posts.find(p => p.id === id)).filter(Boolean);
-  if (list.length < 5) list = sorted(posts.filter(p => p.section === 'education' && Number(p.category) === 1)).slice(0, 5);
+  if (list.length < 3) list = sorted(posts.filter(p => p.section === 'education' && Number(p.category) === 1)).slice(0, 3);
   let grid = E('div', '', 'photogrid featured');
   list.forEach((x, i) => grid.append(photoCard(x, { feature: i === 0, full: true, moreText: '자세히 보기 →' })));
   sec.append(grid);
