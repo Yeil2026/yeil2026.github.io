@@ -167,6 +167,14 @@ function homeHero() {
   a.append(E('small', 'PLAY · NATURE · GROWTH'),
     headlineEl(s.headline || '놀이로 배우고 자연 속에서 자라는 아이들'),
     E('p', s.intro || '아이들의 행복한 성장을 함께하는 예일유치원'));
+  let feats = E('div', '', 'hero-features');
+  feats.setAttribute('aria-label', '예일의 특색교육');
+  feats.append(E('span', '예일의 특색교육', 'hero-features-label'));
+  [['🌲', '숲'], ['🏺', '도예토'], ['📖', '그림책']].forEach(([icon, word]) => {
+    let chip = E('span', '', 'hero-feature'), ic = E('span', icon, 'hero-feature-icon');
+    ic.setAttribute('aria-hidden', 'true'); chip.append(ic, E('span', word)); feats.append(chip);
+  });
+  a.append(feats);
   let cta = E('div', '', 'hero-cta');
   cta.append(route('입학 상담 신청', rolePath('admission', 3), 'button'));
   let tel = E('a', '전화 상담 ' + PHONE, 'button hero-tel'); tel.href = PHONE_TEL;
@@ -201,7 +209,7 @@ function homeEdu() {
   let sec = E('section', '', 'homesection'); sec.id = 'home-edu';
   let head = E('div', '', 'sectionhead'); head.append(E('h2', '예일의 핵심교육'), route('특색교육 전체 보기 →', rolePath('education', 1)));
   sec.append(head);
-  sec.append(E('p', '숲과 텃밭에서 자연을 만나고, 그 자연을 도예토로 표현하고, 그림책으로 이야기를 나누는 예일의 하루입니다.', 'sectionlead'));
+  sec.append(E('p', '예일의 특색교육은 숲, 도예토, 그림책입니다. 숲과 텃밭에서 자연을 만나고, 도예토로 표현하고, 그림책으로 이야기를 나눕니다.', 'sectionlead'));
   let list = HOME_EDU.map(id => posts.find(p => p.id === id)).filter(Boolean);
   if (list.length < 3) list = sorted(posts.filter(p => p.section === 'education' && Number(p.category) === 1)).slice(0, 3);
   let grid = E('div', '', 'photogrid featured');
@@ -287,9 +295,28 @@ function home() {
   main.append(homeHero(), homeHours(), homeEdu(), homeFacility(), homePlay(), homeAdmission(), homeNotices(), homeSns());
 }
 
+/* ── 모집요강 첫머리의 현재 상담 안내 ── */
+function consultTop() {
+  const box = E('section', '', 'consulttop');
+  box.setAttribute('aria-label', '현재 상담 안내');
+  const txt = E('div', '', 'consulttop-text');
+  txt.append(E('span', '현재 상담 안내', 'consulttop-label'),
+    E('h3', '입학 상담은 전화와 온라인으로 받고 있습니다', 'consulttop-title'),
+    E('p', '2027학년도 입학과 교육비, 통학버스가 궁금하시면 전화 상담 또는 온라인 입학 상담 신청을 이용해 주세요. 현재 접수 상황과 추가 모집 여부, 2028학년도 일정도 안내해 드립니다.'));
+  const acts = E('div', '', 'consulttop-actions');
+  const online = E('button', '온라인 입학 상담 신청');
+  online.type = 'button';
+  online.onclick = () => { const t = $('admission-form'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  const tel = E('a', '전화 상담 ' + PHONE, 'button secondary'); tel.href = PHONE_TEL;
+  acts.append(online, tel);
+  box.append(txt, acts);
+  return box;
+}
+
 /* ── 입학 상담 신청서 ── */
 function consultation() {
   let panel = E('section', '', 'article consultation');
+  panel.id = 'admission-form';
   panel.innerHTML = `<h2 style="margin-top:0">입학 상담 신청</h2>
 <p>예일유치원 입학에 대해 궁금한 점을 남겨 주세요. 확인 후 남겨주신 연락처로 연락드리겠습니다.</p>
 <div style="background:#f7f4ef;padding:16px;border-radius:10px;margin:16px 0"><strong>운영시간 안내</strong>
@@ -455,33 +482,35 @@ function eduOverview() {
   });
   box.append(grid);
   box.append(E('h2', '교육 이야기', 'essayhead'));
-  EDU_ESSAY_IDS.forEach(id => { const x = posts.find(p => p.id === id); if (x) box.append(essay(x)); });
+  box.append(E('p', '두 편의 교육 이야기를 요약 카드로 준비했습니다. 카드의 ‘전체 이야기 보기’를 누르면 전문과 사진을 볼 수 있습니다.', 'sectionlead essaylead'));
+  const egrid = E('div', '', 'essaygrid');
+  EDU_ESSAY_IDS.forEach(id => { const x = posts.find(p => p.id === id); if (x) egrid.append(essay(x)); });
+  box.append(egrid);
   main.append(box);
 }
 
+/* 교육 이야기 두 편 — 요약 카드 (전문은 게시물 상세에서) */
 function essay(x) {
-  const a = E('article', '', 'eduessay');
-  a.append(E('h2', cleanTitle(x.title), 'essay-title'));
-  if (x.date) a.append(E('span', x.date.replace(/-/g, '.'), 'essay-date'));
-  if (x.short) a.append(paras(x.short, 'lead'));
-  const shots = (x.gallery || []).filter(g => g && g.src && safe(g.src, 'image'));
-  const blocks = Array.isArray(x.sections) && x.sections.length ? x.sections : [];
-  if (blocks.length) {
-    blocks.forEach(sec => {
-      if (sec.heading) a.append(E('h3', sec.heading, 'psec-head'));
-      const ph = (sec.photos || []).map(it => shots.find(g => g.src === (typeof it === 'string' ? it : it && it.src))).filter(Boolean);
-      if (ph.length) a.append(shotgrid(ph, shots));
-      if (sec.note) a.append(E('p', sec.note, 'photonote-line'));
-      if (sec.body) a.append(paras(sec.body, 'psec-body'));
-      if (sec.more) a.append(paras(sec.more));
-    });
-    const used = blocks.reduce((acc, s) => acc.concat((s.photos || []).map(it => typeof it === 'string' ? it : it && it.src)), []);
-    const rest = shots.filter(g => used.indexOf(g.src) < 0);
-    if (rest.length) a.append(shotgrid(rest, shots));
-  } else {
-    if (shots.length) a.append(shotgrid(shots, shots));
-    if (x.body) a.append(paras(x.body));
+  const a = E('article', '', 'eduessay essaycard');
+  const media = E('div', '', 'essaycard-media');
+  const src = (x.images || [])[0];
+  if (src && safe(src, 'image')) media.append(img(src, cleanTitle(x.title)));
+  else media.append(E('span', 'YEIL · 예일유치원', 'placeholder'));
+  const body = E('div', '', 'essaycard-body');
+  const meta = E('div', '', 'essaycard-meta');
+  meta.append(E('span', '교육 이야기', 'essaycard-tag'), E('span', (x.date || '').replace(/-/g, '.'), 'essay-date'));
+  body.append(meta, E('h3', cleanTitle(x.title), 'essay-title'));
+  if (x.short) body.append(E('p', x.short, 'essaycard-lead'));
+  const pts = Array.isArray(x.summaryPoints) ? x.summaryPoints.filter(Boolean) : [];
+  if (pts.length) {
+    const ul = E('ul', '', 'essaycard-points');
+    pts.forEach(t => ul.append(E('li', t)));
+    body.append(ul);
   }
+  const foot = E('div', '', 'essaycard-foot');
+  foot.append(route('전체 이야기 보기 →', '#post/' + encodeURIComponent(x.id), 'essaycard-more'));
+  body.append(foot);
+  a.append(media, body);
   return a;
 }
 
@@ -548,16 +577,16 @@ function greeting(m, i) {
 /* 반 이야기 — 2027학년도 반 이름 안내 + 반별 필터 + 날짜순 목록 (카드 한 번에 전체 보기) */
 const CLASS_INTRO = [
   ['5세', [
-    ['🌼', '나리반', '백합을 가리키는 우리말 ‘나리’에서 가져왔습니다. 아이마다 지닌 고운 빛깔을 소중히 여기며, 저마다의 속도로 활짝 피어나기를 바랍니다.'],
-    ['🌏', '누리반', '‘세상’을 뜻하는 우리말 ‘누리’에서 가져왔습니다. 즐거운 놀이로 새로운 세상을 만나고, 친구와 함께하는 기쁨을 알아가기를 바랍니다.']
+    ['🌼', '나리반', '백합을 가리키는 우리말 ‘나리’', '저마다의 빛깔과 속도로 활짝 피어나기를 바랍니다.'],
+    ['🌏', '누리반', '‘세상’을 뜻하는 우리말 ‘누리’', '놀이로 넓은 세상을 만나고, 친구와 함께하는 기쁨을 알아가기를 바랍니다.']
   ]],
   ['6세', [
-    ['💗', '다솜반', '‘애틋하게 사랑함’을 뜻하는 ‘다솜’에서 가져왔습니다. 자신과 친구를 소중히 여기고, 따뜻한 마음을 나누는 아이들로 자라기를 바랍니다.'],
-    ['🍀', '다온반', '‘좋은 일이 다 온다’는 바람을 담은 이름입니다. 새로운 경험을 반갑게 맞이하고, 함께하는 일상에서 기쁨을 발견하기를 바랍니다.']
+    ['💗', '다솜반', '‘사랑’을 뜻하는 말 ‘다솜’', '자신과 친구를 소중히 여기고, 따뜻한 마음을 나누기를 바랍니다.'],
+    ['🍀', '다온반', '‘좋은 일이 다 온다’는 바람을 담은 이름', '새로운 경험을 반갑게 맞이하고, 함께하는 일상에서 기쁨을 찾기를 바랍니다.']
   ]],
   ['7세', [
-    ['☀️', '새빛반', '‘새로운 빛’이라는 뜻을 담아 지은 이름입니다. 스스로 생각하고 도전하며, 자신만의 빛으로 세상을 밝혀 가기를 바랍니다.'],
-    ['⭐', '새별반', '‘새로운 별처럼 빛나기를’ 바라는 마음을 담은 이름입니다. 저마다의 꿈과 가능성을 키우고, 친구와 함께 반짝이며 자라기를 바랍니다.']
+    ['☀️', '새빛반', '‘새로운 빛’이라는 뜻을 담아 지은 이름', '스스로 생각하고 도전하며, 자신만의 빛으로 세상을 밝히기를 바랍니다.'],
+    ['⭐', '새별반', '‘새로운 별’처럼 빛나기를 바라는 마음', '저마다의 꿈과 가능성을 키우고, 친구와 함께 반짝이며 자라기를 바랍니다.']
   ]]
 ];
 
@@ -565,19 +594,21 @@ function classStories() {
   main.append(E('h2', '반 이야기', 'cat-title'));
   const intro = E('div', '', 'classintro');
   intro.append(E('strong', '2027학년도, 예쁜 우리말 이름으로 만나요', 'classintro-title'));
-  intro.append(E('p', '우리말의 아름다움과 아이들을 향한 바람을 담은 반 이름입니다. 예일유치원의 새 반 이름에는 꽃처럼 피어나고, 넓은 세상을 만나며, 사랑과 빛을 나누는 아이들로 자라기를 바라는 마음을 담았습니다.', 'classintro-lead'));
+  intro.append(E('p', '꽃처럼 피어나고, 넓은 세상을 만나며, 사랑과 빛을 나누는 아이들로 자라기를 바라는 마음을 담아 지은 반 이름입니다. 여섯 반 이름의 뜻을 한 줄씩 소개합니다.', 'classintro-lead'));
   const groups = E('div', '', 'classgroups');
   CLASS_INTRO.forEach(([age, classes]) => {
     const grp = E('section', '', 'classgroup');
     grp.append(E('h3', age, 'classgroup-age'));
     const cards = E('div', '', 'classcards');
-    classes.forEach(([mark, name, desc]) => {
+    classes.forEach(([mark, name, meaning, desc]) => {
       const card = E('div', '', 'classcard');
       const title = E('strong', '', 'classcard-name');
       const emoji = E('span', mark, 'classcard-emoji');
       emoji.setAttribute('aria-hidden', 'true');
       title.append(emoji, E('span', name));
-      card.append(title, E('p', desc, 'classcard-desc'));
+      const mean = E('p', '', 'classcard-meaning');
+      mean.append(E('span', '뜻', 'classcard-meaning-label'), E('span', meaning));
+      card.append(title, mean, E('p', desc, 'classcard-desc'));
       cards.append(card);
     });
     grp.append(cards);
@@ -781,10 +812,12 @@ function directPage(m, i, items) {
   if (first.date) art.append(E('span', postDateLabel(first), 'direct-date'));
   /* 통학버스 안내: 제목 → 큰 운행 안내도(원본 비율) → 짧은 핵심 안내 → 세부 설명 */
   const busPage = first.id === 'admission-bus' || (m[0] === 'admission' && categoryRole(m[0], i) === 2);
-  const shots = busPage ? postShots(first) : [];
-  if (shots.length) art.append(shotgrid(shots, shots, 'busmap'));
+  /* 시설 소개: 제목 → 사진 먼저 → 간결한 안내 */
+  const facilityPage = m[0] === 'about' && categoryRole(m[0], i) === 3;
+  const shots = (busPage || facilityPage) ? postShots(first) : [];
+  if (shots.length) art.append(shotgrid(shots, shots, busPage ? 'busmap' : 'facilityphotos'));
   if (first.short) art.append(paras(first.short, 'lead'));
-  articleBody(first, busPage ? { skipShots: true } : {}).forEach(n => art.append(n));
+  articleBody(first, (busPage || facilityPage) ? { skipShots: true } : {}).forEach(n => art.append(n));
   main.append(art);
   if (rest.length) {
     main.append(E('h3', '이어서 보실 안내', 'relatedhead'));
@@ -1044,6 +1077,8 @@ function board(m, i) {
   if (m[0] === 'events' && role === EVENT_PLAN_ROLE) { annualPlanPage(items); return; }
   if (m[0] === 'notice' && role === MEAL_ROLE) { mealPage(items); return; }
   if (isDirectCategory(m[0], i, items)) {
+    /* 모집요강은 현재 상담 안내를 위쪽에 먼저 보여 줍니다. */
+    if (m[0] === 'admission' && role === 0) main.append(consultTop());
     directPage(m, i, items);
     if (m[0] === 'admission' && role === 0) consultation();
     return;
