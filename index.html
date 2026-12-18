@@ -230,7 +230,7 @@ function homeFacility() {
   let texts = paras.filter(t => t.startsWith('강당') || t.startsWith('키즈카페'));
   let grid = E('div', '', 'photogrid facility');
   (fac.gallery || []).forEach((g, i) => {
-    let a = route('', '#post/about-facility', 'photocard facilitycard');
+    let a = route('', rolePath('about', 3), 'photocard facilitycard');
     let media = E('div', '', 'pc-media'); media.append(img(g.src, g.caption || ''));
     let body = E('div', '', 'pc-body');
     let cap = (g.caption || '').split(' — ');
