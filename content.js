@@ -3123,7 +3123,7 @@ window.YEIL = {
    "images": [
     "assets/reels/guide-2027.jpg"
    ],
-   "instagram": "https://www.instagram.com/yeyil_22150084/reel/DhH7UrYsQE0/",
+   "instagram": "https://www.instagram.com/yeyil_22150084/reel/DhJE3dIBvRO/",
    "vertical": true,
    "attachments": [],
    "youtube": "",
@@ -3148,7 +3148,7 @@ window.YEIL = {
    "images": [
     "assets/reels/green1-market.jpg"
    ],
-   "instagram": "https://www.instagram.com/yeyil_22150084/reel/DhIB4PEsCiF/",
+   "instagram": "https://www.instagram.com/yeyil_22150084/reel/DhJDl9TMAVA/",
    "vertical": true,
    "attachments": [],
    "youtube": "",
@@ -3156,24 +3156,49 @@ window.YEIL = {
    "link": ""
   },
   {
-   "id": "media-blue2-childrensday",
+   "id": "media-pink1-airbounce",
    "section": "media",
    "category": 0,
    "date": "2026-12-19",
-   "title": "어린이날 [할아버지 장갑] 노래극 (블루2반)",
-   "short": "2026년 어린이날, 선생님들이 준비한 ‘할아버지 장갑’ 노래극을 블루2반 친구들이 함께 보았어요.",
-   "body": "2026년 4월 30일, 어린이날을 맞아 예일유치원 선생님들이 예일 어린이들을 위해 ‘할아버지 장갑’ 노래극을 준비했어요. 블루2반 친구들도 선생님들의 공연을 함께 관람했습니다.",
+   "title": "핑크1반 에어바운스와 신나는 체육 시간!",
+   "short": "핑크1반 친구들이 빨강·파랑 에어바운스 사이를 뛰어다니며 신나게 몸을 움직였어요.",
+   "body": "핑크1반 친구들이 체육 시간에 에어바운스와 함께 신나게 몸을 움직였어요.\n\n빨강과 파랑 에어바운스 사이를 신나게 뛰어가고, 빨간 에어바운스 터널을 지나고, 둥근 에어바운스를 친구들과 함께 밀어 보았답니다.",
    "gallery": [
     {
-     "src": "assets/reels/blue2-childrensday.jpg",
-     "caption": "어린이날 [할아버지 장갑] 노래극 (블루2반)",
+     "src": "assets/reels/pink1-airbounce.jpg",
+     "caption": "핑크1반 에어바운스와 신나는 체육 시간!",
      "kind": "real"
     }
    ],
    "images": [
-    "assets/reels/blue2-childrensday.jpg"
+    "assets/reels/pink1-airbounce.jpg"
    ],
-   "instagram": "https://www.instagram.com/yeyil_22150084/reel/DhH1zDmualY/",
+   "instagram": "https://www.instagram.com/yeyil_22150084/reel/DhJD2GDsXJM/",
+   "vertical": true,
+   "attachments": [],
+   "youtube": "",
+   "video": "",
+   "link": ""
+  },
+  {
+   "id": "media-blue1-hanja8",
+   "section": "media",
+   "category": 0,
+   "date": "2026-12-19",
+   "title": "블루1반 장원급제를 기원하며! 8급 한자 자격시험",
+   "short": "그동안 꾸준히 준비해 온 블루1반 친구들이 8급 한자 자격시험에 응시했어요.",
+   "body": "그동안 꾸준히 한자의 음과 뜻을 익히고 모의시험을 풀어 보며 준비해 온 블루1반 어린이들이 드디어 8급 한자 자격시험에 응시했어요.\n\n자신의 사진이 담긴 수험표를 받아 보고, 조금은 긴장되는 분위기 속에서도 그동안 배운 한자를 떠올리며 한 문제씩 차근차근 풀어 나가는 어린이들의 모습이 무척 의젓했답니다. 시험 결과를 떠나 스스로 목표를 가지고 새로운 도전을 해낸 블루1반 어린이들에게 큰 박수를 보냅니다!",
+   "gallery": [
+    {
+     "src": "assets/reels/blue1-hanja8.jpg",
+     "caption": "블루1반 장원급제를 기원하며! 8급 한자 자격시험",
+     "kind": "real"
+    }
+   ],
+   "images": [
+    "assets/reels/blue1-hanja8.jpg"
+   ],
+   "instagram": "https://www.instagram.com/yeyil_22150084/reel/DhJDHu0P8Te/",
    "vertical": true,
    "attachments": [],
    "youtube": "",
@@ -3199,6 +3224,31 @@ window.YEIL = {
     "assets/reels/blue1-waterpark.jpg"
    ],
    "instagram": "https://www.instagram.com/yeyil_22150084/reel/DhH1eFXPFF6/",
+   "vertical": true,
+   "attachments": [],
+   "youtube": "",
+   "video": "",
+   "link": ""
+  },
+  {
+   "id": "media-blue2-childrensday",
+   "section": "media",
+   "category": 0,
+   "date": "2026-12-19",
+   "title": "어린이날 [할아버지 장갑] 노래극 (블루2반)",
+   "short": "2026년 어린이날, 선생님들이 준비한 ‘할아버지 장갑’ 노래극을 블루2반 친구들이 함께 보았어요.",
+   "body": "2026년 4월 30일, 어린이날을 맞아 예일유치원 선생님들이 예일 어린이들을 위해 ‘할아버지 장갑’ 노래극을 준비했어요. 블루2반 친구들도 선생님들의 공연을 함께 관람했습니다.",
+   "gallery": [
+    {
+     "src": "assets/reels/blue2-childrensday.jpg",
+     "caption": "어린이날 [할아버지 장갑] 노래극 (블루2반)",
+     "kind": "real"
+    }
+   ],
+   "images": [
+    "assets/reels/blue2-childrensday.jpg"
+   ],
+   "instagram": "https://www.instagram.com/yeyil_22150084/reel/DhH1zDmualY/",
    "vertical": true,
    "attachments": [],
    "youtube": "",
