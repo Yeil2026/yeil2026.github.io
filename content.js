@@ -2810,6 +2810,165 @@ window.YEIL = {
    "short": "2027학년도 입학설명회에서 가족이 함께 도예토 흙놀이를 해 보았습니다."
   },
   {
+   "id": "2026-12-19-green1-market-gift",
+   "section": "gallery",
+   "category": "0",
+   "date": "2026-12-19",
+   "title": "🎄꼬물꼬물 만든 선물, 따뜻한 나눔이 돼요! — 그린1반 나눔마켓 물건 만들기",
+   "short": "그린1반 친구들이 크리스마스 나눔마켓에서 판매할 모루 키링과 쿠키 봉투를 정성껏 만들었어요.",
+   "body": "그린1반 친구들이 크리스마스 나눔마켓에서 판매할 키링과 쿠키 봉투를 만들었어요! 🎄\n\n다양한 색깔의 모루를 동그랗게 감아 크리스마스 키링을 만들고, 쿠키 봉투에는 직접 그림을 그려 꾸며 보았어요. 알록달록한 키링과 저마다 다른 그림이 담긴 쿠키 봉투가 완성되었답니다. 😆\n\n키링에는 만든 친구의 이름을 적은 작은 이름표를 달았어요. 아이들에게는 가게에서 물건에 달린 ‘택’처럼, 누가 만든 키링인지 알려 주는 역할이라고 이야기해 주었답니다. 😊\n\n쿠키 봉투에는 이름표가 없으니, 아이들이 직접 그린 그림을 보시고 마음에 드는 봉투를 골라 주세요.\n키링도 꼭 우리 아이가 만든 것을 구매하실 필요는 없어요. 우리 아이의 키링이 이미 판매되었다면, 누군가 그 작품을 마음에 들어 골랐다는 소식을 아이와 함께 기쁘게 나눠 주세요.💕\n\n그린1반 친구들의 작품뿐만 아니라 다른 반 친구들이 정성껏 준비한 물건에도 따뜻한 관심을 가져 주시고, 예일유치원 모든 어린이의 마음이 모여 더욱 풍성한 나눔으로 이어질 수 있도록 함께해 주세요.🥰❤",
+   "gallery": [
+    {
+     "src": "assets/weekly/2026-12-19-green1-market-gift/photo-01.jpg",
+     "caption": "쿠키 봉투에 그림을 그리는 그린1반 친구",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-12-19-green1-market-gift/photo-02.jpg",
+     "caption": "모루를 동그랗게 감아 키링을 만들어요",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-12-19-green1-market-gift/photo-03.jpg",
+     "caption": "알록달록 모루를 감아 보는 친구",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-12-19-green1-market-gift/photo-04.jpg",
+     "caption": "쿠키 봉투에 눈사람을 그렸어요",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-12-19-green1-market-gift/photo-05.jpg",
+     "caption": "완성한 쿠키 봉투를 들고 환하게 웃는 친구",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-12-19-green1-market-gift/photo-06.jpg",
+     "caption": "직접 그린 쿠키 봉투를 자랑하는 친구",
+     "kind": "real"
+    }
+   ],
+   "images": [
+    "assets/weekly/2026-12-19-green1-market-gift/photo-01.jpg",
+    "assets/weekly/2026-12-19-green1-market-gift/photo-02.jpg",
+    "assets/weekly/2026-12-19-green1-market-gift/photo-03.jpg",
+    "assets/weekly/2026-12-19-green1-market-gift/photo-04.jpg",
+    "assets/weekly/2026-12-19-green1-market-gift/photo-05.jpg",
+    "assets/weekly/2026-12-19-green1-market-gift/photo-06.jpg"
+   ],
+   "attachments": [],
+   "youtube": "",
+   "video": "",
+   "link": ""
+  },
+  {
+   "id": "2026-12-19-pink1-airbounce",
+   "section": "gallery",
+   "category": "0",
+   "date": "2026-12-19",
+   "title": "♥ 반짝이는 배움의 시간들 ♥ — 핑크1반 에어바운스 체육 활동",
+   "short": "핑크1반 친구들이 빨강·파랑 에어바운스 사이를 오가며 신나게 몸을 움직였어요.",
+   "body": "핑크1반 친구들의 반짝이는 배움의 시간을 사진에 담았어요. ♥\n\n체육, 영어, 기어엠블럭, 미술 등 다양한 특성화활동을 하며 아주 즐거운 한 주를 보낸 핑크1반 친구들의 배움의 순간들입니다.\n\n이번 사진에는 체육 시간에 에어바운스와 함께한 모습을 담았어요. 빨강과 파랑 에어바운스 사이를 신나게 뛰어가고, 빨간 에어바운스 터널을 지나고, 둥근 에어바운스를 친구들과 함께 밀어 보며 몸을 활짝 움직였답니다.\n\n핑크1반 친구들의 특성화활동 모습을 즐겁게 감상해 주세요.♥",
+   "gallery": [
+    {
+     "src": "assets/weekly/2026-12-19-pink1-airbounce/photo-01.jpg",
+     "caption": "빨강·파랑 에어바운스 사이를 신나게 달려요",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-12-19-pink1-airbounce/photo-02.jpg",
+     "caption": "빨간 에어바운스를 친구들과 함께 밀어요",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-12-19-pink1-airbounce/photo-03.jpg",
+     "caption": "하나, 둘, 셋! 힘을 모아 에어바운스를 밀어요",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-12-19-pink1-airbounce/photo-04.jpg",
+     "caption": "빨간 터널을 쏙 빠져나와요",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-12-19-pink1-airbounce/photo-05.jpg",
+     "caption": "터널을 빠져나오며 활짝 웃었어요",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-12-19-pink1-airbounce/photo-06.jpg",
+     "caption": "에어바운스 터널에서 폴짝",
+     "kind": "real"
+    }
+   ],
+   "images": [
+    "assets/weekly/2026-12-19-pink1-airbounce/photo-01.jpg",
+    "assets/weekly/2026-12-19-pink1-airbounce/photo-02.jpg",
+    "assets/weekly/2026-12-19-pink1-airbounce/photo-03.jpg",
+    "assets/weekly/2026-12-19-pink1-airbounce/photo-04.jpg",
+    "assets/weekly/2026-12-19-pink1-airbounce/photo-05.jpg",
+    "assets/weekly/2026-12-19-pink1-airbounce/photo-06.jpg"
+   ],
+   "attachments": [],
+   "youtube": "",
+   "video": "",
+   "link": ""
+  },
+  {
+   "id": "2026-12-19-blue1-hanja8",
+   "section": "gallery",
+   "category": "0",
+   "date": "2026-12-19",
+   "title": "장원급제를 기원하며! — 블루1반 8급 한자 자격시험",
+   "short": "그동안 꾸준히 준비해 온 블루1반 친구들이 8급 한자 자격시험에 응시했어요.",
+   "body": "그동안 꾸준히 한자의 음과 뜻을 익히고 모의시험을 풀어 보며 준비해 온 블루1반 어린이들이 드디어 8급 한자 자격시험에 응시하였습니다!\n\n자신의 사진이 담긴 수험표를 받아 보고, 시험에 필요한 준비물과 유의사항도 확인해 보았어요.\n조금은 긴장되는 분위기 속에서도 그동안 배운 한자를 떠올리며 한 문제씩 차근차근 풀어 나가는 어린이들의 모습이 무척 의젓했답니다.\n\n시험 결과를 떠나 스스로 목표를 가지고 꾸준히 노력하며 새로운 도전을 해낸 블루1반 어린이들에게 큰 박수를 보냅니다! 👏",
+   "gallery": [
+    {
+     "src": "assets/weekly/2026-12-19-blue1-hanja8/photo-01.jpg",
+     "caption": "8급 한자 자격시험에 응시한 블루1반 친구들",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-12-19-blue1-hanja8/photo-02.jpg",
+     "caption": "한 문제씩 차근차근 풀어요",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-12-19-blue1-hanja8/photo-03.jpg",
+     "caption": "문제를 읽고 답을 써 내려가요",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-12-19-blue1-hanja8/photo-04.jpg",
+     "caption": "긴장한 마음으로 집중해서",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-12-19-blue1-hanja8/photo-05.jpg",
+     "caption": "그동안 배운 한자를 떠올리며",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-12-19-blue1-hanja8/photo-06.jpg",
+     "caption": "차분하게 시험지를 살펴봐요",
+     "kind": "real"
+    }
+   ],
+   "images": [
+    "assets/weekly/2026-12-19-blue1-hanja8/photo-01.jpg",
+    "assets/weekly/2026-12-19-blue1-hanja8/photo-02.jpg",
+    "assets/weekly/2026-12-19-blue1-hanja8/photo-03.jpg",
+    "assets/weekly/2026-12-19-blue1-hanja8/photo-04.jpg",
+    "assets/weekly/2026-12-19-blue1-hanja8/photo-05.jpg",
+    "assets/weekly/2026-12-19-blue1-hanja8/photo-06.jpg"
+   ],
+   "attachments": [],
+   "youtube": "",
+   "video": "",
+   "link": ""
+  },
+  {
    "id": "2026-07-03-blue1-waterpark",
    "section": "gallery",
    "category": "0",
