@@ -2747,6 +2747,59 @@ window.YEIL = {
    "short": "2027학년도 입학설명회에서 가족이 함께 도예토 흙놀이를 해 보았습니다."
   },
   {
+   "id": "2026-07-03-blue1-waterpark",
+   "section": "gallery",
+   "category": "0",
+   "date": "2026-07-03",
+   "title": "💙예일 워터파크 개장💙 — 2026년 7월, 블루1반의 물놀이",
+   "short": "2026년 7월, 블루1반 친구들이 예일 워터파크에서 시원한 물놀이를 즐겼어요.",
+   "body": "2026년 7월, 예일유치원 여름 워터파크가 문을 열었어요. 💙\n첫 주차 화요일과 목요일에는 블루1반 친구들의 물놀이가 있었습니다. 다행히 비가 오지 않아 시원한 물놀이를 마음껏 즐길 수 있었답니다.\n\n파란 체크무늬 물놀이장에 도넛 튜브와 옐로 튜브를 띄우고, 물총을 들고 신나게 놀았어요.\n물이 담긴 빨간 통에 물총과 물놀이 도구를 담그며 물놀이를 이어 갔고, 물총놀이도 재미있게, 비눗방울놀이도 신나게 즐긴 블루1반 어린이들이었습니다.\n\n다치지 않고 안전하게 규칙을 잘 지켜 놀이한 블루1반 어린이들의 여름 물놀이 모습을 사진에 담았습니다.",
+   "gallery": [
+    {
+     "src": "assets/weekly/2026-07-03-blue1-waterpark/photo-01.jpg",
+     "caption": "예일 워터파크 개장, 블루1반 친구들",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-07-03-blue1-waterpark/photo-02.jpg",
+     "caption": "체크무늬 물놀이장에서 즐거운 물놀이",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-07-03-blue1-waterpark/photo-03.jpg",
+     "caption": "물총을 쏘며 신나는 물총놀이",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-07-03-blue1-waterpark/photo-04.jpg",
+     "caption": "도넛 튜브 위에서 활짝 웃는 친구들",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-07-03-blue1-waterpark/photo-05.jpg",
+     "caption": "비눗방울을 부는 블루1반 친구",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-07-03-blue1-waterpark/photo-06.jpg",
+     "caption": "물놀이 도구를 만져 보는 친구들",
+     "kind": "real"
+    }
+   ],
+   "images": [
+    "assets/weekly/2026-07-03-blue1-waterpark/photo-01.jpg",
+    "assets/weekly/2026-07-03-blue1-waterpark/photo-02.jpg",
+    "assets/weekly/2026-07-03-blue1-waterpark/photo-03.jpg",
+    "assets/weekly/2026-07-03-blue1-waterpark/photo-04.jpg",
+    "assets/weekly/2026-07-03-blue1-waterpark/photo-05.jpg",
+    "assets/weekly/2026-07-03-blue1-waterpark/photo-06.jpg"
+   ],
+   "attachments": [],
+   "youtube": "",
+   "video": "",
+   "link": ""
+  },
+  {
    "id": "media-2026-art-festival",
    "section": "media",
    "category": 0,
