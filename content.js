@@ -2800,6 +2800,53 @@ window.YEIL = {
    "link": ""
   },
   {
+   "id": "2026-04-30-blue2-childrensday-glove",
+   "section": "gallery",
+   "category": "0",
+   "date": "2026-04-30",
+   "title": "🧸오늘은 우리가 주인공! 어린이날 — 2026년 4월, 블루2반의 [할아버지 장갑] 노래극",
+   "short": "2026년 4월 어린이날, 블루2반 친구들이 선생님들이 준비한 ‘할아버지 장갑’ 노래극을 함께 관람했어요.",
+   "body": "2026년 4월 30일, 어린이날을 맞아 예일유치원 선생님들이 예일 어린이들을 위해 ‘할아버지 장갑’ 노래극을 준비했어요. 🧸\n블루2반 친구들도 선생님들의 공연을 함께 관람했습니다.\n\n공연이 시작되자 친구들은 “우리 선생님 어디 있지~?” 하며 반가운 마음으로 찾아보기도 하고, 익숙한 선생님의 모습에 더욱 즐거워했답니다.\n이야기가 진행될수록 친구들은 내용에 푹 빠져 집중해서 바라보았고, 재미있는 장면에서는 웃음이 터지기도 했어요.\n\n노래와 함께 이어지는 극을 보며 자연스럽게 즐거움을 느끼고, 공연의 분위기를 함께 즐긴 시간이었습니다. 친구들에게는 특별한 어린이날 선물이 된 시간이었고, 선생님들과 함께 웃고 즐기며 더욱 행복한 하루를 보냈답니다. 🎁🩷",
+   "gallery": [
+    {
+     "src": "assets/weekly/2026-04-30-blue2-childrensday/photo-01.jpg",
+     "caption": "동물 모자를 쓰고 노래극을 선보이는 선생님들",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-04-30-blue2-childrensday/photo-02.jpg",
+     "caption": "‘할아버지 장갑’ 노래극을 함께 관람하는 블루2반",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-04-30-blue2-childrensday/photo-03.jpg",
+     "caption": "무대 위에서 펼쳐지는 노래극 한 장면",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-04-30-blue2-childrensday/photo-04.jpg",
+     "caption": "노래극을 마치고 함께 인사하는 선생님들",
+     "kind": "real"
+    },
+    {
+     "src": "assets/weekly/2026-04-30-blue2-childrensday/photo-05.jpg",
+     "caption": "노래극 ‘할아버지 장갑’ 공연을 앞두고 나란히 선 선생님들",
+     "kind": "real"
+    }
+   ],
+   "images": [
+    "assets/weekly/2026-04-30-blue2-childrensday/photo-01.jpg",
+    "assets/weekly/2026-04-30-blue2-childrensday/photo-02.jpg",
+    "assets/weekly/2026-04-30-blue2-childrensday/photo-03.jpg",
+    "assets/weekly/2026-04-30-blue2-childrensday/photo-04.jpg",
+    "assets/weekly/2026-04-30-blue2-childrensday/photo-05.jpg"
+   ],
+   "attachments": [],
+   "youtube": "",
+   "video": "",
+   "link": ""
+  },
+  {
    "id": "media-2026-art-festival",
    "section": "media",
    "category": 0,
