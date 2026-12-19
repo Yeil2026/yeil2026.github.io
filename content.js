@@ -4,7 +4,7 @@ window.YEIL = {
   "headline": "사랑을 주는 우리♡\n사랑으로 자라는 너희♡",
   "intro": "바르게 생각하고, 즐겁게 배우며, 행복하게 자라는 어린이. 숲과 도예토, 그림책으로 하루를 채우는 예일유치원이 2027학년도에 준비한 새 반 이름과 교육 프로그램을 소개합니다.",
   "phone": "02-2215-0084",
-  "blog": "https://blog.naver.com/edenu25",
+  "blog": "https://blog.naver.com/yeil-2026",
   "instagram": "https://www.instagram.com/yeyil_22150084?bqrl=MWJkazd4dWM5am5ieA%3D%3D",
   "logo": "",
   "hero": "",
@@ -1780,7 +1780,7 @@ window.YEIL = {
    "attachments": [],
    "youtube": "",
    "video": "",
-   "link": "https://blog.naver.com/edenu25"
+   "link": "https://blog.naver.com/yeil-2026"
   },
   {
    "id": "media-insta",
