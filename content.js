@@ -1803,7 +1803,7 @@ window.YEIL = {
    "attachments": [],
    "youtube": "",
    "video": "",
-   "link": ""
+   "link": "https://blog.naver.com/edenu25/224517783818"
   },
   {
    "id": "2026-12-08-2027-tuition-guide",
