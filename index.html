@@ -714,7 +714,7 @@ function videoCard(x) {
   const isPhoto = /\/p\//.test(String(x.instagram || ''));
   const card = E('article', '', 'videocard');
   card.setAttribute('data-ai-avoid-narrow', '');
-  const media = route('', '#post/' + encodeURIComponent(x.id), 'vc-media');
+  const media = route('', '#post/' + encodeURIComponent(x.id), 'vc-media' + (x.vertical ? ' vertical' : ''));
   const src = (x.images || [])[0];
   if (src && safe(src, 'image')) media.append(img(src, cleanTitle(x.title)));
   if (!isPhoto) media.append(E('span', '▶', 'vc-play'));
@@ -1184,7 +1184,7 @@ function articleBody(x, opt = {}) {
   const isEdu = x.section === 'education';
   const M = [], art = { append: (...ns) => { ns.forEach(n => { if (n) M.push(n); }); } };
   if (x.instagram) {
-    const ig = String(x.instagram).match(/instagram\.com\/(reel|p|tv)\/([A-Za-z0-9_-]+)/);
+    const ig = String(x.instagram).match(/instagram\.com\/(?:[A-Za-z0-9._]+\/)?(reel|p|tv)\/([A-Za-z0-9_-]+)/);
     if (ig) {
       const fr = E('iframe');
       fr.src = 'https://www.instagram.com/' + ig[1] + '/' + ig[2] + '/embed/';
@@ -1201,6 +1201,34 @@ function articleBody(x, opt = {}) {
     art.append(rb);
   }
   let shots = (opt.skipShots || (opt.skipThumbs && (x.instagram || x.youtube || x.video))) ? [] : (x.gallery && x.gallery.length ? x.gallery : (x.images || []).map(u => ({ src: u }))).filter(g => g && g.src && safe(g.src, 'image'));
+  /* 2027 교육안내처럼 영상 → 핵심정보 표 → 사진 → PDF 순서로 보여 줄 글 */
+  if (x.infoTable) {
+    const it = x.infoTable;
+    if (safe(x.video)) { let v = E('video'); v.src = x.video; v.controls = true; v.preload = 'metadata'; art.append(v); }
+    if (x.video && it.videoNote) art.append(E('p', it.videoNote, 'infonote'));
+    if (it.title) art.append(E('h2', it.title, 'psec-head'));
+    let wrap = E('div', '', 'tablewrap info'), tb = E('table', '', 'schedule info');
+    if (it.head && it.head.length) {
+      let thead = document.createElement('thead'), tr = document.createElement('tr');
+      it.head.forEach(h => tr.append(E('th', h))); thead.append(tr); tb.append(thead);
+    }
+    let tbody = document.createElement('tbody');
+    (it.rows || []).forEach(r => { let row = document.createElement('tr'); row.append(E('td', r[0], 'time'), E('td', r[1])); tbody.append(row); });
+    tb.append(tbody); wrap.append(tb); art.append(wrap);
+    if (it.note) art.append(E('p', it.note, 'infonote'));
+    if (shots.length) {
+      if (it.photoTitle) art.append(E('h2', it.photoTitle, 'psec-head'));
+      art.append(shotgrid(shots, shots));
+    }
+    (x.attachments || []).forEach(f => {
+      if (!safe(f.url, 'pdf')) return;
+      if (it.pdfTitle) art.append(E('h2', it.pdfTitle, 'psec-head'));
+      let l = E('a', f.name || '첨부자료', 'button secondary'); l.href = f.url; l.download = f.name || '자료.pdf';
+      if (!f.url.startsWith('data:')) { l.target = '_blank'; l.rel = 'noopener'; }
+      art.append(l, document.createTextNode(' '));
+    });
+    return M;
+  }
   let sections = Array.isArray(x.sections) ? x.sections.filter(s => s && ((s.photos && s.photos.length) || s.heading || s.body || s.more)) : [];
   const moreLabel = isEdu ? '교육 이야기 더 읽기' : '이야기 더 읽기';
   if (sections.length) {
@@ -1225,7 +1253,7 @@ function articleBody(x, opt = {}) {
     if (x.lead) art.append(paras(x.lead, 'lead'));
     if (shots.length) {
       let photoFirst = x.section === 'gallery' || x.section === 'events';
-      let grid = shotgrid(shots, shots), body = bodyBlock(x);
+      let grid = shotgrid(shots, shots, x.vertical ? 'vertical' : ''), body = bodyBlock(x);
       if (photoFirst) { art.append(grid); if (body) art.append(body); }
       else { if (body) art.append(body); art.append(grid); }
     } else { let body = bodyBlock(x); if (body) art.append(body); }
