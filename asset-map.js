@@ -1,0 +1,1 @@
+window.YEIL_ASSETS={};

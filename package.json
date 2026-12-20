@@ -1,0 +1,6 @@
+{
+  "name": "yeil-kindergarten-site",
+  "private": true,
+  "scripts": { "build": "node build-site.cjs" },
+  "devDependencies": { "sharp": "0.35.6" }
+}

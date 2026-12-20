@@ -15,6 +15,7 @@
 <footer><div class="wrap"><strong>동대문구 예일유치원</strong><p id="foot"></p><small>© 예일유치원</small><small class="photonote">사진 속 아이들의 얼굴은 초상권 보호를 위해 실제 얼굴이 아닌 이미지로 바꾸어 올렸습니다.</small></div></footer>
 <div id="lightbox" class="lightbox" hidden><button class="lb-close" id="lbClose" aria-label="확대 보기 닫기">×</button><button class="lb-nav lb-prev" id="lbPrev" aria-label="이전 사진">‹</button><figure class="lb-figure"><img referrerpolicy="no-referrer" id="lbImg" alt="" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><figcaption id="lbCap"></figcaption></figure><button class="lb-nav lb-next" id="lbNext" aria-label="다음 사진">›</button></div>
 <script src="content.js"></script>
+<script src="asset-map.js"></script>
 <script src="common.js"></script>
 <script src="ai-widget.js"></script>
 <script>
@@ -64,7 +65,7 @@ function kindLabel(kind) {
 function eduNum(x) { if (x.id === 'edu-class') return -1; let m = String(x.id || '').match(/^edu-(\d+)$/); return m ? Number(m[1]) : 500; }
 
 /* ── 메뉴 ── */
-MENU.forEach(m => {
+MENU.filter(m => !DATA.menu?.[m[0]]?.hidden).forEach(m => {
   let group = E('div', '', 'navgroup'), a = route(m[1], m[0] === 'education' ? '#education' : '#' + m[0] + '/0');
   a.setAttribute('aria-haspopup', 'true');
   let sub = E('div', '', 'submenu');
@@ -574,7 +575,7 @@ EDUCATION_SERIES.forEach(x => { if (!posts.some(p => p.id === x.id)) posts.push(
 const EDU_ESSAY_IDS = ["2026-11-05-play-story-1","2026-11-19-free-choice-play","2026-12-24-play-story-3","2026-12-25-play-story-4","2026-12-26-play-story-5","2026-12-27-play-story-6"];
 function essayPending(x) { return !!x.publishAt && Date.now() < Date.parse(x.publishAt); }
 function essayPublishLabel(x) { return String(x.date).slice(5).replace('-', '월 ') + '일 오전 9시 공개 예정'; }
-const STORY_SKIP_IDS = ['gallery-clay', 'edu-class', 'gallery-teacher-clay-art'];   /* 선생님 도예토 작품은 사진첩 > 특색활동에만 */
+const STORY_SKIP_IDS = [];   /* 선생님 도예토 작품은 사진첩 > 특색활동에만 */
 const CLASS_WORDS = ['핑크', '블루', '레드', '옐로', '옐로우', '그린', '퍼플', '오렌지', '무지개', '나리', '누리', '다솜', '다온', '새빛', '새별'];
 
 /* 글에 표시된 반(classTag)이 있으면 그것을, 없으면 제목·소개에 적힌 반 이름만 읽어 옵니다. (2027 반 이름으로 바꾸지 않음) */
@@ -708,7 +709,7 @@ const CLASS_INTRO = [
 ];
 
 function classStories() {
-  main.append(E('h2', '반 이야기', 'cat-title'));
+  main.append(E('h2', '반 이야기 · 사진첩', 'cat-title'));
   const intro = E('div', '', 'classintro');
   intro.setAttribute('data-ai-avoid-narrow', '');
   intro.append(E('strong', '2027학년도, 예쁜 우리말 이름으로 만나요', 'classintro-title'));
@@ -823,6 +824,8 @@ function videoWall() {
   main.append(E('p', '예일유치원의 행사와 아이들의 놀이 시간을 영상으로 담았습니다.', 'sectionlead'));
   const items = posts.filter(x => x.section === 'media' && Number(x.category) === 0 && !x.hidden);
   items.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  const guide = posts.find(p => p.id === '2027-education-guide');
+  if (guide) main.append(route('2027 교육안내 전체 영상 보기 →', '#post/' + guide.id, 'button secondary'));
   if (!items.length) { main.append(E('p', '게시된 영상이 없습니다.', 'empty')); return; }
   const grid = E('div', '', 'videowall');
   items.forEach(x => grid.append(videoCard(x)));
@@ -1239,7 +1242,7 @@ function board(m, i) {
 let lbList = [], lbIndex = 0;
 function openLightbox(list, index) {
   lbList = list; lbIndex = index; let g = list[index];
-  $('lbImg').src = g.src; $('lbImg').alt = g.caption || '';
+  $('lbImg').src = safe(g.src, 'image'); $('lbImg').alt = g.caption || '';
   $('lbCap').textContent = [g.caption, g.label || kindLabel(g.kind), g.credit ? '출처 ' + g.credit : ''].filter(Boolean).join('  ·  ');
   $('lightbox').hidden = false; document.body.classList.add('lb-open');
   $('lbPrev').style.visibility = list.length > 1 ? 'visible' : 'hidden';
@@ -1351,7 +1354,7 @@ function articleBody(x, opt = {}) {
   } else if (x.infoTable) {
     /* 2027 교육안내처럼 영상 → 핵심정보 표 → 사진 → PDF 순서로 보여 줄 글 */
     const it = x.infoTable;
-    if (safe(x.video)) { let v = E('video'); v.src = x.video; v.controls = true; v.preload = 'metadata'; art.append(v); }
+    if (safe(x.video)) { let v = E('video'); v.src = x.video; v.controls = true; v.preload = 'none'; art.append(v); }
     if (x.video && it.videoNote) art.append(E('p', it.videoNote, 'infonote'));
     if (it.title) art.append(E('h2', it.title, 'psec-head'));
     let wrap = E('div', '', 'tablewrap info'), tb = E('table', '', 'schedule info');
@@ -1475,8 +1478,12 @@ function render() {
   disposeHero(); closeLightbox();
   main.replaceChildren();
   let [k, j] = (location.hash.slice(1) || 'home').split('/');
+  if (k === 'gallery') { location.replace('#about/' + roleIndex('about', 2)); return; }
   if (k === 'post') {
-    let x = posts.find(p => p.id === decodeURIComponent(j || ''));
+    const oldPost = decodeURIComponent(j || '');
+    const aliases = {"edu-class":"#about/1","gallery-clay":"#post/edu-01","events-plan":"#events/0","events-month":"#events/0","media-blog":"#media/0","media-insta":"#media/0","media-guide-2027-full":"#post/2027-education-guide"};
+    if (aliases[oldPost]) { location.replace(aliases[oldPost]); return; }
+    let x = posts.find(p => p.id === oldPost);
     if (x) detail(x); else main.append(E('p', '게시물을 찾을 수 없습니다.'));
   } else {
     let m = MENU.find(m => m[0] === k);
