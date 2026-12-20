@@ -732,3 +732,8 @@ h2.storyhead{margin-top:28px}
  .official .homepanels{margin-top:26px}.official .admissioncta{margin-top:26px;padding:18px}
  .official footer{margin-top:26px}.official footer p{font-size:15px}
 }
+/* Photo labels remain legible without competing with the photographs. */
+.official .shotlabel,.official .article .shotgrid .shotlabel,.official .eduessay .shotgrid .shotlabel,.official .sc-fullinner .shotgrid .shotlabel,.official .folderpanelbody .shotgrid .shotlabel{font-size:11px;line-height:1.4;font-weight:400;letter-spacing:0;padding:2px 6px;margin:6px 8px 0;border:0;background:#f1f3ef;color:#637166}
+.official .entry-badge,.official .pc-badge{font-size:11px;line-height:1.35;font-weight:400;padding:2px 6px;border:0;background:#f1f3eff0;color:#637166}
+.official .photolegend,.official .photo-note,.official .photonote-line,footer small.photonote{font-size:12px;line-height:1.5;font-weight:400}
+@media(max-width:650px){.official .shotlabel,.official .article .shotgrid .shotlabel,.official .sc-fullinner .shotgrid .shotlabel,.official .folderpanelbody .shotgrid .shotlabel,.official .entry-badge,.official .pc-badge{font-size:11px!important;line-height:1.4;font-weight:400;padding:2px 6px}.official .photolegend,.official .photo-note,.official .photonote-line,footer small.photonote{font-size:12px;line-height:1.5;font-weight:400}}
