@@ -7,12 +7,13 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="ai-widget.css">
 <style>.album-pager{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:16px;margin:12px 0}.album-pager button:disabled{opacity:.4;cursor:default}.album-pager button{font-size:14px;padding:9px 14px}</style>
+<style>.official .folder-badge{display:none}.official .folder-body{gap:5px}@media(max-width:650px){.official .folder-body h3{font-size:14px;line-height:1.45}.official .folder-count{font-size:12px}.official .folder-date{font-size:11px}.official .foldergrid{align-items:stretch}.official .folderitem{display:flex;flex-direction:column}.official .foldercard{height:100%}.official .folder-body{flex:1}.official .folder-open{margin-top:auto}.official .folder-media{width:100%;aspect-ratio:4/3}}</style>
 </head>
 <body class="official">
 <header><div class="wrap"><div class="top"><a class="brand" id="brand" href="#home"></a><a id="phone" class="button">입학 상담 신청</a></div><nav class="nav" id="nav"></nav></div></header>
 <main id="main"></main>
 <footer><div class="wrap"><strong>동대문구 예일유치원</strong><p id="foot"></p><small>© 예일유치원</small><small class="photonote">사진 속 아이들의 얼굴은 초상권 보호를 위해 실제 얼굴이 아닌 이미지로 바꾸어 올렸습니다.</small></div></footer>
-<div id="lightbox" class="lightbox" hidden><button class="lb-close" id="lbClose" aria-label="확대 보기 닫기">×</button><button class="lb-nav lb-prev" id="lbPrev" aria-label="이전 사진">‹</button><figure class="lb-figure"><img id="lbImg" alt="" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><figcaption id="lbCap"></figcaption></figure><button class="lb-nav lb-next" id="lbNext" aria-label="다음 사진">›</button></div>
+<div id="lightbox" class="lightbox" hidden><button class="lb-close" id="lbClose" aria-label="확대 보기 닫기">×</button><button class="lb-nav lb-prev" id="lbPrev" aria-label="이전 사진">‹</button><figure class="lb-figure"><img referrerpolicy="no-referrer" id="lbImg" alt="" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><figcaption id="lbCap"></figcaption></figure><button class="lb-nav lb-next" id="lbNext" aria-label="다음 사진">›</button></div>
 <script src="content.js"></script>
 <script src="common.js"></script>
 <script src="ai-widget.js"></script>
