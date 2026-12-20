@@ -961,6 +961,41 @@ function annualPlanPage(items) {
   }
 }
 
+/* 급식 게시물(공지 > 급식 안내, 또는 제목·사진이 식단표인 글)인지 */
+function isMealPlanPost(x) {
+  if (!x) return false;
+  const shots = postShots(x);
+  if (!shots.length) return false;
+  if (x.section === 'notice' && Number(x.category) === MEAL_ROLE) return true;
+  const hasPlan = shots.some(g => g.kind === 'plan' || g.kind === 'card' || /식단표/.test(String(g.caption || '')));
+  const hasMeal = shots.some(g => /실제 급식|급식 사진/.test(String(g.caption || '')));
+  return /식단표/.test(String(x.title || '')) && (hasPlan || hasMeal);
+}
+/* 식단표 사진(별도 블록)과 실제 급식 사진(2열 그리드)을 나누고, 급식 사진은 날짜 최신순으로 정렬합니다. */
+function mealShotGroups(shots) {
+  const cards = shots.filter(g => /식단표/.test(String(g.caption || '')) || g.kind === 'card' || g.kind === 'plan');
+  const meals = shots.filter(g => cards.indexOf(g) < 0);
+  const mealDay = g => { const m = String(g.caption || '').match(/(\d{1,2})월\s*(\d{1,2})일/); return m ? Number(m[1]) * 100 + Number(m[2]) : 0; };
+  const mealLabel = g => { const m = String(g.caption || '').match(/\d{1,2}월\s*\d{1,2}일/); return m ? m[0].replace(/\s+/g, ' ') : ''; };
+  const ordered = meals.slice().sort((a, b) => mealDay(b) - mealDay(a));
+  return { cards, ordered, mealLabel };
+}
+function mealPlanBlock(shots, cards) {
+  const planBlock = E('div', '', 'meal-plans');
+  planBlock.append(shotgrid(cards, shots, 'meal-plan-grid'));
+  return planBlock;
+}
+function mealPhotoBlock(shots, ordered, mealLabel) {
+  const photoBlock = E('div', '', 'meal-photos');
+  const days = ordered.map(mealLabel).filter(Boolean);
+  let sub = '실제 급식 사진 ' + ordered.length + '장';
+  if (days.length) sub += ' (' + days[days.length - 1] + (days.length > 1 ? ' ~ ' + days[0] : '') + ')';
+  photoBlock.append(E('h4', sub, 'meal-sub'));
+  photoBlock.append(shotgrid(ordered, shots, 'meal-grid'));
+  photoBlock.append(E('p', '사진은 예일유치원이 아이들에게 제공한 점심 식판을 그대로 촬영한 것입니다. 사진 아래 날짜는 실제로 제공한 날입니다.', 'photonote-line'));
+  return photoBlock;
+}
+
 /* ── 급식 안내 — 이번 달 식단표·급식 사진 바로, 지난달은 접어서 ── */
 function mealPage(items) {
   const list = sorted(items);
@@ -974,29 +1009,11 @@ function mealPage(items) {
   } else {
     const art = E('article', '', 'article brochure mealpage');
     const shots = postShots(newest);
-    const cards = shots.filter(g => /식단표/.test(String(g.caption || '')) || g.kind === 'card');
-    const meals = shots.filter(g => cards.indexOf(g) < 0);
+    const groups = mealShotGroups(shots);
     art.append(E('h3', monthLabel(monthKey(newest)) + ' 식단표', 'meal-head'));
     /* 식단표는 한 장 전체가 보이도록 별도 블록에 크게(잘림 없음). 실제 급식 사진은 그 아래 2열 그리드로, 4장을 넘으면 다음 줄로 이어집니다. */
-    if (cards.length) {
-      const planBlock = E('div', '', 'meal-plans');
-      planBlock.append(shotgrid(cards, shots, 'meal-plan-grid'));
-      art.append(planBlock);
-    }
-    if (meals.length) {
-      const photoBlock = E('div', '', 'meal-photos');
-      /* 사진 날짜(12월 15일 등)를 읽어 최신순으로 정렬하고, 모든 사진을 2열 그리드에 차례로 보여 줍니다. */
-      const mealDay = g => { const m = String(g.caption || '').match(/(\d{1,2})월\s*(\d{1,2})일/); return m ? Number(m[1]) * 100 + Number(m[2]) : 0; };
-      const mealLabel = g => { const m = String(g.caption || '').match(/\d{1,2}월\s*\d{1,2}일/); return m ? m[0].replace(/\s+/g, ' ') : ''; };
-      const ordered = meals.slice().sort((a, b) => mealDay(b) - mealDay(a));
-      const days = ordered.map(mealLabel).filter(Boolean);
-      let sub = '실제 급식 사진 ' + ordered.length + '장';
-      if (days.length) sub += ' (' + days[days.length - 1] + (days.length > 1 ? ' ~ ' + days[0] : '') + ')';
-      photoBlock.append(E('h4', sub, 'meal-sub'));
-      photoBlock.append(shotgrid(ordered, shots, 'meal-grid'));
-      photoBlock.append(E('p', '사진은 예일유치원이 아이들에게 제공한 점심 식판을 그대로 촬영한 것입니다. 사진 아래 날짜는 실제로 제공한 날입니다.', 'photonote-line'));
-      art.append(photoBlock);
-    }
+    if (groups.cards.length) art.append(mealPlanBlock(shots, groups.cards));
+    if (groups.ordered.length) art.append(mealPhotoBlock(shots, groups.ordered, groups.mealLabel));
     let body = bodyBlock(newest); if (body) art.append(body);
     if (safe(newest.link)) art.append(A('식단표 원문 보기', newest.link));
     main.append(art);
@@ -1186,8 +1203,16 @@ function articleBody(x, opt = {}) {
     art.append(rb);
   }
   let shots = (opt.skipShots || (opt.skipThumbs && (x.instagram || x.youtube || x.video))) ? [] : (x.gallery && x.gallery.length ? x.gallery : (x.images || []).map(u => ({ src: u }))).filter(g => g && g.src && safe(g.src, 'image'));
-  /* 2027 교육안내처럼 영상 → 핵심정보 표 → 사진 → PDF 순서로 보여 줄 글 */
-  if (x.infoTable) {
+  let sections = Array.isArray(x.sections) ? x.sections.filter(s => s && ((s.photos && s.photos.length) || s.heading || s.body || s.more)) : [];
+  const moreLabel = isEdu ? '교육 이야기 더 읽기' : '이야기 더 읽기';
+  /* 급식 게시물 직접 링크(#post/…): 급식 안내 페이지와 똑같이 식단표는 별도 블록에 한 장 전체, 실제 급식 사진은 2열 그리드로 보여 줍니다. */
+  if (isMealPlanPost(x) && shots.length) {
+    const groups = mealShotGroups(shots);
+    if (groups.cards.length) art.append(mealPlanBlock(shots, groups.cards));
+    if (groups.ordered.length) art.append(mealPhotoBlock(shots, groups.ordered, groups.mealLabel));
+    let body = bodyBlock(x); if (body) art.append(body);
+  } else if (x.infoTable) {
+    /* 2027 교육안내처럼 영상 → 핵심정보 표 → 사진 → PDF 순서로 보여 줄 글 */
     const it = x.infoTable;
     if (safe(x.video)) { let v = E('video'); v.src = x.video; v.controls = true; v.preload = 'metadata'; art.append(v); }
     if (x.video && it.videoNote) art.append(E('p', it.videoNote, 'infonote'));
@@ -1213,10 +1238,7 @@ function articleBody(x, opt = {}) {
       art.append(l, document.createTextNode(' '));
     });
     return M;
-  }
-  let sections = Array.isArray(x.sections) ? x.sections.filter(s => s && ((s.photos && s.photos.length) || s.heading || s.body || s.more)) : [];
-  const moreLabel = isEdu ? '교육 이야기 더 읽기' : '이야기 더 읽기';
-  if (sections.length) {
+  } else if (sections.length) {
     if (x.lead) art.append(paras(x.lead, 'lead'));
     if (x.leadMore) art.append(moreBlock(moreLabel, x.leadMore));
     let used = [];

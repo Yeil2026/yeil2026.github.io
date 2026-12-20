@@ -577,29 +577,29 @@ h2.storyhead{margin-top:28px}
 @media(max-width:650px){.inlinelist .sc-media.noimg{min-height:66px}}
 
 /* ─────────────────────────────────────────────
-   2026-12-20: 급식 안내 — 식단표는 별도 블록에 한 장 전체(잘림 0) 크게 + 실제 급식 사진은 그 아래 2열 그리드(4장 넘으면 다음 줄)
+   2026-12-20: 급식 안내·급식 게시물 직접 링크(#post/) — 식단표는 별도 블록에 한 장 전체(잘림 0) 크게 + 실제 급식 사진은 그 아래 2열 그리드(4장 넘으면 다음 줄)
    ───────────────────────────────────────────── */
-.official .article.mealpage .meal-plans,.official .article.mealpage .meal-photos{min-width:0}
+.official .article .meal-plans,.official .article .meal-photos{min-width:0}
 /* 식단표: 한 장 전체가 보이도록 다른 사진과 섞지 않고 별도 블록에 원본 비율 그대로 크게 */
-.official .article.mealpage .meal-plans{margin:0 0 24px}
-.official .article.mealpage .meal-plans .shotgrid{display:block;margin:0}
-.official .article.mealpage .meal-plans .shotgrid figure.shot{margin:0;border-radius:14px;box-shadow:0 4px 14px #263e3010}
-.official .article.mealpage .meal-plans .shotgrid figure.shot img{width:100%;height:auto;aspect-ratio:auto;min-height:0;max-height:none;object-fit:contain;background:#fff;border-radius:0;margin:0;display:block;cursor:zoom-in}
+.official .article .meal-plans{margin:0 0 24px}
+.official .article .meal-plans .shotgrid{display:block;margin:0}
+.official .article .meal-plans .shotgrid figure.shot{margin:0;border-radius:14px;box-shadow:0 4px 14px #263e3010}
+.official .article .meal-plans .shotgrid figure.shot img{width:100%;height:auto;aspect-ratio:auto;min-height:0;max-height:none;object-fit:contain;background:#fff;border-radius:0;margin:0;display:block;cursor:zoom-in}
 /* 실제 급식 사진: 2열 그리드, 4장을 넘으면 다음 줄로 자연스럽게 이어짐 */
-.official .article.mealpage .meal-photos>.meal-sub{margin:0 0 10px}
-.official .article.mealpage .meal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 12px}
-.official .article.mealpage .meal-grid figure.shot{break-inside:avoid}
-.official .article.mealpage .meal-grid figure.shot img{width:100%;height:auto;aspect-ratio:4/3;min-height:0;object-fit:cover}
-.official .article.mealpage .meal-photos .photonote-line{margin:10px 2px 0}
+.official .article .meal-photos>.meal-sub{margin:0 0 10px}
+.official .article .meal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 12px}
+.official .article .meal-grid figure.shot{break-inside:avoid}
+.official .article .meal-grid figure.shot img{width:100%;height:auto;aspect-ratio:4/3;min-height:0;object-fit:cover}
+.official .article .meal-photos .photonote-line{margin:10px 2px 0}
 @media(max-width:650px){
-  .official .article.mealpage .meal-plans{margin:0 0 18px}
-  .official .article.mealpage .meal-plans .shotgrid figure.shot{padding-bottom:9px;border-radius:12px}
-  .official .article.mealpage .meal-plans .shotgrid figure.shot img{width:100%;height:auto;aspect-ratio:auto;min-height:0}
-  .official .article.mealpage .meal-photos>.meal-sub{margin:0 0 8px;font-size:17.5px}
-  .official .article.mealpage .meal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}
-  .official .article.mealpage .meal-grid figure.shot{padding-bottom:8px;border-radius:11px}
-  .official .article.mealpage .meal-grid figure.shot img{aspect-ratio:4/3;min-height:0}
-  .official .article.mealpage .meal-grid .shotcap{margin:5px 8px 0;font-size:13px}
+  .official .article .meal-plans{margin:0 0 18px}
+  .official .article .meal-plans .shotgrid figure.shot{padding-bottom:9px;border-radius:12px}
+  .official .article .meal-plans .shotgrid figure.shot img{width:100%;height:auto;aspect-ratio:auto;min-height:0}
+  .official .article .meal-photos>.meal-sub{margin:0 0 8px;font-size:17.5px}
+  .official .article .meal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}
+  .official .article .meal-grid figure.shot{padding-bottom:8px;border-radius:11px}
+  .official .article .meal-grid figure.shot img{aspect-ratio:4/3;min-height:0}
+  .official .article .meal-grid .shotcap{margin:5px 8px 0;font-size:13px}
 }
 
 /* ─────────────────────────────────────────────
