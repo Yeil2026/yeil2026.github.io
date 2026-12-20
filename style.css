@@ -685,3 +685,50 @@ h2.storyhead{margin-top:28px}
 /* 한국어 낱말·전화번호·시간이 줄바꿈에서 어색하게 끊기지 않게 */
 .official p,.official li,.official td,.official th,.official .bodytext,.official figcaption,.official dd,.official .sc-body p,.official .pull{word-break:keep-all}
 .official .nw{white-space:nowrap}
+/* Mobile album: compact overviews, full text on selection, original photos in lightbox. */
+@media(max-width:650px){
+ body.official{font-size:16px;line-height:1.65}
+ .official .homesection{margin-top:26px}
+ .official .sectionlead{font-size:14px;margin-bottom:12px}
+ .official .hero-caption p{font-size:15px}
+ .hours-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .hourcard{padding:12px 8px 12px 11px;border-radius:12px}
+ .hourcard .h-label{font-size:13px;gap:3px}.hourcard .h-icon{display:none}
+ .hourcard .h-time{font-size:clamp(14px,4vw,19px);margin:7px 0}
+ .hourcard .h-desc{font-size:12px}.hourcard .h-sub{display:none}
+ .official .photogrid,.official .photogrid.featured,.official .photogrid.facility,
+ .official .essaygrid,.official .videowall,.official .foldergrid,
+ .official .storylist,.official .inlinelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+ .official .photogrid.featured .photocard.feature{grid-column:auto}
+ .official .pc-media,.official .photocard.feature .pc-media,.official .facilitycard .pc-media,
+ .official .essaycard-media,.official .sc-media,.official .inlinelist .sc-media,
+ .official .folder-media,.official .vc-media,.official .vc-media.vertical{aspect-ratio:4/3;min-height:0}
+ .official .pc-body,.official .essaycard-body,.official .sc-body,.official .folder-body,.official .vc-body{padding:10px;gap:5px}
+ .official .pc-body h3,.official .photocard.feature .pc-body h3,.official .essaycard .essay-title,
+ .official .sc-body h3,.official .folder-body h3,.official .vc-body h3,.official .entry h3{font-size:15px;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+ .official .pc-body p,.official .essaycard-lead,.official .sc-body p,.official .vc-body p{font-size:13px;line-height:1.5;margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ .official .pc-date,.official .sc-date,.official .vc-date,.official .folder-date{font-size:11px}
+ .official .pc-more,.official .sc-open,.official .folder-count{font-size:12px}
+ .official .essaycard-more{font-size:13px;padding:9px 7px}.official .essaycard-foot{margin-top:9px}
+ .official .storycard{display:flex;flex-direction:column}.official .storycard .sc-media{width:100%}
+ .official .sc-meta{gap:4px}.official .sc-tag{font-size:11px;padding:2px 6px}
+ .official .storyitem:has(.storycard[aria-expanded="true"]){grid-column:1/-1}
+ .official .sc-full{padding:12px}.official .sc-fullinner{max-height:65vh;overflow-y:auto;overscroll-behavior:contain}
+ .official .edumenugrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+ .official .edumenucard{padding:12px 8px}.official .edumenucard strong{font-size:14px}.official .edumenucard span{display:none}
+ .official .classintro{padding:0;background:transparent;border:0}.official .classintro-lead{display:none}
+ .official .classgroups{flex-direction:row;gap:6px}.official .classgroup{flex:1;min-width:0}
+ .official .classcards{grid-template-columns:1fr;gap:5px}.official .classcard{padding:7px}.official .classcard-name{font-size:13px}
+ .official .classcard-meaning{display:none}.official .classintro-title{font-size:15px}
+ .official .storyfilters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.official .filterbtn{flex-shrink:0}
+ .official .article .shotgrid:not(.single):not(.busmap):not(.meal-plan-grid),
+ .official .sc-fullinner .shotgrid,.official .folderpanelbody .shotgrid,.official .monthbox .shotgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .official .article .shotgrid:not(.single):not(.meal-grid):not(.busmap):not(.meal-plan-grid) figure.shot img,
+ .official .sc-fullinner .shotgrid figure.shot img,.official .folderpanelbody .shotgrid figure.shot img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;min-height:0;max-height:170px;background:#eef2ea}
+ .official .article .shotgrid .shotcap-main{font-size:13px}.official .article .shotgrid .shotcap-sub{font-size:12px}
+ .official .shotcredit{display:none}
+ .official .vc-actions{gap:5px}.official .vc-actions .button{font-size:12px;padding:7px}
+ .official .folder-open{font-size:12px;padding:6px 10px}
+ .official .homepanels{margin-top:26px}.official .admissioncta{margin-top:26px;padding:18px}
+ .official footer{margin-top:26px}.official footer p{font-size:15px}
+}
