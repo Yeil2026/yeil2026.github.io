@@ -577,41 +577,29 @@ h2.storyhead{margin-top:28px}
 @media(max-width:650px){.inlinelist .sc-media.noimg{min-height:66px}}
 
 /* ─────────────────────────────────────────────
-   2026-12-16: 급식 안내 — 식단표 앞·뒷장 세로 연결 + 실제 급식 사진 2×2 네모 그리드
+   2026-12-20: 급식 안내 — 식단표는 별도 블록에 한 장 전체(잘림 0) 크게 + 실제 급식 사진은 그 아래 2열 그리드(4장 넘으면 다음 줄)
    ───────────────────────────────────────────── */
-.official .article.mealpage .meal-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin:0 0 20px}
-.official .article.mealpage .meal-layout.solo{grid-template-columns:minmax(0,1fr)}
 .official .article.mealpage .meal-plans,.official .article.mealpage .meal-photos{min-width:0}
-/* 왼쪽: 2026년 12월 식단표를 원본 한 장 그대로(분할 없음) */
-.official .article.mealpage .meal-plans .shotgrid{grid-template-columns:minmax(0,1fr);gap:0;margin:0}
-.official .article.mealpage .meal-plans .shotgrid figure.shot{border-radius:0;box-shadow:none}
-.official .article.mealpage .meal-plans .shotgrid figure.shot:first-child{border-radius:14px 14px 0 0;border-bottom:0}
-.official .article.mealpage .meal-plans .shotgrid figure.shot:last-child{border-radius:0 0 14px 14px}
-.official .article.mealpage .meal-plans .shotgrid figure.shot:only-child{border-radius:14px;border-bottom:1px solid #e1e9dd}
-.official .article.mealpage .meal-plans .shotgrid figure.shot img{aspect-ratio:auto;min-height:0;object-fit:contain;background:#fff}
-/* 오른쪽: 실제 급식 사진 최근 4장은 2×2 네모 그리드, 그 이전 사진은 '지난 급식사진' 접힘 영역에 */
+/* 식단표: 한 장 전체가 보이도록 다른 사진과 섞지 않고 별도 블록에 원본 비율 그대로 크게 */
+.official .article.mealpage .meal-plans{margin:0 0 24px}
+.official .article.mealpage .meal-plans .shotgrid{display:block;margin:0}
+.official .article.mealpage .meal-plans .shotgrid figure.shot{margin:0;border-radius:14px;box-shadow:0 4px 14px #263e3010}
+.official .article.mealpage .meal-plans .shotgrid figure.shot img{width:100%;height:auto;aspect-ratio:auto;min-height:0;max-height:none;object-fit:contain;background:#fff;border-radius:0;margin:0;display:block;cursor:zoom-in}
+/* 실제 급식 사진: 2열 그리드, 4장을 넘으면 다음 줄로 자연스럽게 이어짐 */
 .official .article.mealpage .meal-photos>.meal-sub{margin:0 0 10px}
 .official .article.mealpage .meal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 12px}
-.official .article.mealpage .meal-grid figure.shot img{aspect-ratio:1/1;min-height:0;object-fit:cover}
-.official .article.mealpage .mealolder{margin:2px 0 14px}
-.official .article.mealpage .mealolder .morecontent{padding:12px}
-.official .article.mealpage .mealolder .meal-grid{margin:0}
+.official .article.mealpage .meal-grid figure.shot{break-inside:avoid}
+.official .article.mealpage .meal-grid figure.shot img{width:100%;height:auto;aspect-ratio:4/3;min-height:0;object-fit:cover}
 .official .article.mealpage .meal-photos .photonote-line{margin:10px 2px 0}
-@media(max-width:980px){
-  .official .article.mealpage .meal-layout{grid-template-columns:minmax(0,1fr);gap:18px}
-}
 @media(max-width:650px){
-  .official .article.mealpage .meal-layout{gap:16px;margin-bottom:16px}
-  .official .article.mealpage .meal-plans .shotgrid figure.shot{padding-bottom:9px;border-radius:0}
-  .official .article.mealpage .meal-plans .shotgrid figure.shot:first-child{border-radius:12px 12px 0 0}
-  .official .article.mealpage .meal-plans .shotgrid figure.shot:last-child{border-radius:0 0 12px 12px}
-  .official .article.mealpage .meal-plans .shotgrid figure.shot:only-child{border-radius:12px;border-bottom:1px solid #e1e9dd}
-  .official .article.mealpage .meal-photos>.meal-sub{margin:0 0 8px}
+  .official .article.mealpage .meal-plans{margin:0 0 18px}
+  .official .article.mealpage .meal-plans .shotgrid figure.shot{padding-bottom:9px;border-radius:12px}
+  .official .article.mealpage .meal-plans .shotgrid figure.shot img{width:100%;height:auto;aspect-ratio:auto;min-height:0}
+  .official .article.mealpage .meal-photos>.meal-sub{margin:0 0 8px;font-size:17.5px}
   .official .article.mealpage .meal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}
   .official .article.mealpage .meal-grid figure.shot{padding-bottom:8px;border-radius:11px}
-  .official .article.mealpage .meal-grid figure.shot img{aspect-ratio:1/1;min-height:0}
-  .official .article.mealpage .meal-grid .shotcap{margin:5px 8px 0;font-size:12px}
-  .official .article.mealpage .mealolder .morecontent{padding:10px}
+  .official .article.mealpage .meal-grid figure.shot img{aspect-ratio:4/3;min-height:0}
+  .official .article.mealpage .meal-grid .shotcap{margin:5px 8px 0;font-size:13px}
 }
 
 /* ─────────────────────────────────────────────
@@ -676,3 +664,24 @@ h2.storyhead{margin-top:28px}
 .official .consulttop-actions .button{white-space:nowrap;font-weight:700}.official .consulttop-actions .button.secondary{background:#fff;border:1.5px solid #a9c1a8;color:#234834}
 .official #admission-form{scroll-margin-top:16px}
 @media(max-width:650px){.official .consulttop{padding:15px 16px}.official .consulttop-actions{margin-top:10px}.official .consulttop-actions .button{flex:1 1 auto;text-align:center;padding:11px 12px;font-size:15px}}
+
+/* ─────────────────────────────────────────────
+   2026-12-20: 모바일 점검(#6480) — 사진 잘림 · 작은 글씨 · 불편한 줄바꿈 정리
+   ───────────────────────────────────────────── */
+/* 모바일 상세·사진첩 사진은 원본 비율 그대로(위·아래 잘림 없음) */
+@media(max-width:650px){
+  .official .article .shotgrid:not(.meal-grid):not(.meal-plan-grid):not(.busmap):not(.facilityphotos) figure.shot img,
+  .official .sc-fullinner .shotgrid figure.shot img,
+  .official .folderpanelbody .shotgrid figure.shot img,
+  .official .monthbox .shotgrid figure.shot img{aspect-ratio:auto;min-height:0;height:auto;max-height:none;object-fit:contain;background:#eef2ea}
+  .official .article .shotgrid.more figure.shot img,
+  .official .folderpanelbody .shotgrid.more figure.shot img{aspect-ratio:1/1;object-fit:cover;min-height:0}
+  .photo-count{font-size:12px;padding:3px 10px}
+  .official .article .shotgrid .shotlabel{font-size:12.5px}
+  .official .article .shotgrid .shotcap{font-size:13.5px}
+  .official .article .shotgrid .shotcap-sub{font-size:12.5px}
+  .official .sc-date,.official .vc-date,.official .sc-open{font-size:13.5px}
+}
+/* 한국어 낱말·전화번호·시간이 줄바꿈에서 어색하게 끊기지 않게 */
+.official p,.official li,.official td,.official th,.official .bodytext,.official figcaption,.official dd,.official .sc-body p,.official .pull{word-break:keep-all}
+.official .nw{white-space:nowrap}

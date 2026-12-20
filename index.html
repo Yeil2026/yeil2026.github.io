@@ -977,40 +977,25 @@ function mealPage(items) {
     const cards = shots.filter(g => /식단표/.test(String(g.caption || '')) || g.kind === 'card');
     const meals = shots.filter(g => cards.indexOf(g) < 0);
     art.append(E('h3', monthLabel(monthKey(newest)) + ' 식단표', 'meal-head'));
-    /* PC: 왼쪽에 식단표 앞장·뒷장을 세로로 이어서, 오른쪽에 급식 사진 2×2 네모 그리드 (좁은 화면에서는 위아래로) */
-    const layout = E('div', '', 'meal-layout');
+    /* 식단표는 한 장 전체가 보이도록 별도 블록에 크게(잘림 없음). 실제 급식 사진은 그 아래 2열 그리드로, 4장을 넘으면 다음 줄로 이어집니다. */
     if (cards.length) {
-      const planCol = E('div', '', 'meal-plans');
-      planCol.append(shotgrid(cards, shots));
-      layout.append(planCol);
+      const planBlock = E('div', '', 'meal-plans');
+      planBlock.append(shotgrid(cards, shots, 'meal-plan-grid'));
+      art.append(planBlock);
     }
     if (meals.length) {
-      const photoCol = E('div', '', 'meal-photos');
-      /* 사진 날짜(12월 15일 등)를 읽어 최신순으로 정렬하고, 최근 4장만 2×2로 보여 줍니다. */
+      const photoBlock = E('div', '', 'meal-photos');
+      /* 사진 날짜(12월 15일 등)를 읽어 최신순으로 정렬하고, 모든 사진을 2열 그리드에 차례로 보여 줍니다. */
       const mealDay = g => { const m = String(g.caption || '').match(/(\d{1,2})월\s*(\d{1,2})일/); return m ? Number(m[1]) * 100 + Number(m[2]) : 0; };
       const mealLabel = g => { const m = String(g.caption || '').match(/\d{1,2}월\s*\d{1,2}일/); return m ? m[0].replace(/\s+/g, ' ') : ''; };
       const ordered = meals.slice().sort((a, b) => mealDay(b) - mealDay(a));
-      const latest = ordered.slice(0, 4), olderMeals = ordered.slice(4);
-      const days = latest.map(mealLabel).filter(Boolean);
-      let sub = '실제 급식 사진';
-      if (days.length) sub += ' · 최근 ' + latest.length + '장 (' + days[days.length - 1] + (days.length > 1 ? ' ~ ' + days[0] : '') + ')';
-      photoCol.append(E('h4', sub, 'meal-sub'));
-      photoCol.append(shotgrid(latest, shots, 'meal-grid'));
-      if (olderMeals.length) {
-        const det = document.createElement('details'); det.className = 'morebox mealolder';
-        const sum = document.createElement('summary'); sum.append(E('span', '지난 급식사진 (' + olderMeals.length + '장)'));
-        det.append(sum);
-        const content = E('div', '', 'morecontent');
-        content.append(shotgrid(olderMeals, shots, 'meal-grid'));
-        det.append(content);
-        photoCol.append(det);
-      }
-      photoCol.append(E('p', '사진은 예일유치원이 아이들에게 제공한 점심 식판을 그대로 촬영한 것입니다. 사진 아래 날짜는 실제로 제공한 날입니다.', 'photonote-line'));
-      layout.append(photoCol);
-    }
-    if (layout.childNodes.length) {
-      if (!cards.length || !meals.length) layout.classList.add('solo');
-      art.append(layout);
+      const days = ordered.map(mealLabel).filter(Boolean);
+      let sub = '실제 급식 사진 ' + ordered.length + '장';
+      if (days.length) sub += ' (' + days[days.length - 1] + (days.length > 1 ? ' ~ ' + days[0] : '') + ')';
+      photoBlock.append(E('h4', sub, 'meal-sub'));
+      photoBlock.append(shotgrid(ordered, shots, 'meal-grid'));
+      photoBlock.append(E('p', '사진은 예일유치원이 아이들에게 제공한 점심 식판을 그대로 촬영한 것입니다. 사진 아래 날짜는 실제로 제공한 날입니다.', 'photonote-line'));
+      art.append(photoBlock);
     }
     let body = bodyBlock(newest); if (body) art.append(body);
     if (safe(newest.link)) art.append(A('식단표 원문 보기', newest.link));
@@ -1290,6 +1275,27 @@ function detail(x) {
   main.append(art);
 }
 
+/* 전화번호·시간처럼 한 줄에 붙어 있어야 읽기 좋은 토큰이 줄바꿈에서 끊기지 않게 감쌉니다. */
+function protectTokens(root) {
+  const re = /\d{2,4}-\d{3,4}-\d{4}|\d{1,2}:\d{2}(?:\s*~\s*\d{1,2}:\d{2})?|\d{1,2}시차(?:·\d{1,2}시차)?/g;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    const p = node.parentElement;
+    if (!p || /^(OPTION|SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)) return;
+    const t = node.nodeValue || ''; if (!/\d/.test(t)) return;
+    re.lastIndex = 0; if (!re.test(t)) return;
+    const frag = document.createDocumentFragment(); let last = 0, m; re.lastIndex = 0;
+    while ((m = re.exec(t))) {
+      if (m.index > last) frag.append(t.slice(last, m.index));
+      const sp = document.createElement('span'); sp.className = 'nw'; sp.textContent = m[0]; frag.append(sp);
+      last = m.index + m[0].length;
+    }
+    if (last < t.length) frag.append(t.slice(last));
+    node.parentNode.replaceChild(frag, node);
+  });
+}
+
 /* ── 라우터 ── */
 function render() {
   disposeHero(); closeLightbox();
@@ -1311,6 +1317,7 @@ function render() {
       shell.append(side, body); main.append(shell);
     } else home();
   }
+  protectTokens(main);
   markNarrowAiAvoid();
   window.scrollTo(0, 0);
 }
