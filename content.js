@@ -3565,9 +3565,45 @@ window.YEIL = {
       "youtube": "",
       "video": "",
       "link": ""
+    },
+    {
+      "id": "6ca42ef3-7252-4c57-9b89-c1a7b2f1ba92",
+      "section": "events",
+      "category": 1,
+      "date": "2026-12-21",
+      "title": "동대문구유치원추천｜예일유치원 크리스마스 나눔마켓, 기부에 동참해 주세요♡",
+      "body": "작은 손으로 만든 선물, 이웃에게 전하는 따뜻한 마음♡\n전농동 예일유치원에서 크리스마스 나눔마켓을 엽니다.\n\n기간: 2026년 12월 21일(월)~12월 23일(수)\n장소: 예일유치원 나눔 무인상점\n마음에 드는 물품을 고르고 표시된 금액을 기부함에 넣어 주세요.\n\n아이들이 정성껏 만든 키링과 크리스마스 장식, 소품과 포장, 학부모님이 손수 만들어 기부해 주신 작품을 사진과 반별 포스터로 만나 보세요.\n아이들은 나의 정성이 다른 사람에게 기쁨이 될 수 있음을 알아가며 정직과 책임, 나눔을 경험합니다. 판매 수익금은 도움이 필요한 이웃을 위해 기부할 예정입니다.\n\n장안동유치원·전농동유치원을 알아보시는 부모님께 예일유치원의 따뜻한 일상을 전합니다. 작은 참여가 모여 이웃을 위한 선물이 됩니다♡\n\n#동대문구유치원추천 #예일유치원 #장안동유치원 #전농동유치원 #동대문구유치원 #크리스마스나눔마켓 #나눔마켓 #사랑과나눔 #놀이속배움",
+      "images": [
+        "https://postfiles.pstatic.net/MjAyNjEyMjBfMTQ1/MDAxNzk3Nzc2OTQ0MDQy.llrAtRqSRstexWIPclfkUtkD14BMkVCxO7hDBamQMD8g.fIpDcPRL2ANkP9WLp5LOvskss1N2x_ZHiDHihsviZg4g.JPEG/1000177808.jpg?type=w773",
+        "https://postfiles.pstatic.net/MjAyNjEyMjBfMjI3/MDAxNzk3Nzc2OTQ0NjUy.4WxHV02G7rsJ7TABqMKbWJ1MEV_-sob9PzHg-5Zx8Rcg.hUKCB6znTHI2ryUHHaVO0TSj9XPtkENSTjFgYmyWtNwg.JPEG/1000177810.jpg?type=w773",
+        "https://postfiles.pstatic.net/MjAyNjEyMjBfNjQg/MDAxNzk3Nzc3MDg2ODE4.fCpeBwi1yy199vYP3gqWPnhyyMQn39VHYPg4u9ZwZzUg.z8LEFmnnXZoBmbVKCSF911TW5WkrjW4mWhMSuE-3354g.JPEG/1000177819.jpg?type=w773",
+        "https://postfiles.pstatic.net/MjAyNjEyMjBfMTI2/MDAxNzk3Nzc3MDg3NzQ4.EW1dRNORWAk53glFekdPHDyGo1JV4idOFPAEEeCMEMMg.wTq8aUcQXoh99ejZteK5KNq4iBfIH9cAGBjMKTKH2Uog.PNG/1000177820.png?type=w773",
+        "https://postfiles.pstatic.net/MjAyNjEyMjBfMjkg/MDAxNzk3Nzc3MDg3NjA1.N28LQqhP3mWChigmHybe7oLvP7ZNQaOTwsFPDq_VqpEg.KHaVX5HFhDMJI8aIl3S6Crf03NzboqIu9tyytKEzqm4g.PNG/1000177822.png?type=w773",
+        "https://postfiles.pstatic.net/MjAyNjEyMjBfMjU5/MDAxNzk3Nzc3MDg4MzY1.BYr5JI0OoxYvkUttiPydb9z6N1_K4kw9We6hE9KhPdkg.WilfJZRHn-o4flbaZOL8F9mA-eU-vYQ0TSkI1IMdp2Ug.PNG/1000177821.png?type=w773",
+        "https://postfiles.pstatic.net/MjAyNjEyMjBfMjE5/MDAxNzk3Nzc3MDg3OTQ2.g5mKqcPxlDdf2-4qt3q2Wb9RYCW5i-15Ok6VsniRGnEg.OkINKP72JBYeQtRAkwcn-dEpAEtR4F44smRdIkej0sQg.JPEG/1000177823.jpg?type=w773",
+        "https://postfiles.pstatic.net/MjAyNjEyMjBfMTE3/MDAxNzk3Nzc2OTQ1ODgy.J-t_2MyLhCERJwWWuNcZPRaLAJfEyJwREVrgG2hKrFAg.tGqTJ_0keV6zxJX9DgrDYhfj-k6WjNIJapJHoSGgEwAg.JPEG/1000177794.jpg?type=w773",
+        "https://postfiles.pstatic.net/MjAyNjEyMjBfMTg0/MDAxNzk3Nzc2OTQ1MDI1.rlbs4kfq1owhlN0QceL1yYumPeqWJEp9FqPwPuUXvwMg.vdVdxMPxV1SYHJvls0bEDZtIETy9PpCV_lKaS7GHVPQg.JPEG/1000177811.jpg?type=w773",
+        "https://postfiles.pstatic.net/MjAyNjEyMjBfNjEg/MDAxNzk3Nzc2OTQ1NTU5.Y7RcYVr-TkGL0qF88WDjL92Erk987fSt36TVWtF95HQg.9yOatFxsn-Sp4-t47LPCGlsixfJyT6x7N7ai6JJ7Yz0g.JPEG/1000177809.jpg?type=w773",
+        "https://postfiles.pstatic.net/MjAyNjEyMjBfMjAg/MDAxNzk3Nzc2OTQ1MDM4.aStxw7yS5OL9h3-hiweo5l-x3CT2m3qR7faXbD0pbAsg.TksJG2s4z7cseZQZhIS_cY6GnRd7aSykRLqcUQ_kMjkg.JPEG/1000177812.jpg?type=w773",
+        "https://postfiles.pstatic.net/MjAyNjEyMjBfMjQy/MDAxNzk3Nzc2OTQ2MDg3.iyHZnOm745MV_w-XQWvQyuGCS9To_xThnXeKOYgAclsg._aKL0schViTRZyy6tT3_4kTNyesZVE7SI8KDS0EKId8g.JPEG/1000177813.jpg?type=w773"
+      ],
+      "attachments": [],
+      "youtube": "",
+      "video": "",
+      "link": "https://blog.naver.com/edenu25/224524365650"
     }
   ],
   "eventFolders": [
+    {
+      "key": "christmas-sharing-market-2026",
+      "title": "크리스마스 나눔마켓 — 기부에 동참해 주세요♡",
+      "date": "2026-12-21",
+      "cover": "https://postfiles.pstatic.net/MjAyNjEyMjBfMjQy/MDAxNzk3Nzc2OTQ2MDg3.iyHZnOm745MV_w-XQWvQyuGCS9To_xThnXeKOYgAclsg._aKL0schViTRZyy6tT3_4kTNyesZVE7SI8KDS0EKId8g.JPEG/1000177813.jpg?type=w773",
+      "note": "12월 21일~23일, 아이들과 학부모님이 함께 준비한 나눔마켓입니다. 사진과 반별 포스터를 만나 보세요.",
+      "postIds": [
+        "6ca42ef3-7252-4c57-9b89-c1a7b2f1ba92"
+      ]
+    },
     {
       "key": "art-festival-2026",
       "title": "2026 예일예술제",
