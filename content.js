@@ -3598,7 +3598,7 @@ window.YEIL = {
       "key": "christmas-sharing-market-2026",
       "title": "크리스마스 나눔마켓 — 기부에 동참해 주세요♡",
       "date": "2026-12-21",
-      "cover": "https://postfiles.pstatic.net/MjAyNjEyMjBfMjQy/MDAxNzk3Nzc2OTQ2MDg3.iyHZnOm745MV_w-XQWvQyuGCS9To_xThnXeKOYgAclsg._aKL0schViTRZyy6tT3_4kTNyesZVE7SI8KDS0EKId8g.JPEG/1000177813.jpg?type=w773",
+      "cover": "https://postfiles.pstatic.net/MjAyNjEyMjBfMTQ1/MDAxNzk3Nzc2OTQ0MDQy.llrAtRqSRstexWIPclfkUtkD14BMkVCxO7hDBamQMD8g.fIpDcPRL2ANkP9WLp5LOvskss1N2x_ZHiDHihsviZg4g.JPEG/1000177808.jpg?type=w773",
       "note": "12월 21일~23일, 아이들과 학부모님이 함께 준비한 나눔마켓입니다. 사진과 반별 포스터를 만나 보세요.",
       "postIds": [
         "6ca42ef3-7252-4c57-9b89-c1a7b2f1ba92"
