@@ -6,6 +6,7 @@
 <title>예일유치원</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="ai-widget.css">
+<style>.album-pager{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:16px;margin:12px 0}.album-pager button:disabled{opacity:.4;cursor:default}.album-pager button{font-size:14px;padding:9px 14px}</style>
 </head>
 <body class="official">
 <header><div class="wrap"><div class="top"><a class="brand" id="brand" href="#home"></a><a id="phone" class="button">입학 상담 신청</a></div><nav class="nav" id="nav"></nav></div></header>
@@ -589,7 +590,7 @@ function classTag(x) {
 /* 교육과정 첫 화면 — 하위 메뉴 바로가기 + 교육 이야기 글 */
 function eduOverview() {
   const box = E('div', '', 'eduoverview');
-  box.append(E('p', '예일유치원의 교육과정을 소개합니다. 숲과 자연, 도예토 흙놀이를 중심으로 한 특색교육과 오후 특성화활동, 방과후 프로그램을 만나 보세요.', 'sectionlead'));
+  box.append(E('p', '아이의 하루와 배움을 사진과 이야기로 만나보세요.', 'sectionlead'));
   const cards = [
     ['#education/1', '예일 특색교육', '숲과 자연, 도예토 흙놀이를 중심으로 한 특색교육'],
     ['#education/2', '오후 특성화활동', '오후에 진행하는 특성화활동'],
@@ -749,7 +750,7 @@ function classStories() {
     list.replaceChildren();
     const show = items.filter(x => tag === '전체' || x.__tag === tag);
     if (!show.length) { list.append(E('p', '해당하는 이야기가 아직 없습니다.', 'empty')); return; }
-    show.forEach(x => list.append(storyCard(x)));
+    albumPages(list, show, storyCard);
   }
   ['전체'].concat(tags).forEach((t, idx) => {
     const count = t === '전체' ? items.length : items.filter(x => x.__tag === t).length;
@@ -873,10 +874,26 @@ function isDirectCategory(key, i, items) {
 }
 
 /* 목록은 그대로 두고, 글을 한 번 누르면 사진과 본문 전체가 펼쳐지는 카드 */
+function albumPages(container, items, makeCard) {
+  const pageSize = 6;
+  function draw(page) {
+    container.replaceChildren();
+    items.slice(page * pageSize, (page + 1) * pageSize).forEach(x => container.append(makeCard(x)));
+    if (items.length <= pageSize) return;
+    const nav = E('nav', '', 'album-pager'); nav.setAttribute('aria-label', '사진첩 페이지');
+    const prev = E('button', '← 이전', 'secondary'), next = E('button', '다음 →', 'secondary');
+    prev.type = next.type = 'button'; prev.disabled = page === 0; next.disabled = (page + 1) * pageSize >= items.length;
+    const change = p => { draw(p); container.scrollIntoView({block:'start', behavior:'smooth'}); };
+    prev.onclick = () => change(page - 1); next.onclick = () => change(page + 1);
+    nav.append(prev, E('span', (page + 1) + ' / ' + Math.ceil(items.length / pageSize)), next); container.append(nav);
+  }
+  draw(0);
+}
+
 function expandList(items, mode = 'list') {
   const wrap = E('div', '', 'inlinelist ' + mode);
   if (!items.length) { wrap.append(E('p', '게시된 글이 없습니다.', 'empty')); return wrap; }
-  sorted(items).forEach(x => wrap.append(expandCard(x)));
+  albumPages(wrap, sorted(items), expandCard);
   return wrap;
 }
 
@@ -1252,7 +1269,8 @@ function figure(g, i, list) {
 }
 function paras(text, extra = '') {
   let d = E('div', '', 'pblock ' + (extra || ''));
-  (text || '').split(/\n{2,}/).forEach(t => { t = t.replace(/\s+$/, ''); if (t.trim()) d.append(E('p', t, 'bodytext')); });
+  const seenParagraphs = new Set();
+  (text || '').split(/\n{2,}/).forEach(t => { t = t.replace(/\s+$/, ''); const key = t.trim(); if (key && !seenParagraphs.has(key)) { seenParagraphs.add(key); d.append(E('p', t, 'bodytext')); } });
   return d;
 }
 function bodyBlock(x) {
@@ -1394,8 +1412,7 @@ function articleBody(x, opt = {}) {
     if (match || /^[\w-]{11}$/.test(x.youtube)) { let f = E('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + (match ? match[1] : x.youtube); f.title = cleanTitle(x.title); f.allowFullscreen = true; art.append(f); }
   }
   if (safe(x.video)) { let v = E('video'); v.src = x.video; v.controls = true; v.preload = 'metadata'; art.append(v); }
-  const shownShots = shots.filter(g => g && g.kind === 'ai');
-  if (shownShots.length) art.append(E('p', '‘활동 예시 그림’ 표시가 있는 사진은 실제 수업 모습이 없어 활동을 소개하려고 만든 예시 그림입니다.', 'photonote-line'));
+
   if (safe(x.link)) art.append(A('관련 사이트 열기', x.link));
   return M;
 }
