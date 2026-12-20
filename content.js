@@ -3123,7 +3123,7 @@ window.YEIL = {
    "images": [
     "assets/reels/guide-2027.jpg"
    ],
-   "instagram": "https://www.instagram.com/yeyil_22150084/reel/DhJE3dIBvRO/",
+   "instagram": "https://www.instagram.com/yeyil_22150084/reel/DhKLyG4hZfg/",
    "vertical": true,
    "attachments": [],
    "youtube": "",
