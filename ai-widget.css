@@ -20,24 +20,26 @@
 .aiw-launcher {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 11px;
   background: #345b44;
   color: #fff;
   border: 0;
   border-radius: 999px;
-  padding: 10px 16px 10px 13px;
+  padding: 13px 21px 13px 17px;
   font: inherit;
-  font-size: 15px;
+  font-size: 19px;
   font-weight: 750;
   letter-spacing: -0.01em;
+  line-height: 1.5;
+  min-height: 56px;
   cursor: pointer;
-  box-shadow: 0 10px 26px #1e3a2b47;
+  box-shadow: 0 13px 32px #1e3a2b66;
   transition: background-color .15s ease, transform .15s ease;
 }
 
 .aiw-launcher:hover { background: #2b4c39; }
 .aiw-launcher:focus-visible { outline: 3px solid #9dc19f; outline-offset: 3px; }
-.aiw-launcher .aiw-emoji { font-size: 18px; line-height: 1; }
+.aiw-launcher .aiw-emoji { font-size: 23px; line-height: 1; }
 .aiw-launcher .aiw-label-short { display: none; }
 .aiw-launcher[aria-expanded="true"] { background: #2b4c39; }
 .aiw-launcher { transition: background-color .15s ease, transform .15s ease, opacity .16s ease; }
@@ -290,10 +292,14 @@ body.lb-open .aiw { visibility: hidden; }
   .aiw { right: 10px; bottom: 10px; }
 
   .aiw-launcher {
-    padding: 9px 13px;
-    font-size: 13.5px;
-    box-shadow: 0 8px 22px #1e3a2b52;
+    gap: 9px;
+    padding: 12px 18px 12px 15px;
+    font-size: 17px;
+    min-height: 52px;
+    box-shadow: 0 10px 26px #1e3a2b66;
   }
+
+  .aiw-launcher .aiw-emoji { font-size: 21px; }
 
   .aiw-launcher .aiw-label-long { display: none; }
   .aiw-launcher .aiw-label-short { display: inline; }
