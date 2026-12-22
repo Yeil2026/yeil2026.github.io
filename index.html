@@ -954,7 +954,7 @@ function directPage(m, i, items) {
   const facilityPage = m[0] === 'about' && categoryRole(m[0], i) === 3;
   const shots = (busPage || facilityPage) ? postShots(first) : [];
   if (shots.length) art.append(shotgrid(shots, shots, busPage ? 'busmap' : 'facilityphotos'));
-  if (first.short) art.append(paras(first.short, 'lead'));
+  if (first.short && !first.docFirst) art.append(paras(first.short, 'lead'));
   articleBody(first, (busPage || facilityPage) ? { skipShots: true } : {}).forEach(n => art.append(n));
   main.append(art);
   if (rest.length) {
@@ -1288,12 +1288,12 @@ function bodyBlock(x) {
   return wrap;
 }
 function scheduleTable(t) {
-  let wrap = E('div', '', 'tablewrap'), tb = E('table', '', 'schedule');
+  let wrap = E('div', '', 'tablewrap'), tb = E('table', '', 'schedule' + (t.cls ? ' ' + t.cls : ''));
   let thead = document.createElement('thead'), tr = document.createElement('tr');
   (t.head || ['시간', '활동 내용']).forEach(h => tr.append(E('th', h)));
   thead.append(tr); tb.append(thead);
   let tbody = document.createElement('tbody');
-  (t.rows || []).forEach(r => { let row = document.createElement('tr'); row.append(E('td', r[0], 'time'), E('td', r[1])); tbody.append(row); });
+  (t.rows || []).forEach(r => { let row = document.createElement('tr'); r.forEach((c, i) => row.append(E('td', c, i === 0 ? 'time' : ''))); tbody.append(row); });
   tb.append(tbody); wrap.append(tb);
   return wrap;
 }
@@ -1399,8 +1399,8 @@ function articleBody(x, opt = {}) {
   } else {
     if (x.lead) art.append(paras(x.lead, 'lead'));
     if (shots.length) {
-      let photoFirst = x.section === 'gallery' || x.section === 'events';
-      let grid = shotgrid(shots, shots, x.vertical ? 'vertical' : ''), body = bodyBlock(x);
+      let photoFirst = x.section === 'gallery' || x.section === 'events' || x.docFirst;
+      let grid = shotgrid(shots, shots, x.vertical ? 'vertical' : (x.docFirst ? 'doc' : '')), body = bodyBlock(x);
       if (photoFirst) { art.append(grid); if (body) art.append(body); }
       else { if (body) art.append(body); art.append(grid); }
     } else { let body = bodyBlock(x); if (body) art.append(body); }
